@@ -165,11 +165,12 @@
     }
 
     /* Shared sections */
-    .page-hero{padding:clamp(76px,11vh,132px) 0 clamp(64px,9vh,104px)}
+    .page-hero{padding:clamp(64px,9vh,104px) 0 clamp(44px,6vh,64px)}
     .page-hero h1{max-width:980px;margin-bottom:26px;font-size:clamp(64px,10vw,138px);line-height:.9;font-weight:820}
     .page-hero .lead{max-width:820px;margin-bottom:0;font-size:clamp(23px,3vw,36px);line-height:1.22;font-weight:590;letter-spacing:-.035em}
-    .section{padding:clamp(72px,10vh,118px) 0}
-    .section-heading{max-width:860px;margin-bottom:clamp(38px,6vh,64px)}
+    .section{padding:clamp(56px,8vh,88px) 0}
+    .section-tight-top{padding-top:clamp(36px,5vh,56px)}
+    .section-heading{max-width:860px;margin-bottom:clamp(30px,4.5vh,44px)}
     .section-heading h2{margin-bottom:16px;font-size:clamp(44px,6.4vw,82px);line-height:.96;font-weight:800}
     .section-heading p{max-width:700px;margin-bottom:0;font-size:20px;line-height:1.45;letter-spacing:-.018em}
     .professional-page{background:var(--paper);color:var(--ink)}
@@ -195,7 +196,7 @@
     }
     .question-chip:hover{border-color:#b9b9c0}
     .question-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
-    .answer-card{min-height:218px;padding:28px;background:var(--white);border-radius:24px}
+    .answer-card{padding:26px;background:var(--white);border-radius:24px}
     .answer-question{margin-bottom:12px;color:var(--blue);font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
     .answer-text{margin-bottom:22px;font-size:clamp(20px,2.3vw,27px);line-height:1.35;font-weight:590;letter-spacing:-.028em}
     .answer-source{margin-bottom:0;color:var(--muted-light);font-size:14px;line-height:1.45}
@@ -204,7 +205,7 @@
     .work-list{border-top:1px solid var(--line-light)}
     .work-entry{
       display:grid;grid-template-columns:minmax(0,.92fr) minmax(340px,1.08fr);gap:clamp(34px,6vw,84px);
-      align-items:center;padding:clamp(42px,7vh,72px) 0;border-bottom:1px solid var(--line-light);
+      align-items:start;padding:clamp(36px,6vh,56px) 0;border-bottom:1px solid var(--line-light);
     }
     .work-entry .work-number{margin-bottom:18px;color:var(--blue);font-size:14px;font-weight:820;letter-spacing:.14em}
     .work-entry h3{margin-bottom:16px;font-size:clamp(34px,4.4vw,58px);line-height:1;font-weight:790}
@@ -232,16 +233,16 @@
     .work-link:hover{background:var(--blue-dark)}
 
     /* How I build */
-    .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .principle{min-height:250px;padding:28px;background:var(--paper);border-radius:26px}
-    .principle span{display:block;margin-bottom:54px;color:var(--blue);font-size:14px;font-weight:820}
+    .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+    .principle{padding:26px;background:var(--paper);border-radius:26px}
+    .principle span{display:block;margin-bottom:26px;color:var(--blue);font-size:14px;font-weight:820}
     .principle h3{margin-bottom:12px;font-size:27px;line-height:1.05;font-weight:780}
     .principle p{margin-bottom:0;color:var(--muted-light);font-size:16px;line-height:1.45}
 
     /* Personal highlights */
     .highlight-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
     .highlight{
-      position:relative;overflow:hidden;min-height:330px;padding:clamp(28px,4vw,48px);
+      position:relative;overflow:hidden;min-height:0;padding:clamp(28px,4vw,48px);
       display:flex;flex-direction:column;justify-content:flex-end;
       background:var(--charcoal);border:1px solid var(--line-dark);border-radius:30px;
     }
@@ -380,7 +381,7 @@
     .answer-source{color:#7d8590;font-family:var(--mono);font-size:12.5px}
     /* Work as console cards */
     .work-list{display:grid;gap:18px;border-top:0}
-    .work-entry{padding:clamp(28px,4vw,44px);background:rgba(255,255,255,.9);border:1px solid var(--line-light);border-radius:28px}
+    .work-entry{padding:clamp(26px,3.6vw,38px);background:rgba(255,255,255,.9);border:1px solid var(--line-light);border-radius:28px}
     .work-entry .work-number{
       display:inline-flex;padding:6px 12px;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
       font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;
@@ -442,7 +443,7 @@
     .personal-block .block-label{margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
     .personal-block h3{margin-bottom:12px;font-size:clamp(34px,4.6vw,58px);line-height:.98;font-weight:800}
     .personal-block .block-intro{max-width:680px;margin-bottom:30px;color:#c7c7cc;font-size:18px;line-height:1.5}
-    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
     .project-card{display:flex;flex-direction:column;padding:24px;border:1px solid #2e2e34;border-radius:24px;background:rgba(5,5,5,.5)}
     .project-card h4{margin:0 0 10px;font-size:24px;line-height:1.08;font-weight:790;letter-spacing:-.03em}
     .project-card p{margin-bottom:20px;color:#c7c7cc;font-size:16px;line-height:1.52}
@@ -464,9 +465,9 @@
     .desk-item h4{margin:0 0 10px;font-size:23px;line-height:1.1;font-weight:790;letter-spacing:-.03em}
     .desk-item p{margin-bottom:0;color:#c7c7cc;font-size:16px;line-height:1.55}
     .desk-item .desk-tag{display:block;margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
-    .rotation-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .rotation-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
     .rotation-card{padding:22px;border:1px solid #2e2e34;border-radius:22px;background:rgba(5,5,5,.5)}
-    .rotation-card .rotation-tag{display:block;margin-bottom:34px;color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.08em}
+    .rotation-card .rotation-tag{display:block;margin-bottom:18px;color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.08em}
     .rotation-card h4{margin:0 0 8px;font-size:23px;line-height:1.08;font-weight:790;letter-spacing:-.03em}
     .rotation-card p{margin-bottom:0;color:#a7a7ad;font-size:15px;line-height:1.45}
     .now-playing-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
@@ -490,7 +491,7 @@
     @media (max-width:680px){.rotation-grid{grid-template-columns:1fr}.rotation-card .rotation-tag{margin-bottom:18px}}
     /* Personal grid: cards size to content, never stretch beside a tall neighbor */
     .highlight-grid,.fun-grid{align-items:start}
-    .highlight.wide{min-height:340px}
+    .highlight.wide{min-height:300px}
     .highlight.drives-panel{min-height:0;justify-content:flex-start;padding-top:clamp(150px,17vw,190px)}
     .drives-panel .road-art{top:22px;right:22px;left:22px;width:auto;opacity:.95}
     .drives-panel .drives-lines{position:relative;display:grid;gap:12px;max-width:560px}
@@ -503,7 +504,7 @@
     .fun-panel .fun-label{margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
     .fun-panel p{color:#c7c7cc;font-size:17px;line-height:1.5}
     .gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:8px}
-    #horizon-canvas{width:min(340px,78vw);height:auto;aspect-ratio:1;border-radius:50%;cursor:pointer;touch-action:none;background:#050505}
+    #horizon-canvas{width:min(292px,78vw);height:auto;aspect-ratio:1;border-radius:50%;cursor:pointer;touch-action:none;background:#050505}
     .gauge-hint{margin:0;text-align:center;font-family:var(--mono);font-size:12.5px;color:#a7a7ad}
     .preflight-status{min-height:24px;margin:0;text-align:center;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--amber-soft)}
     .quick-facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
@@ -569,7 +570,7 @@
     .photo-link-card .photo-note{color:#c7c7cc;font-size:15px;line-height:1.45}
     .photo-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
     .photo-stats span{padding:5px 11px;border:1px solid #3a3a40;border-radius:999px;color:#d6d6da;font-family:var(--mono);font-size:12px;font-weight:700}
-    .photo-strip{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+    .photo-strip{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;align-items:start}
     .photo-strip:not(:empty){margin-top:14px}
     .photo-thumb{
       display:flex;flex-direction:column;overflow:hidden;border-radius:20px;text-decoration:none;
@@ -589,9 +590,9 @@
     .camera-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
     .camera-head h4{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:#fff}
     .camera-head span{color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
-    .camera-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0;padding:0;list-style:none}
+    .camera-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start;margin:0;padding:0;list-style:none}
     .camera-card{
-      display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:158px;
+      display:flex;flex-direction:column;align-items:flex-start;gap:5px;
       padding:18px;border:1px solid #2e2e34;border-radius:20px;background:rgba(5,5,5,.55);color:#c7c7cc;
     }
     .camera-card svg{width:46px;height:34px;margin-bottom:12px;color:#8e8e96}
@@ -601,12 +602,12 @@
     .camera-card.is-current{border-color:var(--amber);background:rgba(245,181,68,.12)}
     .camera-card.is-current svg{color:var(--amber)}
     .camera-current{
-      margin-top:auto;padding:6px 11px;border-radius:999px;background:var(--amber);color:#000;
+      margin-top:10px;padding:6px 11px;border-radius:999px;background:var(--amber);color:#000;
       font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.1em;line-height:1.3;
     }
     .camera-line{margin:18px 0 0;color:var(--amber-soft);font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.55}
     @media (max-width:900px){.photo-strip{grid-template-columns:1fr 1fr}.photo-thumb.is-wide{grid-column:auto}.photo-thumb.is-wide img{aspect-ratio:4/5}.camera-list{grid-template-columns:repeat(3,1fr)}}
-    @media (max-width:680px){.camera-list{grid-template-columns:1fr 1fr}.camera-card{min-height:142px;padding:16px}.camera-card.is-current{grid-column:span 2}}
+    @media (max-width:680px){.camera-list{grid-template-columns:1fr 1fr}.camera-card{padding:16px}.camera-card.is-current{grid-column:span 2}}
     .highlight-tall{padding-top:clamp(150px,18vw,190px)}
     .highlight-tall .highlight-art{width:min(180px,40vw)}
     @media (max-width:680px){
@@ -630,8 +631,8 @@
     .btn-ghost{border:1px solid #c7c7cc;background:rgba(255,255,255,.85);color:var(--ink)}
     .btn-ghost:hover{border-color:#8e8e96}
     .resume-panel{
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 36px;
-      margin-bottom:22px;padding:clamp(28px,4vw,44px);
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 36px;
+      margin-bottom:22px;padding:clamp(26px,3.6vw,38px);
       background:var(--ink);color:#fff;border-radius:28px;
     }
     .resume-panel .resume-label{margin-bottom:12px;color:#7ee787;font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
@@ -648,7 +649,7 @@
     .timeline{position:relative;display:grid;gap:16px}
     .timeline::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--blue),#c7ddf7)}
     .role{
-      position:relative;margin-left:44px;padding:clamp(26px,3.6vw,38px);
+      position:relative;margin-left:44px;padding:clamp(24px,3.2vw,32px);
       background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:26px;
     }
     .role::before{
@@ -665,16 +666,16 @@
     .role li{position:relative;padding-left:22px;color:#424245;font-size:17px;line-height:1.5;letter-spacing:-.012em}
     .role li::before{content:">";position:absolute;left:0;color:var(--blue);font-family:var(--mono);font-weight:800}
     .record-strip{
-      display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;
+      display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;align-items:start;
     }
-    .record-panel{padding:26px 28px;background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:24px}
+    .record-panel{padding:24px 28px;background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:24px}
     .record-panel .record-label{margin-bottom:14px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
     .record-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
     .record-panel li{color:#424245;font-size:16px;line-height:1.45}
     .record-panel li b{color:var(--ink)}
-    .honor-strip{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    .honor-strip{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:start}
     .honor-card{
-      display:flex;align-items:center;gap:22px;padding:26px 28px;
+      display:flex;align-items:center;gap:22px;padding:24px 28px;
       background:rgba(255,255,255,.92);border:1px solid #e8d9ae;border-radius:24px;
     }
     .honor-art{
@@ -687,14 +688,14 @@
     .honor-society{margin-bottom:8px;color:var(--muted-light);font-size:15px;font-weight:680}
     .honor-line{margin-bottom:0;color:#424245;font-size:16px;line-height:1.45}
     @media (max-width:680px){.honor-strip{grid-template-columns:1fr}.honor-card{padding:22px}.honor-art{width:64px;height:64px}.honor-art svg{width:44px;height:44px}}
-    .evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
     .evidence-card{
-      display:flex;flex-direction:column;padding:clamp(26px,3.4vw,36px);
+      display:flex;flex-direction:column;padding:clamp(24px,3vw,30px);
       background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:26px;
     }
     .evidence-card .evidence-label{margin-bottom:16px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
     .evidence-card h3{margin-bottom:12px;font-size:28px;line-height:1.05;font-weight:790}
-    .evidence-card p{margin-bottom:20px;color:var(--muted-light);font-size:16.5px;line-height:1.5}
+    .evidence-card p{margin-bottom:16px;color:var(--muted-light);font-size:16.5px;line-height:1.5}
     .evidence-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
     .evidence-chips a,.evidence-chips span{
       display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;border-radius:999px;
@@ -721,54 +722,53 @@
     .htb-badge-meta{display:block;color:#b9c6b2;font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1.5}
     .htb-badge-meta .rarity{color:#9fef00}
     #experience,#evidence,#resume,#toolbox{scroll-margin-top:calc(var(--nav-height) + 12px)}
-    /* Publications: academic cards, console voice */
+    /* Publications: compact full-width strip under the resume */
     #publications{scroll-margin-top:calc(var(--nav-height) + 12px)}
-    .pub-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px 44px;margin-bottom:clamp(38px,6vh,56px)}
-    .pub-head .section-heading{margin-bottom:0}
-    .pub-head-side{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:6px}
+    .pub-strip{
+      margin-bottom:22px;padding:clamp(22px,3vw,32px) clamp(22px,3.4vw,38px) clamp(10px,1.6vw,16px);
+      background:rgba(245,245,247,.94);border:1px solid var(--line-light);border-radius:28px;
+    }
+    .pub-strip-head{
+      display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;
+      padding-bottom:16px;border-bottom:1px solid var(--line-light);
+    }
+    .pub-strip-title{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+    .pub-strip-title .eyebrow{margin:0}
+    .pub-strip-title h2{margin:0;font-size:clamp(23px,2.4vw,29px);white-space:nowrap;line-height:1.05;font-weight:800}
+    .pub-stats{display:flex;flex-wrap:wrap;gap:6px}
+    .pub-stat{padding:5px 10px;border:1px solid var(--line-light);border-radius:999px;background:#fff;color:#424245;font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap}
+    .pub-stat b{color:var(--blue-dark)}
     .scholar-btn{
-      display:inline-flex;align-items:center;gap:11px;min-height:56px;padding:0 26px;border-radius:999px;
-      background:var(--ink);color:#fff;text-decoration:none;font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+      display:inline-flex;align-items:center;gap:9px;min-height:46px;margin-left:auto;padding:0 16px;border-radius:999px;
+      background:var(--ink);color:#fff;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
       transition:transform .2s ease,background-color .2s ease;
     }
     .scholar-btn:hover{background:var(--blue-dark);transform:translateY(-2px)}
-    .scholar-btn svg{width:23px;height:23px;flex:0 0 auto}
-    .pub-stats{display:flex;flex-wrap:wrap;gap:8px}
-    .pub-stats:empty{display:none}
-    .pub-stat{padding:7px 13px;border:1px solid var(--line-light);border-radius:999px;background:rgba(255,255,255,.88);color:#424245;font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.35}
-    .pub-stat b{color:var(--blue-dark)}
-    .pub-list{display:grid;gap:18px}
-    .pub-card{
-      position:relative;padding:clamp(28px,4.4vw,48px);
-      background:rgba(255,255,255,.94);border:1px solid var(--line-light);border-radius:28px;
-      transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+    .scholar-btn svg{width:20px;height:20px;flex:0 0 auto}
+    .pub-lines{margin:0;padding:0;list-style:none}
+    .pub-line{
+      display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 18px;
+      padding:15px 0;
     }
-    .pub-card:hover{border-color:#9fc9f5;transform:translateY(-2px);box-shadow:0 18px 44px rgba(0,60,120,.09)}
-    .pub-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:22px}
-    .pub-venue-chip{
-      display:inline-flex;padding:7px 13px;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
-      font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    .pub-line + .pub-line{border-top:1px solid #e8e8ec}
+    .pub-year-tag{
+      padding:5px 10px;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
+      font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.05em;white-space:nowrap;
     }
-    .pub-year{color:var(--muted-light);font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.1em}
-    .pub-card h3{max-width:920px;margin-bottom:16px;font-size:clamp(30px,4.2vw,50px);line-height:1.04;font-weight:800}
-    .pub-title-link{color:var(--ink);text-decoration:none}
-    .pub-title-link::after{content:"";position:absolute;inset:0;border-radius:28px}
-    .pub-title-link:hover{color:var(--blue-dark)}
-    .pub-title-link .pub-arrow{color:var(--blue);font-size:.62em;vertical-align:.32em;white-space:nowrap}
-    .pub-authors{max-width:860px;margin-bottom:14px;color:#424245;font-size:18px;line-height:1.5;letter-spacing:-.012em}
-    .pub-authors strong{color:var(--ink);font-weight:800}
-    .pub-result{max-width:860px;margin-bottom:18px;color:var(--muted-light);font-size:17.5px;line-height:1.55}
-    .pub-result span{color:var(--blue);font-family:var(--mono);font-size:13.5px;font-weight:800;letter-spacing:.04em}
-    .pub-meta{display:flex;flex-wrap:wrap;gap:8px 30px;margin-bottom:26px;padding-top:18px;border-top:1px solid #e8e8ec}
-    .pub-venue{margin:0;color:#424245;font-size:15.5px;font-weight:680;line-height:1.5}
-    .pub-doi{margin:0;color:var(--muted-light);font-family:var(--mono);font-size:13.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
-    .pub-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px}
-    .pub-actions a{
-      display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;
-      text-decoration:none;font-size:15.5px;font-weight:780;letter-spacing:-.015em;
+    .pub-line-main{min-width:0}
+    .pub-line-title{
+      display:block;color:var(--ink);text-decoration:none;
+      font-size:17px;line-height:1.3;font-weight:760;letter-spacing:-.02em;
+    }
+    .pub-line-title:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:3px}
+    .pub-line-meta{display:block;margin-top:3px;color:var(--muted-light);font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.45}
+    .pub-line-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+    .pub-line-actions a{
+      display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;
+      text-decoration:none;font-size:14px;font-weight:780;letter-spacing:-.015em;white-space:nowrap;
       transition:transform .2s ease,background-color .2s ease,border-color .2s ease;
     }
-    .pub-actions a:hover{transform:translateY(-2px)}
+    .pub-line-actions a:hover{transform:translateY(-2px)}
     .pub-read{background:var(--blue);color:#fff}
     .pub-read:hover{background:var(--blue-dark)}
     .pub-scholar{border:1px solid #c7c7cc;background:#fff;color:var(--ink)}
@@ -776,20 +776,29 @@
     .work-pointer{grid-template-columns:minmax(0,.92fr) minmax(320px,1.08fr)}
     .work-pointer h3{margin-bottom:0}
     .work-pointer-side p{max-width:560px}
-    @media (max-width:900px){.work-pointer{grid-template-columns:1fr}}
+    @media (max-width:900px){
+      .work-pointer{grid-template-columns:1fr}
+      .scholar-btn{margin-left:0}
+      .pub-line{grid-template-columns:auto minmax(0,1fr)}
+      .pub-line-actions{grid-column:2;justify-content:flex-start}
+    }
     @media (max-width:680px){
-      .pub-head-side,.scholar-btn{width:100%}
-      .scholar-btn{justify-content:center}
-      .pub-actions a{flex:1 1 auto;justify-content:center}
+      .scholar-btn{width:100%;justify-content:center}
+      .pub-strip-title h2{white-space:normal}
+      .pub-line{grid-template-columns:1fr;gap:10px}
+      .pub-year-tag{justify-self:start}
+      .pub-line-title{font-size:16px}
+      .pub-line-actions{grid-column:auto}
+      .pub-line-actions a{flex:1 1 0;justify-content:center;padding:0 10px}
     }
     /* Toolbox: category cards with blueprint artwork */
-    .toolbox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .toolbox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
     .tool-card{
       display:flex;flex-direction:column;overflow:hidden;
       background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:26px;
     }
     .tool-art{
-      position:relative;height:168px;overflow:hidden;background:#0d1117;
+      position:relative;height:140px;overflow:hidden;background:#0d1117;
       background-image:linear-gradient(rgba(121,192,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(121,192,255,.13) 1px,transparent 1px);
       background-size:24px 24px;
       border-bottom:1px solid #21262d;
@@ -806,7 +815,7 @@
       position:absolute;left:16px;top:14px;padding:5px 10px;border:1px solid rgba(121,192,255,.45);border-radius:999px;
       background:rgba(1,4,9,.72);color:#79c0ff;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.08em;
     }
-    .tool-card-body{padding:24px 26px 10px}
+    .tool-card-body{padding:22px 26px 14px}
     .tool-card h3{margin-bottom:6px;font-size:26px;line-height:1.08;font-weight:790}
     .tool-card .tool-kicker{margin-bottom:16px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.06em}
     .tool-rows{margin:0;padding:0;list-style:none}
@@ -817,7 +826,7 @@
     .tool-card-wide{grid-column:1 / -1}
     .file-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;margin:4px 0 16px;padding:0;list-style:none;counter-reset:chain}
     .chain-step{
-      position:relative;padding:20px;border:1px solid #e8e8ec;border-radius:20px;background:var(--paper);
+      position:relative;padding:18px;border:1px solid #e8e8ec;border-radius:20px;background:var(--paper);
     }
     .chain-step::after{
       content:"→";position:absolute;right:-27px;top:50%;transform:translateY(-50%);
@@ -842,7 +851,7 @@
       .chain-step:nth-child(2n)::after{content:none}
     }
     @media (max-width:680px){
-      .toolbox-grid{grid-template-columns:1fr}.tool-art{height:150px}
+      .toolbox-grid{grid-template-columns:1fr}.tool-art{height:128px}
       .file-chain{grid-template-columns:1fr;gap:34px}
       .chain-step::after,.chain-step:nth-child(3n)::after{
         content:"↓";right:auto;left:50%;top:auto;bottom:-29px;transform:translateX(-50%);
@@ -893,10 +902,9 @@
       .answer-card{padding:24px 20px}
       .diagram{padding:16px;border-radius:22px}
       .principles{grid-template-columns:1fr}
-      .principle{min-height:0}
-      .principle span{margin-bottom:34px}
-      .highlight{min-height:360px;padding:28px}
-      .highlight.wide{min-height:430px}
+      .principle span{margin-bottom:20px}
+      .highlight{padding:28px}
+      .highlight.wide{min-height:300px}
       .gauge-art,.road-art{top:24px;right:20px;width:190px}
       .post-body{font-size:18px}
       .contact-links a{width:100%;justify-content:center}
@@ -917,10 +925,10 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#home" data-nav="home">← Both sides</a>
         <a href="#professional" data-nav="professional">Professional</a>
-        <a href="#personal" data-nav="personal">Personal</a>
+        <a href="#publications" data-nav="publications">Publications</a>
         <a href="#toolbox" data-nav="toolbox">Toolbox</a>
         <a href="#work" data-nav="work">Selected work</a>
-        <a href="#publications" data-nav="publications">Publications</a>
+        <a href="#personal" data-nav="personal">Personal</a>
         <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
@@ -982,7 +990,7 @@
         <p class="status-readout"><span class="ok">[ OK ]</span> <span class="key">role:</span> Aspire Tech Services · <span class="key">current:</span> BofA SOAR migration · <span class="key">triage:</span> live · <span class="key">certs:</span> SC-900, Tines Core+Advanced · <span class="key">papers:</span> 2 · <span class="key">studying:</span> SC-100</p>
       </div>
 
-      <div class="section section-white">
+      <div class="section section-white section-tight-top">
         <div class="wrap">
           <div class="resume-panel reveal" id="resume">
             <div>
@@ -994,6 +1002,45 @@
               <a class="resume-btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume (PDF) ↗</a>
               <p class="resume-meta">3 pages · experience, projects, publications</p>
             </div>
+          </div>
+          <div class="pub-strip reveal" id="publications" aria-labelledby="publications-title">
+            <div class="pub-strip-head">
+              <div class="pub-strip-title">
+                <p class="eyebrow blue">// publications</p>
+                <h2 id="publications-title">Peer-reviewed, not just posted.</h2>
+              </div>
+              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics">
+                <span class="pub-stat"><b>2</b> papers</span>
+                <span class="pub-stat">Citations: <b>1</b></span>
+                <span class="pub-stat">h-index: <b>1</b></span>
+                <span class="pub-stat">Fordham verified</span>
+              </div>
+              <a class="scholar-btn" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 9 12 14l9.5-5L12 4z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9v5"/></svg>Google Scholar profile ↗</a>
+            </div>
+            <ul class="pub-lines">
+              <li class="pub-line">
+                <span class="pub-year-tag">[2026]</span>
+                <span class="pub-line-main">
+                  <a class="pub-line-title" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer" aria-label="Read paper: WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification">WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification</a>
+                  <span class="pub-line-meta">Procedia Computer Science · first author · 96% identification accuracy</span>
+                </span>
+                <span class="pub-line-actions">
+                  <a class="pub-read" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                  <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                </span>
+              </li>
+              <li class="pub-line">
+                <span class="pub-year-tag">[2025]</span>
+                <span class="pub-line-main">
+                  <a class="pub-line-title" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats">Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats</a>
+                  <span class="pub-line-meta">IEEE WF-PST · first author · cited by 1</span>
+                </span>
+                <span class="pub-line-actions">
+                  <a class="pub-read" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                  <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+                </span>
+              </li>
+            </ul>
           </div>
           <div class="ask-panel reveal" aria-labelledby="ask-title">
             <div>
@@ -1118,6 +1165,7 @@
                 <ul class="tool-rows">
                   <li><span class="tool-name">Cisco IOS</span><span class="tool-use">ACLs, port security, secure routing on banking networks.</span></li>
                   <li><span class="tool-name">tshark</span><span class="tool-use">Traffic verification after changes, the command-line side of packet analysis.</span></li>
+                  <li><span class="tool-name">NetRecon</span><span class="tool-use">Recon inventory tooling built on Nmap and Naabu, public on GitHub.</span></li>
                 </ul>
               </div>
             </article>
@@ -1385,6 +1433,7 @@
               <p class="evidence-label">[ DETECTION + RESPONSE ]</p>
               <h3>Detection and response</h3>
               <p>Alert triage, incident response, log analysis, detection engineering, MITRE ATT&amp;CK mapping, Atomic Red Team.</p>
+              <p>The Sentinel honeypot captured real brute-force attempts, and those logs became KQL detections.</p>
               <div class="evidence-chips">
                 <a href="https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot" target="_blank" rel="noopener noreferrer">Sentinel honeypot: real brute-force captures ↗</a>
               </div>
@@ -1404,6 +1453,7 @@
               <p class="evidence-label">[ NETWORK ENGINEERING ]</p>
               <h3>Network engineering</h3>
               <p>Cisco ACLs, port security, and secure routing, hardened for banking clients. Reconnaissance tooling with Nmap and Naabu.</p>
+              <p>Three banking clients hardened at Express Systems Limited, with incident documentation for every escalation.</p>
               <div class="evidence-chips">
                 <a href="https://github.com/fahimnafis2025/NetRecon" target="_blank" rel="noopener noreferrer">NetRecon ↗</a>
                 <a href="https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner" target="_blank" rel="noopener noreferrer">AWS S3 scanner ↗</a>
@@ -1666,69 +1716,8 @@
                 <h3>Published research</h3>
               </div>
               <div class="work-pointer-side">
-                <p>Two peer-reviewed papers, first author on both, now in their own section with links to read each paper.</p>
-                <a class="work-link" href="#publications">See Publications ↓</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <div class="section" id="publications">
-        <div class="wrap">
-          <div class="pub-head reveal">
-            <div class="section-heading">
-              <p class="eyebrow blue">// publications</p>
-              <h2>Peer-reviewed,<br />not just posted.</h2>
-              <p>Two papers, first author on both. Click a paper to open it, or check the record on Google Scholar.</p>
-            </div>
-            <div class="pub-head-side">
-              <a class="scholar-btn" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 9 12 14l9.5-5L12 4z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9v5"/></svg>Google Scholar profile ↗</a>
-              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics">
-                <span class="pub-stat"><b>2</b> peer-reviewed papers</span>
-                <span class="pub-stat">Citations: <b>1</b></span>
-                <span class="pub-stat">h-index: <b>1</b></span>
-                <span class="pub-stat">Fordham verified</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pub-list">
-            <article class="pub-card reveal">
-              <div class="pub-top">
-                <span class="pub-venue-chip">[01] Procedia Computer Science</span>
-                <span class="pub-year">2026</span>
-              </div>
-              <h3><a class="pub-title-link" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer" aria-label="Read paper: WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification">WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
-              <p class="pub-authors"><strong>MD Fahim Nafis</strong>, Mohamed Rahouti, Abdellah Chehri, Kaiqi Xiong, Thaier Hayajneh</p>
-              <p class="pub-result"><span>result:</span> Lightweight Siamese CNN on CSI heatmaps; 96% human-identification accuracy.</p>
-              <div class="pub-meta">
-                <p class="pub-venue">Procedia Computer Science, vol. 292, pp. 360-369, 2026. Open access.</p>
-                <p class="pub-doi">doi: 10.1016/j.procs.2026.09.112</p>
-                <p class="pub-doi">citations: not yet shown on Scholar</p>
-              </div>
-              <div class="pub-actions">
-                <a class="pub-read" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
-              </div>
-            </article>
-
-            <article class="pub-card reveal">
-              <div class="pub-top">
-                <span class="pub-venue-chip">[02] IEEE WF-PST</span>
-                <span class="pub-year">2025</span>
-              </div>
-              <h3><a class="pub-title-link" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats">Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
-              <p class="pub-authors"><strong>Md Fahim Nafis</strong>, Mohamed Rahouti, Yasmine Medjadba, Hamza Drid</p>
-              <p class="pub-result"><span>result:</span> Siamese few-shot learning detects zero-day intrusions from a handful of examples per class.</p>
-              <div class="pub-meta">
-                <p class="pub-venue">IEEE World Forum on Public Safety Technology (WF-PST) 2025.</p>
-                <p class="pub-doi">doi: 10.1109/WF-PST65083.2025.00029</p>
-                <p class="pub-doi">cited by: 1 on Google Scholar</p>
-              </div>
-              <div class="pub-actions">
-                <a class="pub-read" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+                <p>Two peer-reviewed papers, first author on both: 96% WiFi CSI identification accuracy, and Siamese networks for zero-day detection. Both sit right under the resume at the top of this page, with DOI and Scholar links.</p>
+                <a class="work-link" href="#publications">See Publications ↑</a>
               </div>
             </article>
           </div>
@@ -1745,22 +1734,22 @@
             <article class="principle reveal">
               <span>01</span>
               <h3>Accuracy over speed</h3>
-              <p>A fast wrong verdict is worse than a careful one.</p>
+              <p>A fast wrong verdict is worse than a careful one. The triage pipeline scores deterministically; the AI layer explains, never overrides.</p>
             </article>
             <article class="principle reveal">
               <span>02</span>
               <h3>No hardcoding</h3>
-              <p>A list of blocked phrases is whack-a-mole, not a fix.</p>
+              <p>A list of blocked phrases is whack-a-mole, not a fix. General fixes over phrase lists, in detection logic and in code.</p>
             </article>
             <article class="principle reveal">
               <span>03</span>
               <h3>Verify before shipping</h3>
-              <p>Claims get checked against evidence before they go out.</p>
+              <p>Claims get checked against evidence before they go out. Papers, repos, and profiles are linked so every claim can be opened.</p>
             </article>
             <article class="principle reveal">
               <span>04</span>
               <h3>AI-assisted, human-reviewed</h3>
-              <p>Tools can draft and build. I review what carries my name.</p>
+              <p>Tools can draft and build. I review what carries my name, and the final decision stays human.</p>
             </article>
           </div>
           <a class="side-door" href="#personal">
