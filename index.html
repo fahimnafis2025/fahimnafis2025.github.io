@@ -418,6 +418,85 @@
     .systems-strip .ok{color:#7ee787;font-weight:800}
     .systems-strip .wait{color:var(--amber);font-weight:800}
     .systems-strip .tbd{color:#8e8e96;font-weight:800}
+    .discord-pulse{color:var(--amber-soft);animation:discord-pulse 2.2s ease-in-out infinite}
+    @keyframes discord-pulse{0%,100%{opacity:1}50%{opacity:.42}}
+    @media (prefers-reduced-motion:reduce){.discord-pulse{animation:none}}
+    /* Personal hero with featured photo */
+    .personal-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+    .personal-hero h1{font-size:clamp(56px,7.6vw,112px)}
+    .hero-photo{
+      display:block;overflow:hidden;border-radius:30px;text-decoration:none;
+      border:1px solid rgba(245,181,68,.5);background:var(--charcoal);
+      box-shadow:0 24px 70px rgba(245,181,68,.14),0 18px 44px rgba(0,0,0,.45);
+      transition:transform .25s ease,border-color .25s ease;
+    }
+    .hero-photo:hover{transform:translateY(-3px);border-color:var(--amber)}
+    .hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+    .hero-photo-caption{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;
+      padding:16px 20px;color:#e8e8ea;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.03em;line-height:1.45;
+    }
+    .hero-photo-caption span:last-child{color:var(--amber-soft)}
+    /* Garage / desk / now playing */
+    .personal-block{margin-top:16px;padding:clamp(28px,4.4vw,48px);border:1px solid var(--line-dark);border-radius:30px;background:rgba(21,21,23,.92)}
+    .personal-block .block-label{margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
+    .personal-block h3{margin-bottom:12px;font-size:clamp(34px,4.6vw,58px);line-height:.98;font-weight:800}
+    .personal-block .block-intro{max-width:680px;margin-bottom:30px;color:#c7c7cc;font-size:18px;line-height:1.5}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project-card{display:flex;flex-direction:column;padding:24px;border:1px solid #2e2e34;border-radius:24px;background:rgba(5,5,5,.5)}
+    .project-card h4{margin:0 0 10px;font-size:24px;line-height:1.08;font-weight:790;letter-spacing:-.03em}
+    .project-card p{margin-bottom:20px;color:#c7c7cc;font-size:16px;line-height:1.52}
+    .status-chip{
+      align-self:flex-start;margin-top:auto;padding:7px 12px;border-radius:999px;
+      font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.09em;line-height:1.3;
+    }
+    .status-chip.progress{border:1px solid rgba(126,231,135,.5);background:rgba(126,231,135,.09);color:#7ee787}
+    .status-chip.undecided{border:1px solid rgba(245,181,68,.55);background:rgba(245,181,68,.1);color:var(--amber-soft)}
+    .project-link{
+      display:inline-flex;align-items:center;min-height:46px;margin-top:26px;padding:0 20px;border-radius:999px;
+      background:var(--amber);color:#000;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.015em;
+      transition:transform .2s ease,background-color .2s ease;
+    }
+    .project-link:hover{transform:translateY(-2px);background:var(--amber-soft)}
+    .desk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+    .desk-item{padding:4px 28px 4px 0}
+    .desk-item + .desk-item{padding-left:28px;border-left:1px solid #2e2e34}
+    .desk-item h4{margin:0 0 10px;font-size:23px;line-height:1.1;font-weight:790;letter-spacing:-.03em}
+    .desk-item p{margin-bottom:0;color:#c7c7cc;font-size:16px;line-height:1.55}
+    .desk-item .desk-tag{display:block;margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
+    .rotation-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .rotation-card{padding:22px;border:1px solid #2e2e34;border-radius:22px;background:rgba(5,5,5,.5)}
+    .rotation-card .rotation-tag{display:block;margin-bottom:34px;color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.08em}
+    .rotation-card h4{margin:0 0 8px;font-size:23px;line-height:1.08;font-weight:790;letter-spacing:-.03em}
+    .rotation-card p{margin-bottom:0;color:#a7a7ad;font-size:15px;line-height:1.45}
+    .now-playing-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
+    .now-playing-foot .squad-line{margin:0;color:var(--amber-soft);font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.55}
+    .discord-chip{
+      display:inline-flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
+      border:1px solid rgba(245,181,68,.55);background:rgba(245,181,68,.1);
+      color:var(--amber-soft);font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.04em;
+    }
+    .discord-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber);animation:discord-pulse 2.2s ease-in-out infinite}
+    @media (prefers-reduced-motion:reduce){.discord-chip::before{animation:none}}
+    @media (max-width:900px){
+      .personal-hero{grid-template-columns:1fr}
+      .project-grid,.desk-grid{grid-template-columns:1fr}
+      .desk-item{padding:22px 0}
+      .desk-item + .desk-item{padding-left:0;border-left:0;border-top:1px solid #2e2e34}
+      .desk-item:first-child{padding-top:0}
+      .desk-item:last-child{padding-bottom:0}
+      .rotation-grid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:680px){.rotation-grid{grid-template-columns:1fr}.rotation-card .rotation-tag{margin-bottom:18px}}
+    /* Personal grid: cards size to content, never stretch beside a tall neighbor */
+    .highlight-grid,.fun-grid{align-items:start}
+    .highlight.wide{min-height:340px}
+    .highlight.drives-panel{min-height:0;justify-content:flex-start;padding-top:clamp(150px,17vw,190px)}
+    .drives-panel .road-art{top:22px;right:22px;left:22px;width:auto;opacity:.95}
+    .drives-panel .drives-lines{position:relative;display:grid;gap:12px;max-width:560px}
+    .drives-panel .drives-lines p{font-size:17.5px}
+    .drive-chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+    .drive-chips span{padding:7px 13px;border:1px solid rgba(245,181,68,.5);border-radius:999px;background:rgba(245,181,68,.09);color:var(--amber-soft);font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.35}
     .fun-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
     .fun-panel{padding:clamp(26px,4vw,42px);border:1px solid var(--line-dark);border-radius:30px;background:rgba(21,21,23,.92)}
     .fun-panel h3{margin-bottom:12px;font-size:clamp(30px,4vw,46px);line-height:1;font-weight:800}
@@ -1578,8 +1657,12 @@
             </div>
             <div class="pub-head-side">
               <a class="scholar-btn" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 9 12 14l9.5-5L12 4z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9v5"/></svg>Google Scholar profile ↗</a>
-              <!-- Citation stat chips slot: filled after Scholar verification. -->
-              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics"></div>
+              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics">
+                <span class="pub-stat"><b>2</b> peer-reviewed papers</span>
+                <span class="pub-stat">Citations: <b>1</b></span>
+                <span class="pub-stat">h-index: <b>1</b></span>
+                <span class="pub-stat">Fordham verified</span>
+              </div>
             </div>
           </div>
 
@@ -1595,6 +1678,7 @@
               <div class="pub-meta">
                 <p class="pub-venue">Procedia Computer Science, vol. 292, pp. 360-369, 2026. Open access.</p>
                 <p class="pub-doi">doi: 10.1016/j.procs.2026.09.112</p>
+                <p class="pub-doi">citations: not yet shown on Scholar</p>
               </div>
               <div class="pub-actions">
                 <a class="pub-read" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
@@ -1613,6 +1697,7 @@
               <div class="pub-meta">
                 <p class="pub-venue">IEEE World Forum on Public Safety Technology (WF-PST) 2025.</p>
                 <p class="pub-doi">doi: 10.1109/WF-PST65083.2025.00029</p>
+                <p class="pub-doi">cited by: 1 on Google Scholar</p>
               </div>
               <div class="pub-actions">
                 <a class="pub-read" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
@@ -1680,10 +1765,16 @@
 
     <!-- Personal -->
     <section class="view personal-page" id="view-personal" aria-labelledby="personal-title">
-      <div class="wrap page-hero">
-        <p class="eyebrow amber">// personal · off duty</p>
-        <h1 id="personal-title">Fahim,<br />personally.</h1>
-        <p class="lead">Drives, the car, games, photography and life outside of work.</p>
+      <div class="wrap page-hero personal-hero">
+        <div>
+          <p class="eyebrow amber">// personal · off duty</p>
+          <h1 id="personal-title">Fahim,<br />personally.</h1>
+          <p class="lead">Drives, the car, games, photography and life outside of work.</p>
+        </div>
+        <a class="hero-photo reveal" href="https://www.flickr.com/photos/148656101@N04/54805136162/" target="_blank" rel="noopener noreferrer">
+          <img src="https://live.staticflickr.com/65535/54805136162_8daf8ba682_b.jpg" alt="Light Painted Z, Fahim's 350Z painted with light at night" />
+          <span class="hero-photo-caption"><span>Light Painted Z. Shot on the A7R2.</span><span>Flickr ↗</span></span>
+        </a>
       </div>
 
       <div class="section" style="padding-top:0">
@@ -1691,12 +1782,15 @@
           <div class="systems-strip" aria-label="Systems status">
             <span><span class="ok">[ OK ]</span> 350Z</span>
             <span><span class="ok">[ OK ]</span> A7R2 charged</span>
+            <span class="discord-pulse"><span class="wait">[ .. ]</span> Discord connecting...</span>
+            <span><span class="ok">[ OK ]</span> Steam: GI13 online</span>
+            <span><span class="ok">[ OK ]</span> Flickr: 739 photos</span>
             <span><span class="wait">[ .. ]</span> Warhammer assembling</span>
             <span><span class="tbd">[ -- ]</span> next touge TBD</span>
           </div>
 
           <div class="fun-grid">
-            <article class="fun-panel reveal">
+            <article class="fun-panel reveal" id="gauge-demo" style="scroll-margin-top:calc(var(--nav-height) + 16px)">
               <p class="fun-label">// try_it · artificial_horizon.demo</p>
               <h3>Fly the dashboard.</h3>
               <p>The gauge I’m building for the Z, in miniature. Move your mouse or drag. It rolls and pitches like the real thing.</p>
@@ -1736,15 +1830,26 @@
               <p>Orange on black, like the stock gauges.</p>
             </article>
 
-            <article class="highlight reveal">
-              <svg class="road-art" viewBox="0 0 340 170" aria-hidden="true">
+            <article class="highlight drives-panel reveal">
+              <svg class="road-art" viewBox="0 0 340 170" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
                 <path d="M20 150 C110 104 150 128 206 82 C248 48 292 52 326 24" fill="none" stroke="#f5b544" stroke-width="4" stroke-linecap="round"/>
                 <path d="M20 166 C112 122 158 142 218 94 C258 62 298 68 326 44" fill="none" stroke="#55555c" stroke-width="3" stroke-linecap="round"/>
+                <path d="M20 132 C104 92 152 112 210 68 C252 38 294 40 326 12" fill="none" stroke="rgba(245,181,68,.35)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 10"/>
                 <circle cx="326" cy="24" r="7" fill="#f5b544"/>
+                <circle cx="20" cy="150" r="5" fill="#8e8e96"/>
               </svg>
               <p class="highlight-label">Drives</p>
               <h3>The long way home.</h3>
-              <p>Roads worth taking slowly.</p>
+              <div class="drives-lines">
+                <p>Roads worth taking slowly.</p>
+                <p>Night drives are the reset button. Empty roads, full tank, no destination required.</p>
+                <p>The Z was built for corners. Touge thoughts are always loading.</p>
+              </div>
+              <div class="drive-chips">
+                <span>NYZE Bear Mountain cruise</span>
+                <span>Next touge: TBD</span>
+                <span>5 by 5, ready for take off</span>
+              </div>
             </article>
 
             <article class="highlight highlight-tall reveal">
@@ -1864,6 +1969,89 @@
               </div>
             </article>
           </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:0" aria-label="Garage, desk and now playing">
+        <div class="wrap">
+          <article class="personal-block reveal">
+            <p class="block-label">// in_the_garage</p>
+            <h3>The Z is a project, always.</h3>
+            <p class="block-intro">One car, three open tabs. The full-size one, the dashboard inside it, and the small one on the shelf.</p>
+            <div class="project-grid">
+              <div class="project-card">
+                <h4>Artificial horizon gauges</h4>
+                <p>Two round displays, one IMU, zero CAN bus. Soldering era.</p>
+                <span class="status-chip progress">IN PROGRESS</span>
+              </div>
+              <div class="project-card">
+                <h4>Head unit</h4>
+                <p>Flip-up hides the gauges, double-DIN eats the cubby. The geometry war continues.</p>
+                <span class="status-chip undecided">UNDECIDED</span>
+              </div>
+              <div class="project-card">
+                <h4>1/18 scale Z</h4>
+                <p>Konig Dekagram faces for the model. The small Z gets wheels too.</p>
+                <span class="status-chip progress">IN PROGRESS</span>
+              </div>
+            </div>
+            <a class="project-link" href="#gauge-demo">Try the gauge demo ↑</a>
+          </article>
+
+          <article class="personal-block reveal">
+            <p class="block-label">// on_the_desk</p>
+            <h3>Shelves, figures, glass.</h3>
+            <p class="block-intro">The desk is where the hobbies queue up and wait their turn.</p>
+            <div class="desk-grid">
+              <div class="desk-item">
+                <span class="desk-tag">SCALE MODELS</span>
+                <h4>Scale model collector</h4>
+                <p>The scrapbook includes shelves. 1/18 mostly, Z-heavy.</p>
+              </div>
+              <div class="desk-item">
+                <span class="desk-tag">WARHAMMER 40K</span>
+                <h4>Warhammer 40K</h4>
+                <p>Space Marine 2 got me. Figures assembling, painting skills pending.</p>
+              </div>
+              <div class="desk-item">
+                <span class="desk-tag">PHOTOGRAPHY KIT</span>
+                <h4>Photography kit</h4>
+                <p>A7R2, 50mm prime, prism and mist filters for photos that feel a little unreal.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="personal-block reveal">
+            <p class="block-label">// now_playing</p>
+            <h3>In rotation right now.</h3>
+            <p class="block-intro">Four games, four moods. The hours are up in Most played. This is the current queue.</p>
+            <div class="rotation-grid">
+              <div class="rotation-card">
+                <span class="rotation-tag">FOREVER GAME</span>
+                <h4>No Man’s Sky</h4>
+                <p>Endless exploring, zero pressure.</p>
+              </div>
+              <div class="rotation-card">
+                <span class="rotation-tag">SQUAD NIGHTS</span>
+                <h4>Wardogs</h4>
+                <p>Every decision counts, feels like real war.</p>
+              </div>
+              <div class="rotation-card">
+                <span class="rotation-tag">CHORE MODE</span>
+                <h4>Age of Empires IV</h4>
+                <p>Lifelong love. Pro lessons made it homework.</p>
+              </div>
+              <div class="rotation-card">
+                <span class="rotation-tag">FOR THE EMPEROR</span>
+                <h4>Space Marine 2</h4>
+                <p>The one that pulled me into Warhammer.</p>
+              </div>
+            </div>
+            <div class="now-playing-foot">
+              <p class="squad-line">Usual squad: L1MBO, Cyphonhawkex, Yasha, Greekarmo.</p>
+              <span class="discord-chip discord-pulse">Discord: connecting...</span>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -2285,6 +2473,7 @@
         else if (hash === "work") showView("professional", "selected-work");
         else if (hash === "publications") showView("professional", "publications");
         else if (hash === "toolbox") showView("professional", "toolbox");
+        else if (hash === "gauge-demo") showView("personal", "gauge-demo");
         else if (hash === "contact") {
           if (currentView === "home") showView("professional");
           else if (!document.getElementById("view-" + currentView).classList.contains("is-active")) showView(currentView);
