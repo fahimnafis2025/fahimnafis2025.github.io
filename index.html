@@ -812,9 +812,9 @@
         <a href="#home" data-nav="home">← Both sides</a>
         <a href="#professional" data-nav="professional">Professional</a>
         <a href="#personal" data-nav="personal">Personal</a>
+        <a href="#toolbox" data-nav="toolbox">Toolbox</a>
         <a href="#work" data-nav="work">Selected work</a>
         <a href="#publications" data-nav="publications">Publications</a>
-        <a href="#toolbox" data-nav="toolbox">Toolbox</a>
         <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
@@ -905,502 +905,6 @@
                 <p class="answer-source" id="answer-source"></p>
               </article>
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section" id="selected-work">
-        <div class="wrap">
-          <div class="section-heading reveal">
-            <p class="eyebrow blue">// selected work</p>
-            <h2>Built to make<br />decisions clearer.</h2>
-            <p>Automation should reduce noise, preserve evidence, and leave the important judgment to a human.</p>
-          </div>
-
-          <div class="work-list">
-            <article class="work-entry reveal">
-              <div>
-                <p class="work-number">[ LIVE ] inbox-triage</p>
-                <h3>Inbox Email Triage</h3>
-                <div class="work-body">
-                  <p>A 27-step Tines story, live since November 2026, that reads every suspicious email the way an analyst would. It parses the raw message itself: real sender IP from the Received chain, SHA-256 of decoded attachments, URLs taken from links rather than raw HTML. Header authentication (SPF, DKIM, DMARC) is checked in Python.</p>
-                  <p>Indicators are enriched through VirusTotal, AbuseIPDB, AlienVault OTX, and urlscan. A deterministic scoring engine produces a trust score from 100 (safe) to 0 (malicious), banded Safe, Suspicious, Malicious. The AI layer only explains the verdict in plain language. It cannot override the score.</p>
-                  <p>A gate routes Malicious mail to the Slack alert channel and everything else to a log channel, so analysts see signal, not noise. Every report ends with one line: FINAL VERDICT: EMAIL IS MALICIOUS, SUSPICIOUS, or SAFE.</p>
-                </div>
-                <p class="stack-line">Tines · Python · SPF/DKIM/DMARC · VirusTotal · AbuseIPDB · OTX · urlscan · Slack</p>
-              </div>
-              <div class="diagram" role="img" aria-label="Detailed flow diagram: IMAP intake, parse and extract indicators, header authentication, enrichment through four vendors, deterministic score and verdict, then a gate routing Malicious mail to a Slack alert channel and Safe or Suspicious mail to a log channel">
-                <svg viewBox="0 0 620 420" aria-hidden="true">
-<defs><marker id="arrow-blue-1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
-                  <rect class="node-dark" x="20" y="28" width="170" height="78" rx="18"/>
-                  <text class="svg-title svg-white" x="105" y="62" text-anchor="middle">IMAP intake</text>
-                  <text class="svg-xs-white" x="105" y="84" text-anchor="middle">suspicious email</text>
-                  <path class="flow-accent" d="M194 67 H220" marker-end="url(#arrow-blue-1)"/>
-                  <rect class="node" x="225" y="28" width="170" height="78" rx="18"/>
-                  <text class="svg-title" x="310" y="62" text-anchor="middle">Parse + extract</text>
-                  <text class="svg-xs" x="310" y="84" text-anchor="middle">sender IP, SHA-256, URLs</text>
-                  <path class="flow-accent" d="M399 67 H425" marker-end="url(#arrow-blue-1)"/>
-                  <rect class="node-accent" x="430" y="28" width="170" height="78" rx="18"/>
-                  <text class="svg-title" x="515" y="62" text-anchor="middle">Header auth</text>
-                  <text class="svg-xs" x="515" y="84" text-anchor="middle">SPF · DKIM · DMARC</text>
-                  <path class="flow-accent" d="M515 110 V138" marker-end="url(#arrow-blue-1)"/>
-                  <rect class="node" x="430" y="144" width="170" height="84" rx="18"/>
-                  <text class="svg-title" x="515" y="176" text-anchor="middle">Enrichment</text>
-                  <text class="svg-xs" x="515" y="197" text-anchor="middle">VirusTotal · AbuseIPDB</text>
-                  <text class="svg-xs" x="515" y="215" text-anchor="middle">OTX · urlscan</text>
-                  <path class="flow-accent" d="M426 186 H400" marker-end="url(#arrow-blue-1)"/>
-                  <rect class="node-accent" x="225" y="144" width="170" height="84" rx="18"/>
-                  <text class="svg-title" x="310" y="176" text-anchor="middle">Score + verdict</text>
-                  <text class="svg-xs" x="310" y="197" text-anchor="middle">trust 100 safe to 0</text>
-                  <text class="svg-xs" x="310" y="215" text-anchor="middle">AI explains, never overrides</text>
-                  <path class="flow-accent" d="M221 186 H195" marker-end="url(#arrow-blue-1)"/>
-                  <rect class="node-dark" x="20" y="144" width="170" height="84" rx="18"/>
-                  <text class="svg-title svg-white" x="105" y="184" text-anchor="middle">Gate</text>
-                  <text class="svg-xs-white" x="105" y="206" text-anchor="middle">route by band</text>
-                  <path class="flow-accent" d="M70 232 V262 H140" marker-end="url(#arrow-blue-1)"/>
-                  <path class="flow-accent" d="M140 232 V262 H460" marker-end="url(#arrow-blue-1)"/>
-                  <rect class="node-dark" x="20" y="268" width="260" height="70" rx="18"/>
-                  <text class="svg-title svg-white" x="150" y="300" text-anchor="middle">Slack alert channel</text>
-                  <text class="svg-xs-white" x="150" y="321" text-anchor="middle">Malicious</text>
-                  <rect class="node" x="340" y="268" width="260" height="70" rx="18"/>
-                  <text class="svg-title" x="470" y="300" text-anchor="middle">Log channel</text>
-                  <text class="svg-xs" x="470" y="321" text-anchor="middle">Safe · Suspicious</text>
-                  <text class="svg-mono" x="310" y="378" text-anchor="middle">FINAL VERDICT: MALICIOUS, SUSPICIOUS, or SAFE</text>
-                  <text class="svg-xs" x="310" y="402" text-anchor="middle">27-step Tines story · live since November 2026</text>
-                </svg>
-              </div>
-            </article>
-
-            <article class="work-entry reveal">
-              <div>
-                <p class="work-number">[ IDEA ] soc-l1-concept</p>
-                <h3>SOC L1 idea</h3>
-                <div class="work-body">
-                  <p>A lightweight L1 layer that sits on a team's own Splunk instead of replacing it. Notable events get enriched with asset, identity, and threat-intel context, then correlated so a handful of related alerts become one incident with an evidence pack: timeline, indicators, affected assets.</p>
-                  <p>False positives feed a tuning loop instead of an analyst's patience. The output is a short, clear report a human can act on in minutes. An idea I am developing, not a service.</p>
-                </div>
-                <p class="stack-line">Splunk · correlation · enrichment · tuning · reporting</p>
-              </div>
-              <div class="diagram" role="img" aria-label="Flow diagram: Splunk notable events get context enrichment, correlation groups related alerts into an incident evidence pack, an analyst decides, and false positives feed a tuning loop back to Splunk">
-                <svg viewBox="0 0 620 384" aria-hidden="true">
-<defs><marker id="arrow-blue-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
-                  <rect class="node-dark" x="20" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title svg-white" x="105" y="70" text-anchor="middle">Splunk</text>
-                  <text class="svg-xs-white" x="105" y="92" text-anchor="middle">notable events</text>
-                  <path class="flow-accent" d="M194 75 H220" marker-end="url(#arrow-blue-2)"/>
-                  <rect class="node" x="225" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title" x="310" y="68" text-anchor="middle">Context</text>
-                  <text class="svg-title" x="310" y="90" text-anchor="middle">enrichment</text>
-                  <text class="svg-xs" x="310" y="108" text-anchor="middle">asset · identity · intel</text>
-                  <path class="flow-accent" d="M399 75 H425" marker-end="url(#arrow-blue-2)"/>
-                  <rect class="node-accent" x="430" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title" x="515" y="70" text-anchor="middle">Correlation</text>
-                  <text class="svg-xs" x="515" y="92" text-anchor="middle">related alerts, grouped</text>
-                  <path class="flow-accent" d="M515 120 V156" marker-end="url(#arrow-blue-2)"/>
-                  <rect class="node" x="430" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title" x="515" y="194" text-anchor="middle">Incident</text>
-                  <text class="svg-title" x="515" y="216" text-anchor="middle">evidence pack</text>
-                  <text class="svg-xs" x="515" y="237" text-anchor="middle">timeline · indicators · assets</text>
-                  <path class="flow-accent" d="M426 208 H400" marker-end="url(#arrow-blue-2)"/>
-                  <rect class="node-dark" x="225" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title svg-white" x="310" y="200" text-anchor="middle">Analyst decision</text>
-                  <text class="svg-xs-white" x="310" y="224" text-anchor="middle">act in minutes</text>
-                  <path class="flow-accent" d="M221 208 H195" marker-end="url(#arrow-blue-2)"/>
-                  <rect class="node-accent" x="20" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title" x="105" y="200" text-anchor="middle">Tuning feedback</text>
-                  <text class="svg-xs" x="105" y="224" text-anchor="middle">false positives</text>
-                  <path class="flow-line" d="M105 258 V302 H105 V122" marker-end="url(#arrow-blue-2)"/>
-                  <text class="svg-xs" x="310" y="330" text-anchor="middle">feedback loop: tune the detection, not the analyst</text>
-                  <text class="svg-mono" x="310" y="362" text-anchor="middle">one incident · one evidence pack · one clear report</text>
-                </svg>
-              </div>
-            </article>
-
-            <article class="work-entry reveal">
-              <div>
-                <p class="work-number">[ LAB ] automation-lab</p>
-                <h3>Splunk + Tines Automation Lab</h3>
-                <div class="work-body">
-                  <p>My lab for the repeatable parts of triage, tested end to end. Splunk detections hand off to Tines stories that enrich indicators, check file capabilities with Mandiant capa, classify noisy IPs with GreyNoise, and assemble the evidence before a human ever sees the alert.</p>
-                  <p>The final decision stays human, and every decision is documented so the next analyst inherits the reasoning, not just the verdict. The email phishing pipeline is the flagship scenario.</p>
-                </div>
-                <p class="stack-line">Splunk SPL · Tines SOAR · Mandiant capa · GreyNoise · human decision</p>
-              </div>
-              <div class="diagram" role="img" aria-label="Flow diagram: a Splunk detection hands off to a Tines story, enrichment with Mandiant capa and GreyNoise builds an evidence pack, a human decides, the outcome is documented, and feedback tunes the detection">
-                <svg viewBox="0 0 620 384" aria-hidden="true">
-<defs><marker id="arrow-blue-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
-                  <rect class="node-dark" x="20" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title svg-white" x="105" y="68" text-anchor="middle">Splunk</text>
-                  <text class="svg-xs-white" x="105" y="90" text-anchor="middle">detection fires</text>
-                  <path class="flow-accent" d="M194 75 H220" marker-end="url(#arrow-blue-3)"/>
-                  <rect class="node-accent" x="225" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title" x="310" y="68" text-anchor="middle">Tines story</text>
-                  <text class="svg-xs" x="310" y="90" text-anchor="middle">SOAR handoff</text>
-                  <path class="flow-accent" d="M399 75 H425" marker-end="url(#arrow-blue-3)"/>
-                  <rect class="node" x="430" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title" x="515" y="66" text-anchor="middle">Enrichment</text>
-                  <text class="svg-xs" x="515" y="87" text-anchor="middle">Mandiant capa</text>
-                  <text class="svg-xs" x="515" y="105" text-anchor="middle">GreyNoise · intel</text>
-                  <path class="flow-accent" d="M515 120 V156" marker-end="url(#arrow-blue-3)"/>
-                  <rect class="node" x="430" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title" x="515" y="202" text-anchor="middle">Evidence pack</text>
-                  <text class="svg-xs" x="515" y="226" text-anchor="middle">assembled first</text>
-                  <path class="flow-accent" d="M426 208 H400" marker-end="url(#arrow-blue-3)"/>
-                  <rect class="node-dark" x="225" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title svg-white" x="310" y="200" text-anchor="middle">Human decision</text>
-                  <text class="svg-xs-white" x="310" y="224" text-anchor="middle">final call stays human</text>
-                  <path class="flow-accent" d="M221 208 H195" marker-end="url(#arrow-blue-3)"/>
-                  <rect class="node-accent" x="20" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title" x="105" y="196" text-anchor="middle">Documented</text>
-                  <text class="svg-title" x="105" y="218" text-anchor="middle">outcome</text>
-                  <text class="svg-xs" x="105" y="239" text-anchor="middle">reasoning kept</text>
-                  <path class="flow-line" d="M105 258 V302 H105 V122" marker-end="url(#arrow-blue-3)"/>
-                  <text class="svg-xs" x="310" y="330" text-anchor="middle">feedback loop to detection tuning</text>
-                  <text class="svg-mono" x="310" y="362" text-anchor="middle">flagship scenario: the email phishing pipeline</text>
-                </svg>
-              </div>
-            </article>
-
-            <article class="work-entry reveal">
-              <div>
-                <p class="work-number">[ OPEN SOURCE ] agent-orchestration</p>
-                <h3>Agent orchestration: head chef, not monolith</h3>
-                <div class="work-body">
-                  <p>My own agent architecture, built and published as Agent Lab. The idea: one agent doing everything is the wrong shape. A head-chef orchestrator takes the request, breaks it into tickets, delegates to specialist workers for research, code, and browsing, verifies each handoff, and synthesizes the result. The interface is just the waiter.</p>
-                  <p>Guardrails are part of the design: reads are free, writes ask once, shell and delete always ask. A 20-case evaluation battery with an honesty veto decides whether a new model earns the brain slot. Local-first for privacy, with cloud help only as a consultant on escalation, behind a privacy boundary.</p>
-                </div>
-                <p class="stack-line">multi-agent · orchestration · evals · approval tiers · local-first</p>
-                <a class="work-link" href="https://github.com/fahimnafis2025/agent-vortex" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-              </div>
-              <div class="diagram" role="img" aria-label="Flow diagram: a user request goes to a head-chef orchestrator that breaks it into tickets for research, code, and browser workers, each handoff passes a verification gate before synthesis, with approval tiers and a 20-case evaluation battery noted">
-                <svg viewBox="0 0 620 374" aria-hidden="true">
-<defs><marker id="arrow-blue-5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
-                  <rect class="node" x="20" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title" x="105" y="70" text-anchor="middle">User request</text>
-                  <text class="svg-xs" x="105" y="92" text-anchor="middle">one ask, plain words</text>
-                  <path class="flow-accent" d="M194 75 H220" marker-end="url(#arrow-blue-5)"/>
-                  <rect class="node-dark" x="225" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title svg-white" x="310" y="68" text-anchor="middle">Orchestrator</text>
-                  <text class="svg-xs-white" x="310" y="90" text-anchor="middle">head chef · tickets</text>
-                  <path class="flow-accent" d="M399 75 H425" marker-end="url(#arrow-blue-5)"/>
-                  <rect class="node-accent" x="430" y="34" width="170" height="82" rx="18"/>
-                  <text class="svg-title" x="515" y="66" text-anchor="middle">Workers</text>
-                  <text class="svg-xs" x="515" y="87" text-anchor="middle">research · code</text>
-                  <text class="svg-xs" x="515" y="105" text-anchor="middle">browser</text>
-                  <path class="flow-accent" d="M515 120 V156" marker-end="url(#arrow-blue-5)"/>
-                  <rect class="node" x="430" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title" x="515" y="200" text-anchor="middle">Verification gate</text>
-                  <text class="svg-xs" x="515" y="224" text-anchor="middle">every handoff checked</text>
-                  <path class="flow-accent" d="M426 208 H400" marker-end="url(#arrow-blue-5)"/>
-                  <rect class="node-dark" x="225" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title svg-white" x="310" y="202" text-anchor="middle">Synthesis</text>
-                  <text class="svg-xs-white" x="310" y="226" text-anchor="middle">one clear result</text>
-                  <rect class="node-accent" x="20" y="162" width="170" height="92" rx="18"/>
-                  <text class="svg-title" x="105" y="196" text-anchor="middle">20-case evals</text>
-                  <text class="svg-xs" x="105" y="218" text-anchor="middle">honesty veto</text>
-                  <text class="svg-xs" x="105" y="237" text-anchor="middle">earns the brain slot</text>
-                  <rect class="node" x="20" y="286" width="580" height="64" rx="18"/>
-                  <text class="svg-mono" x="310" y="313" text-anchor="middle">approval tiers: reads free · writes ask once</text>
-                  <text class="svg-mono" x="310" y="336" text-anchor="middle">shell and delete always ask</text>
-                </svg>
-              </div>
-            </article>
-
-            <article class="work-entry work-pointer reveal">
-              <div>
-                <p class="work-number">[ PUBLISHED ] research</p>
-                <h3>Published research</h3>
-              </div>
-              <div class="work-pointer-side">
-                <p>Two peer-reviewed papers, first author on both, now in their own section with links to read each paper.</p>
-                <a class="work-link" href="#publications">See Publications ↓</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <div class="section section-white" id="experience">
-        <div class="wrap">
-          <div class="section-heading reveal">
-            <p class="eyebrow blue">// experience</p>
-            <h2>The record<br />so far.</h2>
-            <p>SOC work now. Research, network engineering, and team supervision before it. Each step left evidence.</p>
-          </div>
-
-          <div class="timeline">
-            <article class="role reveal">
-              <p class="role-date">SEP 2026 TO PRESENT</p>
-              <h3>Junior Cybersecurity Analyst</h3>
-              <p class="role-org">Aspire Tech Services and Solutions Corp, New York</p>
-              <ul>
-                <li>Currently working on a BofA SOAR migration: detections and response playbooks moved with the evidence trail intact.</li>
-                <li>Monitor, triage, and escalate security alerts in Splunk and Cribl across client environments, with documented incidents and remediation.</li>
-                <li>Built Inbox Email Triage, the live 27-step Tines phishing pipeline, and automated Level-1 triage for first-pass enrichment.</li>
-              </ul>
-            </article>
-
-            <article class="role reveal">
-              <p class="role-date">JUN 2025 TO MAY 2026</p>
-              <h3>Graduate Assistant, Lead Researcher: WiFi CSI Biometrics</h3>
-              <p class="role-org">Fordham University, New York</p>
-              <ul>
-                <li>Led design of a contactless biometric authentication system using consumer Wi-Fi channel-state information, reaching 96% human-identification accuracy with no cameras or biometric devices.</li>
-                <li>First author on the published paper in Procedia Computer Science (2026).</li>
-              </ul>
-            </article>
-
-            <article class="role reveal">
-              <p class="role-date">AUG 2024 TO MAY 2025</p>
-              <h3>Graduate Assistant, Lead Researcher: AI Zero-Day Detection</h3>
-              <p class="role-org">Fordham University, New York</p>
-              <ul>
-                <li>Engineered Siamese neural networks in PyTorch and TensorFlow for few-shot detection of zero-day intrusion threats, with full preprocessing and cross-validation pipelines.</li>
-                <li>Published at IEEE WF-PST 2025.</li>
-              </ul>
-            </article>
-
-            <article class="role reveal">
-              <p class="role-date">NOV 2022 TO JAN 2024</p>
-              <h3>Jr. GIS Engineer / Project Supervisor</h3>
-              <p class="role-org">Institute of Water Modelling, Dhaka</p>
-              <ul>
-                <li>Supervised technical delivery for a 40-member team, administering access controls with IAM/RBAC practices, credential hygiene, and least-privilege principles.</li>
-                <li>Kept infrastructure-data workflows focused on data integrity, controlled sharing, and documentation.</li>
-              </ul>
-            </article>
-
-            <article class="role reveal">
-              <p class="role-date">APR 2022 TO OCT 2022</p>
-              <h3>Junior Network Engineer</h3>
-              <p class="role-org">Express Systems Limited, Dhaka</p>
-              <ul>
-                <li>Provisioned and hardened Cisco network infrastructure for three banking clients: ACLs, port security, and secure routing.</li>
-                <li>Handled technical escalations by phone and remote support, with comprehensive incident documentation.</li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="record-strip">
-            <div class="record-panel reveal">
-              <p class="record-label">// education</p>
-              <ul>
-                <li><b>M.Sc. Cybersecurity, Fordham University.</b> GPA 4.00, May 2026.</li>
-                <li><b>B.Sc. Computer Science and Engineering, BRAC University.</b> GPA 3.49, Jan 2022.</li>
-              </ul>
-            </div>
-            <div class="record-panel reveal">
-              <p class="record-label">// certifications</p>
-              <ul>
-                <li><b>SC-900</b> Microsoft Security, Compliance, and Identity Fundamentals.</li>
-                <li><b>Tines Core</b> and <b>Tines Advanced</b>.</li>
-                <li><b>SC-100</b> Cybersecurity Architect Expert: in progress.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="honor-strip" aria-label="Recognition">
-            <article class="honor-card reveal">
-              <div class="honor-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64">
-                  <g fill="none" stroke="#b07d10" stroke-width="2.4" stroke-linecap="round">
-                    <path d="M21 53 C11 45 8.5 30 13.5 15" />
-                    <path d="M43 53 C53 45 55.5 30 50.5 15" />
-                    <path d="M24 55 H40" />
-                  </g>
-                  <g fill="#d9a441">
-                    <ellipse cx="11.5" cy="40" rx="3" ry="6" transform="rotate(-28 11.5 40)" />
-                    <ellipse cx="11" cy="28" rx="3" ry="6" transform="rotate(-14 11 28)" />
-                    <ellipse cx="14.5" cy="17" rx="3" ry="6" transform="rotate(8 14.5 17)" />
-                    <ellipse cx="52.5" cy="40" rx="3" ry="6" transform="rotate(28 52.5 40)" />
-                    <ellipse cx="53" cy="28" rx="3" ry="6" transform="rotate(14 53 28)" />
-                    <ellipse cx="49.5" cy="17" rx="3" ry="6" transform="rotate(-8 49.5 17)" />
-                  </g>
-                  <path d="M32 20 L34.8 26.2 L41.5 27 L36.5 31.6 L38 38.2 L32 34.8 L26 38.2 L27.5 31.6 L22.5 27 L29.2 26.2 Z" fill="#b07d10" />
-                </svg>
-              </div>
-              <div>
-                <p class="honor-label">// recognition</p>
-                <h3>Sigma Xi</h3>
-                <p class="honor-society">The Scientific Research Honor Society</p>
-                <p class="honor-line">Elected to Sigma Xi for research achievement.</p>
-              </div>
-            </article>
-            <article class="honor-card reveal">
-              <div class="honor-art" aria-hidden="true">
-                <svg viewBox="0 0 64 64">
-                  <polygon points="21,4 29.5,4 34,29 26.5,29" fill="#0071e3" />
-                  <polygon points="43,4 34.5,4 30,29 37.5,29" fill="#d9a441" />
-                  <circle cx="32" cy="43" r="15.5" fill="#fdf6e3" stroke="#b07d10" stroke-width="2.4" />
-                  <circle cx="32" cy="43" r="10.5" fill="none" stroke="#d9a441" stroke-width="1.8" />
-                  <path d="M32 36.5 L33.9 40.8 L38.6 41.3 L35.1 44.4 L36.1 49 L32 46.6 L27.9 49 L28.9 44.4 L25.4 41.3 L30.1 40.8 Z" fill="#b07d10" />
-                </svg>
-              </div>
-              <div>
-                <p class="honor-label">// recognition</p>
-                <h3>Phi Kappa Phi</h3>
-                <p class="honor-society">Honor society</p>
-                <p class="honor-line">Inducted into Phi Kappa Phi for academic excellence.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="section" id="publications">
-        <div class="wrap">
-          <div class="pub-head reveal">
-            <div class="section-heading">
-              <p class="eyebrow blue">// publications</p>
-              <h2>Peer-reviewed,<br />not just posted.</h2>
-              <p>Two papers, first author on both. Click a paper to open it, or check the record on Google Scholar.</p>
-            </div>
-            <div class="pub-head-side">
-              <a class="scholar-btn" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 9 12 14l9.5-5L12 4z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9v5"/></svg>Google Scholar profile ↗</a>
-              <!-- Citation stat chips slot: filled after Scholar verification. -->
-              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics"></div>
-            </div>
-          </div>
-
-          <div class="pub-list">
-            <article class="pub-card reveal">
-              <div class="pub-top">
-                <span class="pub-venue-chip">[01] Procedia Computer Science</span>
-                <span class="pub-year">2026</span>
-              </div>
-              <h3><a class="pub-title-link" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer" aria-label="Read paper: WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification">WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
-              <p class="pub-authors"><strong>MD Fahim Nafis</strong>, Mohamed Rahouti, Abdellah Chehri, Kaiqi Xiong, Thaier Hayajneh</p>
-              <p class="pub-result"><span>result:</span> Lightweight Siamese CNN on CSI heatmaps; 96% human-identification accuracy.</p>
-              <div class="pub-meta">
-                <p class="pub-venue">Procedia Computer Science, vol. 292, pp. 360-369, 2026. Open access.</p>
-                <p class="pub-doi">doi: 10.1016/j.procs.2026.09.112</p>
-              </div>
-              <div class="pub-actions">
-                <a class="pub-read" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
-              </div>
-            </article>
-
-            <article class="pub-card reveal">
-              <div class="pub-top">
-                <span class="pub-venue-chip">[02] IEEE WF-PST</span>
-                <span class="pub-year">2025</span>
-              </div>
-              <h3><a class="pub-title-link" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats">Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
-              <p class="pub-authors"><strong>Md Fahim Nafis</strong>, Mohamed Rahouti, Yasmine Medjadba, Hamza Drid</p>
-              <p class="pub-result"><span>result:</span> Siamese few-shot learning detects zero-day intrusions from a handful of examples per class.</p>
-              <div class="pub-meta">
-                <p class="pub-venue">IEEE World Forum on Public Safety Technology (WF-PST) 2025.</p>
-                <p class="pub-doi">doi: 10.1109/WF-PST65083.2025.00029</p>
-              </div>
-              <div class="pub-actions">
-                <a class="pub-read" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
-                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <div class="section section-white" id="evidence">
-        <div class="wrap">
-          <div class="section-heading reveal">
-            <p class="eyebrow blue">// evidence</p>
-            <h2>Proof, not<br />adjectives.</h2>
-            <p>Capability claims are cheap. Every card below links to something you can open: papers, public code, profiles, live systems.</p>
-          </div>
-
-          <div class="evidence-grid">
-            <article class="evidence-card reveal">
-              <p class="evidence-label">[ SOC + SOAR ]</p>
-              <h3>SOC and SOAR</h3>
-              <p>Splunk SPL, Microsoft Sentinel KQL, Wazuh, Cribl, Defender XDR. Playbooks in Tines, n8n, and Azure Logic Apps.</p>
-              <div class="evidence-chips">
-                <span>live: Inbox Email Triage</span>
-                <a href="https://github.com/fahimnafis2025/soc-automation-splunk-dfriris" target="_blank" rel="noopener noreferrer">SOAR pipeline repo ↗</a>
-                <a href="https://github.com/fahimnafis2025/Wazuh-FIM-Config" target="_blank" rel="noopener noreferrer">Wazuh FIM ↗</a>
-              </div>
-            </article>
-
-            <article class="evidence-card reveal">
-              <p class="evidence-label">[ DETECTION + RESPONSE ]</p>
-              <h3>Detection and response</h3>
-              <p>Alert triage, incident response, log analysis, detection engineering, MITRE ATT&amp;CK mapping, Atomic Red Team.</p>
-              <div class="evidence-chips">
-                <a href="https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot" target="_blank" rel="noopener noreferrer">Sentinel honeypot: real brute-force captures ↗</a>
-              </div>
-            </article>
-
-            <article class="evidence-card reveal">
-              <p class="evidence-label">[ FORENSICS ]</p>
-              <h3>Forensics</h3>
-              <p>FTK Imager, Autopsy, Wireshark, Ghidra. Static file triage: magic bytes, SHA-256, ClamAV and YARA, never detonating samples.</p>
-              <p>File-analysis chain: identify, metadata, strings, extract, carve, hash. The same workflow What_File automates.</p>
-              <div class="evidence-chips">
-                <a href="https://github.com/fahimnafis2025/what_file" target="_blank" rel="noopener noreferrer">What_File workbench ↗</a>
-              </div>
-            </article>
-
-            <article class="evidence-card reveal">
-              <p class="evidence-label">[ NETWORK ENGINEERING ]</p>
-              <h3>Network engineering</h3>
-              <p>Cisco ACLs, port security, and secure routing, hardened for banking clients. Reconnaissance tooling with Nmap and Naabu.</p>
-              <div class="evidence-chips">
-                <a href="https://github.com/fahimnafis2025/NetRecon" target="_blank" rel="noopener noreferrer">NetRecon ↗</a>
-                <a href="https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner" target="_blank" rel="noopener noreferrer">AWS S3 scanner ↗</a>
-              </div>
-            </article>
-
-            <article class="evidence-card reveal">
-              <p class="evidence-label">[ RESEARCH + ML ]</p>
-              <h3>Research and ML</h3>
-              <p>Lead researcher on two peer-reviewed papers: 96% WiFi CSI identification accuracy, and Siamese networks for zero-day detection. PyTorch, TensorFlow, scikit-learn.</p>
-              <div class="evidence-chips">
-                <a href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">IEEE WF-PST 2025 DOI ↗</a>
-                <a href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Procedia 2026 DOI ↗</a>
-              </div>
-            </article>
-
-            <article class="evidence-card reveal">
-              <p class="evidence-label">[ CTF + LABS ]</p>
-              <h3>CTF and labs</h3>
-              <p>Hack The Box, National Cyber League, and blue-team labs. The hands-on side that keeps the theory honest.</p>
-              <div class="htb-block">
-                <p><b>Hack The Box Academy badges:</b> verified on my profile <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">@GI13 ↗</a></p>
-                <ul class="htb-badges" aria-label="Hack The Box Academy badges">
-                  <li>
-                    <span class="htb-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                    <span>
-                      <span class="htb-badge-name">SOC Fundamentals</span>
-                      <span class="htb-badge-meta">Module completed · Earned November 11, 2026 · <span class="rarity">Rarity 1.3%</span></span>
-                    </span>
-                  </li>
-                  <li>
-                    <span class="htb-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-                    <span>
-                      <span class="htb-badge-name">Cyber Rookie 365</span>
-                      <span class="htb-badge-meta">365 days with Hack The Box Academy · Earned September 21, 2026</span>
-                    </span>
-                  </li>
-                </ul>
-              </div>
-              <div class="ncl-block">
-                <p><b>National Cyber League, Spring 2025:</b> competed in all four events (Gymnasium, Practice, Individual, Team). Team_Spartan finished 178th of 457. Strongest categories: Forensics, OSINT, Password Cracking, Web Application Exploitation.</p>
-                <div class="ncl-chips" aria-label="NCL Spring 2025 placements">
-                  <span>Team 178 / 457 · 910 pts</span>
-                  <span>Individual 3,184 / 8,575 · 465 pts</span>
-                  <span>Gymnasium 2,545 / 9,211 · 1,170 pts</span>
-                  <span>Practice 1,924 / 9,211 · 425 pts</span>
-                </div>
-              </div>
-              <div class="evidence-chips">
-                <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">Hack The Box @GI13 ↗</a>
-                <a href="https://tryhackme.com/p/fahimnafis2022" target="_blank" rel="noopener noreferrer">TryHackMe profile ↗</a>
-                <a href="https://github.com/fahimnafis2025/phishing-triage-api" target="_blank" rel="noopener noreferrer">phishing triage API ↗</a>
-                <a href="https://github.com/fahimnafis2025/SOC-L1-AgenticAI" target="_blank" rel="noopener noreferrer">SOC L1 agentic AI ↗</a>
-              </div>
-            </article>
           </div>
         </div>
       </div>
@@ -1618,6 +1122,501 @@
                     <p>Fingerprint first. Reputation and signature checks after.</p>
                   </li>
                 </ol>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-white" id="experience">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// experience</p>
+            <h2>The record<br />so far.</h2>
+            <p>SOC work now. Research, network engineering, and team supervision before it. Each step left evidence.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="role reveal">
+              <p class="role-date">SEP 2026 TO PRESENT</p>
+              <h3>Junior Cybersecurity Analyst</h3>
+              <p class="role-org">Aspire Tech Services and Solutions Corp, New York</p>
+              <ul>
+                <li>Currently working on a BofA SOAR migration: detections and response playbooks moved with the evidence trail intact.</li>
+                <li>Monitor, triage, and escalate security alerts in Splunk and Cribl across client environments, with documented incidents and remediation.</li>
+                <li>Built Inbox Email Triage, the live 27-step Tines phishing pipeline, and automated Level-1 triage for first-pass enrichment.</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">JUN 2025 TO MAY 2026</p>
+              <h3>Graduate Assistant, Lead Researcher: WiFi CSI Biometrics</h3>
+              <p class="role-org">Fordham University, New York</p>
+              <ul>
+                <li>Led design of a contactless biometric authentication system using consumer Wi-Fi channel-state information, reaching 96% human-identification accuracy with no cameras or biometric devices.</li>
+                <li>First author on the published paper in Procedia Computer Science (2026).</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">AUG 2024 TO MAY 2025</p>
+              <h3>Graduate Assistant, Lead Researcher: AI Zero-Day Detection</h3>
+              <p class="role-org">Fordham University, New York</p>
+              <ul>
+                <li>Engineered Siamese neural networks in PyTorch and TensorFlow for few-shot detection of zero-day intrusion threats, with full preprocessing and cross-validation pipelines.</li>
+                <li>Published at IEEE WF-PST 2025.</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">NOV 2022 TO JAN 2024</p>
+              <h3>Jr. GIS Engineer / Project Supervisor</h3>
+              <p class="role-org">Institute of Water Modelling, Dhaka</p>
+              <ul>
+                <li>Supervised technical delivery for a 40-member team, administering access controls with IAM/RBAC practices, credential hygiene, and least-privilege principles.</li>
+                <li>Kept infrastructure-data workflows focused on data integrity, controlled sharing, and documentation.</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">APR 2022 TO OCT 2022</p>
+              <h3>Junior Network Engineer</h3>
+              <p class="role-org">Express Systems Limited, Dhaka</p>
+              <ul>
+                <li>Provisioned and hardened Cisco network infrastructure for three banking clients: ACLs, port security, and secure routing.</li>
+                <li>Handled technical escalations by phone and remote support, with comprehensive incident documentation.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="record-strip">
+            <div class="record-panel reveal">
+              <p class="record-label">// education</p>
+              <ul>
+                <li><b>M.Sc. Cybersecurity, Fordham University.</b> GPA 4.00, May 2026.</li>
+                <li><b>B.Sc. Computer Science and Engineering, BRAC University.</b> GPA 3.49, Jan 2022.</li>
+              </ul>
+            </div>
+            <div class="record-panel reveal">
+              <p class="record-label">// certifications</p>
+              <ul>
+                <li><b>SC-900</b> Microsoft Security, Compliance, and Identity Fundamentals.</li>
+                <li><b>Tines Core</b> and <b>Tines Advanced</b>.</li>
+                <li><b>SC-100</b> Cybersecurity Architect Expert: in progress.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="honor-strip" aria-label="Recognition">
+            <article class="honor-card reveal">
+              <div class="honor-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <g fill="none" stroke="#b07d10" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M21 53 C11 45 8.5 30 13.5 15" />
+                    <path d="M43 53 C53 45 55.5 30 50.5 15" />
+                    <path d="M24 55 H40" />
+                  </g>
+                  <g fill="#d9a441">
+                    <ellipse cx="11.5" cy="40" rx="3" ry="6" transform="rotate(-28 11.5 40)" />
+                    <ellipse cx="11" cy="28" rx="3" ry="6" transform="rotate(-14 11 28)" />
+                    <ellipse cx="14.5" cy="17" rx="3" ry="6" transform="rotate(8 14.5 17)" />
+                    <ellipse cx="52.5" cy="40" rx="3" ry="6" transform="rotate(28 52.5 40)" />
+                    <ellipse cx="53" cy="28" rx="3" ry="6" transform="rotate(14 53 28)" />
+                    <ellipse cx="49.5" cy="17" rx="3" ry="6" transform="rotate(-8 49.5 17)" />
+                  </g>
+                  <path d="M32 20 L34.8 26.2 L41.5 27 L36.5 31.6 L38 38.2 L32 34.8 L26 38.2 L27.5 31.6 L22.5 27 L29.2 26.2 Z" fill="#b07d10" />
+                </svg>
+              </div>
+              <div>
+                <p class="honor-label">// recognition</p>
+                <h3>Sigma Xi</h3>
+                <p class="honor-society">The Scientific Research Honor Society</p>
+                <p class="honor-line">Elected to Sigma Xi for research achievement.</p>
+              </div>
+            </article>
+            <article class="honor-card reveal">
+              <div class="honor-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <polygon points="21,4 29.5,4 34,29 26.5,29" fill="#0071e3" />
+                  <polygon points="43,4 34.5,4 30,29 37.5,29" fill="#d9a441" />
+                  <circle cx="32" cy="43" r="15.5" fill="#fdf6e3" stroke="#b07d10" stroke-width="2.4" />
+                  <circle cx="32" cy="43" r="10.5" fill="none" stroke="#d9a441" stroke-width="1.8" />
+                  <path d="M32 36.5 L33.9 40.8 L38.6 41.3 L35.1 44.4 L36.1 49 L32 46.6 L27.9 49 L28.9 44.4 L25.4 41.3 L30.1 40.8 Z" fill="#b07d10" />
+                </svg>
+              </div>
+              <div>
+                <p class="honor-label">// recognition</p>
+                <h3>Phi Kappa Phi</h3>
+                <p class="honor-society">Honor society</p>
+                <p class="honor-line">Inducted into Phi Kappa Phi for academic excellence.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-white" id="evidence">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// evidence</p>
+            <h2>Proof, not<br />adjectives.</h2>
+            <p>Capability claims are cheap. Every card below links to something you can open: papers, public code, profiles, live systems.</p>
+          </div>
+
+          <div class="evidence-grid">
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ SOC + SOAR ]</p>
+              <h3>SOC and SOAR</h3>
+              <p>Splunk SPL, Microsoft Sentinel KQL, Wazuh, Cribl, Defender XDR. Playbooks in Tines, n8n, and Azure Logic Apps.</p>
+              <div class="evidence-chips">
+                <span>live: Inbox Email Triage</span>
+                <a href="https://github.com/fahimnafis2025/soc-automation-splunk-dfriris" target="_blank" rel="noopener noreferrer">SOAR pipeline repo ↗</a>
+                <a href="https://github.com/fahimnafis2025/Wazuh-FIM-Config" target="_blank" rel="noopener noreferrer">Wazuh FIM ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ DETECTION + RESPONSE ]</p>
+              <h3>Detection and response</h3>
+              <p>Alert triage, incident response, log analysis, detection engineering, MITRE ATT&amp;CK mapping, Atomic Red Team.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot" target="_blank" rel="noopener noreferrer">Sentinel honeypot: real brute-force captures ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ FORENSICS ]</p>
+              <h3>Forensics</h3>
+              <p>FTK Imager, Autopsy, Wireshark, Ghidra. Static file triage: magic bytes, SHA-256, ClamAV and YARA, never detonating samples.</p>
+              <p>File-analysis chain: identify, metadata, strings, extract, carve, hash. The same workflow What_File automates.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/what_file" target="_blank" rel="noopener noreferrer">What_File workbench ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ NETWORK ENGINEERING ]</p>
+              <h3>Network engineering</h3>
+              <p>Cisco ACLs, port security, and secure routing, hardened for banking clients. Reconnaissance tooling with Nmap and Naabu.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/NetRecon" target="_blank" rel="noopener noreferrer">NetRecon ↗</a>
+                <a href="https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner" target="_blank" rel="noopener noreferrer">AWS S3 scanner ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ RESEARCH + ML ]</p>
+              <h3>Research and ML</h3>
+              <p>Lead researcher on two peer-reviewed papers: 96% WiFi CSI identification accuracy, and Siamese networks for zero-day detection. PyTorch, TensorFlow, scikit-learn.</p>
+              <div class="evidence-chips">
+                <a href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">IEEE WF-PST 2025 DOI ↗</a>
+                <a href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Procedia 2026 DOI ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ CTF + LABS ]</p>
+              <h3>CTF and labs</h3>
+              <p>Hack The Box, National Cyber League, and blue-team labs. The hands-on side that keeps the theory honest.</p>
+              <div class="htb-block">
+                <p><b>Hack The Box Academy badges:</b> verified on my profile <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">@GI13 ↗</a></p>
+                <ul class="htb-badges" aria-label="Hack The Box Academy badges">
+                  <li>
+                    <span class="htb-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                    <span>
+                      <span class="htb-badge-name">SOC Fundamentals</span>
+                      <span class="htb-badge-meta">Module completed · Earned November 11, 2026 · <span class="rarity">Rarity 1.3%</span></span>
+                    </span>
+                  </li>
+                  <li>
+                    <span class="htb-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                    <span>
+                      <span class="htb-badge-name">Cyber Rookie 365</span>
+                      <span class="htb-badge-meta">365 days with Hack The Box Academy · Earned September 21, 2026</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div class="ncl-block">
+                <p><b>National Cyber League, Spring 2025:</b> competed in all four events (Gymnasium, Practice, Individual, Team). Team_Spartan finished 178th of 457. Strongest categories: Forensics, OSINT, Password Cracking, Web Application Exploitation.</p>
+                <div class="ncl-chips" aria-label="NCL Spring 2025 placements">
+                  <span>Team 178 / 457 · 910 pts</span>
+                  <span>Individual 3,184 / 8,575 · 465 pts</span>
+                  <span>Gymnasium 2,545 / 9,211 · 1,170 pts</span>
+                  <span>Practice 1,924 / 9,211 · 425 pts</span>
+                </div>
+              </div>
+              <div class="evidence-chips">
+                <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">Hack The Box @GI13 ↗</a>
+                <a href="https://tryhackme.com/p/fahimnafis2022" target="_blank" rel="noopener noreferrer">TryHackMe profile ↗</a>
+                <a href="https://github.com/fahimnafis2025/phishing-triage-api" target="_blank" rel="noopener noreferrer">phishing triage API ↗</a>
+                <a href="https://github.com/fahimnafis2025/SOC-L1-AgenticAI" target="_blank" rel="noopener noreferrer">SOC L1 agentic AI ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="selected-work">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// selected work</p>
+            <h2>Built to make<br />decisions clearer.</h2>
+            <p>Automation should reduce noise, preserve evidence, and leave the important judgment to a human.</p>
+          </div>
+
+          <div class="work-list">
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ LIVE ] inbox-triage</p>
+                <h3>Inbox Email Triage</h3>
+                <div class="work-body">
+                  <p>A 27-step Tines story, live since November 2026, that reads every suspicious email the way an analyst would. It parses the raw message itself: real sender IP from the Received chain, SHA-256 of decoded attachments, URLs taken from links rather than raw HTML. Header authentication (SPF, DKIM, DMARC) is checked in Python.</p>
+                  <p>Indicators are enriched through VirusTotal, AbuseIPDB, AlienVault OTX, and urlscan. A deterministic scoring engine produces a trust score from 100 (safe) to 0 (malicious), banded Safe, Suspicious, Malicious. The AI layer only explains the verdict in plain language. It cannot override the score.</p>
+                  <p>A gate routes Malicious mail to the Slack alert channel and everything else to a log channel, so analysts see signal, not noise. Every report ends with one line: FINAL VERDICT: EMAIL IS MALICIOUS, SUSPICIOUS, or SAFE.</p>
+                </div>
+                <p class="stack-line">Tines · Python · SPF/DKIM/DMARC · VirusTotal · AbuseIPDB · OTX · urlscan · Slack</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Detailed flow diagram: IMAP intake, parse and extract indicators, header authentication, enrichment through four vendors, deterministic score and verdict, then a gate routing Malicious mail to a Slack alert channel and Safe or Suspicious mail to a log channel">
+                <svg viewBox="0 0 620 420" aria-hidden="true">
+<defs><marker id="arrow-blue-1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
+                  <rect class="node-dark" x="20" y="28" width="170" height="78" rx="18"/>
+                  <text class="svg-title svg-white" x="105" y="62" text-anchor="middle">IMAP intake</text>
+                  <text class="svg-xs-white" x="105" y="84" text-anchor="middle">suspicious email</text>
+                  <path class="flow-accent" d="M194 67 H220" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node" x="225" y="28" width="170" height="78" rx="18"/>
+                  <text class="svg-title" x="310" y="62" text-anchor="middle">Parse + extract</text>
+                  <text class="svg-xs" x="310" y="84" text-anchor="middle">sender IP, SHA-256, URLs</text>
+                  <path class="flow-accent" d="M399 67 H425" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-accent" x="430" y="28" width="170" height="78" rx="18"/>
+                  <text class="svg-title" x="515" y="62" text-anchor="middle">Header auth</text>
+                  <text class="svg-xs" x="515" y="84" text-anchor="middle">SPF · DKIM · DMARC</text>
+                  <path class="flow-accent" d="M515 110 V138" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node" x="430" y="144" width="170" height="84" rx="18"/>
+                  <text class="svg-title" x="515" y="176" text-anchor="middle">Enrichment</text>
+                  <text class="svg-xs" x="515" y="197" text-anchor="middle">VirusTotal · AbuseIPDB</text>
+                  <text class="svg-xs" x="515" y="215" text-anchor="middle">OTX · urlscan</text>
+                  <path class="flow-accent" d="M426 186 H400" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-accent" x="225" y="144" width="170" height="84" rx="18"/>
+                  <text class="svg-title" x="310" y="176" text-anchor="middle">Score + verdict</text>
+                  <text class="svg-xs" x="310" y="197" text-anchor="middle">trust 100 safe to 0</text>
+                  <text class="svg-xs" x="310" y="215" text-anchor="middle">AI explains, never overrides</text>
+                  <path class="flow-accent" d="M221 186 H195" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-dark" x="20" y="144" width="170" height="84" rx="18"/>
+                  <text class="svg-title svg-white" x="105" y="184" text-anchor="middle">Gate</text>
+                  <text class="svg-xs-white" x="105" y="206" text-anchor="middle">route by band</text>
+                  <path class="flow-accent" d="M70 232 V262 H140" marker-end="url(#arrow-blue-1)"/>
+                  <path class="flow-accent" d="M140 232 V262 H460" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-dark" x="20" y="268" width="260" height="70" rx="18"/>
+                  <text class="svg-title svg-white" x="150" y="300" text-anchor="middle">Slack alert channel</text>
+                  <text class="svg-xs-white" x="150" y="321" text-anchor="middle">Malicious</text>
+                  <rect class="node" x="340" y="268" width="260" height="70" rx="18"/>
+                  <text class="svg-title" x="470" y="300" text-anchor="middle">Log channel</text>
+                  <text class="svg-xs" x="470" y="321" text-anchor="middle">Safe · Suspicious</text>
+                  <text class="svg-mono" x="310" y="378" text-anchor="middle">FINAL VERDICT: MALICIOUS, SUSPICIOUS, or SAFE</text>
+                  <text class="svg-xs" x="310" y="402" text-anchor="middle">27-step Tines story · live since November 2026</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ IDEA ] soc-l1-concept</p>
+                <h3>SOC L1 idea</h3>
+                <div class="work-body">
+                  <p>A lightweight L1 layer that sits on a team's own Splunk instead of replacing it. Notable events get enriched with asset, identity, and threat-intel context, then correlated so a handful of related alerts become one incident with an evidence pack: timeline, indicators, affected assets.</p>
+                  <p>False positives feed a tuning loop instead of an analyst's patience. The output is a short, clear report a human can act on in minutes. An idea I am developing, not a service.</p>
+                </div>
+                <p class="stack-line">Splunk · correlation · enrichment · tuning · reporting</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Flow diagram: Splunk notable events get context enrichment, correlation groups related alerts into an incident evidence pack, an analyst decides, and false positives feed a tuning loop back to Splunk">
+                <svg viewBox="0 0 620 384" aria-hidden="true">
+<defs><marker id="arrow-blue-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
+                  <rect class="node-dark" x="20" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title svg-white" x="105" y="70" text-anchor="middle">Splunk</text>
+                  <text class="svg-xs-white" x="105" y="92" text-anchor="middle">notable events</text>
+                  <path class="flow-accent" d="M194 75 H220" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node" x="225" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title" x="310" y="68" text-anchor="middle">Context</text>
+                  <text class="svg-title" x="310" y="90" text-anchor="middle">enrichment</text>
+                  <text class="svg-xs" x="310" y="108" text-anchor="middle">asset · identity · intel</text>
+                  <path class="flow-accent" d="M399 75 H425" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node-accent" x="430" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title" x="515" y="70" text-anchor="middle">Correlation</text>
+                  <text class="svg-xs" x="515" y="92" text-anchor="middle">related alerts, grouped</text>
+                  <path class="flow-accent" d="M515 120 V156" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node" x="430" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title" x="515" y="194" text-anchor="middle">Incident</text>
+                  <text class="svg-title" x="515" y="216" text-anchor="middle">evidence pack</text>
+                  <text class="svg-xs" x="515" y="237" text-anchor="middle">timeline · indicators · assets</text>
+                  <path class="flow-accent" d="M426 208 H400" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node-dark" x="225" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title svg-white" x="310" y="200" text-anchor="middle">Analyst decision</text>
+                  <text class="svg-xs-white" x="310" y="224" text-anchor="middle">act in minutes</text>
+                  <path class="flow-accent" d="M221 208 H195" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node-accent" x="20" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title" x="105" y="200" text-anchor="middle">Tuning feedback</text>
+                  <text class="svg-xs" x="105" y="224" text-anchor="middle">false positives</text>
+                  <path class="flow-line" d="M105 258 V302 H105 V122" marker-end="url(#arrow-blue-2)"/>
+                  <text class="svg-xs" x="310" y="330" text-anchor="middle">feedback loop: tune the detection, not the analyst</text>
+                  <text class="svg-mono" x="310" y="362" text-anchor="middle">one incident · one evidence pack · one clear report</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ LAB ] automation-lab</p>
+                <h3>Splunk + Tines Automation Lab</h3>
+                <div class="work-body">
+                  <p>My lab for the repeatable parts of triage, tested end to end. Splunk detections hand off to Tines stories that enrich indicators, check file capabilities with Mandiant capa, classify noisy IPs with GreyNoise, and assemble the evidence before a human ever sees the alert.</p>
+                  <p>The final decision stays human, and every decision is documented so the next analyst inherits the reasoning, not just the verdict. The email phishing pipeline is the flagship scenario.</p>
+                </div>
+                <p class="stack-line">Splunk SPL · Tines SOAR · Mandiant capa · GreyNoise · human decision</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Flow diagram: a Splunk detection hands off to a Tines story, enrichment with Mandiant capa and GreyNoise builds an evidence pack, a human decides, the outcome is documented, and feedback tunes the detection">
+                <svg viewBox="0 0 620 384" aria-hidden="true">
+<defs><marker id="arrow-blue-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
+                  <rect class="node-dark" x="20" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title svg-white" x="105" y="68" text-anchor="middle">Splunk</text>
+                  <text class="svg-xs-white" x="105" y="90" text-anchor="middle">detection fires</text>
+                  <path class="flow-accent" d="M194 75 H220" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node-accent" x="225" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title" x="310" y="68" text-anchor="middle">Tines story</text>
+                  <text class="svg-xs" x="310" y="90" text-anchor="middle">SOAR handoff</text>
+                  <path class="flow-accent" d="M399 75 H425" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node" x="430" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title" x="515" y="66" text-anchor="middle">Enrichment</text>
+                  <text class="svg-xs" x="515" y="87" text-anchor="middle">Mandiant capa</text>
+                  <text class="svg-xs" x="515" y="105" text-anchor="middle">GreyNoise · intel</text>
+                  <path class="flow-accent" d="M515 120 V156" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node" x="430" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title" x="515" y="202" text-anchor="middle">Evidence pack</text>
+                  <text class="svg-xs" x="515" y="226" text-anchor="middle">assembled first</text>
+                  <path class="flow-accent" d="M426 208 H400" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node-dark" x="225" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title svg-white" x="310" y="200" text-anchor="middle">Human decision</text>
+                  <text class="svg-xs-white" x="310" y="224" text-anchor="middle">final call stays human</text>
+                  <path class="flow-accent" d="M221 208 H195" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node-accent" x="20" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title" x="105" y="196" text-anchor="middle">Documented</text>
+                  <text class="svg-title" x="105" y="218" text-anchor="middle">outcome</text>
+                  <text class="svg-xs" x="105" y="239" text-anchor="middle">reasoning kept</text>
+                  <path class="flow-line" d="M105 258 V302 H105 V122" marker-end="url(#arrow-blue-3)"/>
+                  <text class="svg-xs" x="310" y="330" text-anchor="middle">feedback loop to detection tuning</text>
+                  <text class="svg-mono" x="310" y="362" text-anchor="middle">flagship scenario: the email phishing pipeline</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ OPEN SOURCE ] agent-orchestration</p>
+                <h3>Agent orchestration: head chef, not monolith</h3>
+                <div class="work-body">
+                  <p>My own agent architecture, built and published as Agent Lab. The idea: one agent doing everything is the wrong shape. A head-chef orchestrator takes the request, breaks it into tickets, delegates to specialist workers for research, code, and browsing, verifies each handoff, and synthesizes the result. The interface is just the waiter.</p>
+                  <p>Guardrails are part of the design: reads are free, writes ask once, shell and delete always ask. A 20-case evaluation battery with an honesty veto decides whether a new model earns the brain slot. Local-first for privacy, with cloud help only as a consultant on escalation, behind a privacy boundary.</p>
+                </div>
+                <p class="stack-line">multi-agent · orchestration · evals · approval tiers · local-first</p>
+                <a class="work-link" href="https://github.com/fahimnafis2025/agent-vortex" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+              </div>
+              <div class="diagram" role="img" aria-label="Flow diagram: a user request goes to a head-chef orchestrator that breaks it into tickets for research, code, and browser workers, each handoff passes a verification gate before synthesis, with approval tiers and a 20-case evaluation battery noted">
+                <svg viewBox="0 0 620 374" aria-hidden="true">
+<defs><marker id="arrow-blue-5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker></defs>
+                  <rect class="node" x="20" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title" x="105" y="70" text-anchor="middle">User request</text>
+                  <text class="svg-xs" x="105" y="92" text-anchor="middle">one ask, plain words</text>
+                  <path class="flow-accent" d="M194 75 H220" marker-end="url(#arrow-blue-5)"/>
+                  <rect class="node-dark" x="225" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title svg-white" x="310" y="68" text-anchor="middle">Orchestrator</text>
+                  <text class="svg-xs-white" x="310" y="90" text-anchor="middle">head chef · tickets</text>
+                  <path class="flow-accent" d="M399 75 H425" marker-end="url(#arrow-blue-5)"/>
+                  <rect class="node-accent" x="430" y="34" width="170" height="82" rx="18"/>
+                  <text class="svg-title" x="515" y="66" text-anchor="middle">Workers</text>
+                  <text class="svg-xs" x="515" y="87" text-anchor="middle">research · code</text>
+                  <text class="svg-xs" x="515" y="105" text-anchor="middle">browser</text>
+                  <path class="flow-accent" d="M515 120 V156" marker-end="url(#arrow-blue-5)"/>
+                  <rect class="node" x="430" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title" x="515" y="200" text-anchor="middle">Verification gate</text>
+                  <text class="svg-xs" x="515" y="224" text-anchor="middle">every handoff checked</text>
+                  <path class="flow-accent" d="M426 208 H400" marker-end="url(#arrow-blue-5)"/>
+                  <rect class="node-dark" x="225" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title svg-white" x="310" y="202" text-anchor="middle">Synthesis</text>
+                  <text class="svg-xs-white" x="310" y="226" text-anchor="middle">one clear result</text>
+                  <rect class="node-accent" x="20" y="162" width="170" height="92" rx="18"/>
+                  <text class="svg-title" x="105" y="196" text-anchor="middle">20-case evals</text>
+                  <text class="svg-xs" x="105" y="218" text-anchor="middle">honesty veto</text>
+                  <text class="svg-xs" x="105" y="237" text-anchor="middle">earns the brain slot</text>
+                  <rect class="node" x="20" y="286" width="580" height="64" rx="18"/>
+                  <text class="svg-mono" x="310" y="313" text-anchor="middle">approval tiers: reads free · writes ask once</text>
+                  <text class="svg-mono" x="310" y="336" text-anchor="middle">shell and delete always ask</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry work-pointer reveal">
+              <div>
+                <p class="work-number">[ PUBLISHED ] research</p>
+                <h3>Published research</h3>
+              </div>
+              <div class="work-pointer-side">
+                <p>Two peer-reviewed papers, first author on both, now in their own section with links to read each paper.</p>
+                <a class="work-link" href="#publications">See Publications ↓</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="publications">
+        <div class="wrap">
+          <div class="pub-head reveal">
+            <div class="section-heading">
+              <p class="eyebrow blue">// publications</p>
+              <h2>Peer-reviewed,<br />not just posted.</h2>
+              <p>Two papers, first author on both. Click a paper to open it, or check the record on Google Scholar.</p>
+            </div>
+            <div class="pub-head-side">
+              <a class="scholar-btn" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 9 12 14l9.5-5L12 4z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9v5"/></svg>Google Scholar profile ↗</a>
+              <!-- Citation stat chips slot: filled after Scholar verification. -->
+              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics"></div>
+            </div>
+          </div>
+
+          <div class="pub-list">
+            <article class="pub-card reveal">
+              <div class="pub-top">
+                <span class="pub-venue-chip">[01] Procedia Computer Science</span>
+                <span class="pub-year">2026</span>
+              </div>
+              <h3><a class="pub-title-link" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer" aria-label="Read paper: WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification">WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="pub-authors"><strong>MD Fahim Nafis</strong>, Mohamed Rahouti, Abdellah Chehri, Kaiqi Xiong, Thaier Hayajneh</p>
+              <p class="pub-result"><span>result:</span> Lightweight Siamese CNN on CSI heatmaps; 96% human-identification accuracy.</p>
+              <div class="pub-meta">
+                <p class="pub-venue">Procedia Computer Science, vol. 292, pp. 360-369, 2026. Open access.</p>
+                <p class="pub-doi">doi: 10.1016/j.procs.2026.09.112</p>
+              </div>
+              <div class="pub-actions">
+                <a class="pub-read" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+              </div>
+            </article>
+
+            <article class="pub-card reveal">
+              <div class="pub-top">
+                <span class="pub-venue-chip">[02] IEEE WF-PST</span>
+                <span class="pub-year">2025</span>
+              </div>
+              <h3><a class="pub-title-link" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats">Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="pub-authors"><strong>Md Fahim Nafis</strong>, Mohamed Rahouti, Yasmine Medjadba, Hamza Drid</p>
+              <p class="pub-result"><span>result:</span> Siamese few-shot learning detects zero-day intrusions from a handful of examples per class.</p>
+              <div class="pub-meta">
+                <p class="pub-venue">IEEE World Forum on Public Safety Technology (WF-PST) 2025.</p>
+                <p class="pub-doi">doi: 10.1109/WF-PST65083.2025.00029</p>
+              </div>
+              <div class="pub-actions">
+                <a class="pub-read" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
               </div>
             </article>
           </div>
