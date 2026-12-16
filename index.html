@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Fahim Nafis is a cybersecurity analyst and security automation builder in New York. Explore his professional work, research, tools, and personal notes." />
+  <link rel="canonical" href="https://fahimnafis2025.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fahimnafis2025.github.io/" />
+  <meta property="og:title" content="Fahim Nafis — Cybersecurity Analyst &amp; Security Automation Builder, New York" />
+  <meta property="og:description" content="Two sides. One person. Security automation and research — plus drives, the car, games, photography and life outside of work." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Fahim Nafis — Cybersecurity Analyst &amp; Security Automation Builder, New York" />
+  <meta name="twitter:description" content="Two sides. One person." />
+  <link rel="icon" href="data:," />
+  <title>Fahim Nafis — Cybersecurity Analyst &amp; Security Automation Builder, New York</title>
+  <style>
+    :root{
+      --black:#050505;
+      --near-black:#0b0b0c;
+      --charcoal:#151517;
+      --white:#fff;
+      --paper:#f5f5f7;
+      --ink:#111113;
+      --muted-dark:#a7a7ad;
+      --muted-light:#6e6e73;
+      --line-dark:#29292d;
+      --line-light:#d9d9de;
+      --blue:#0071e3;
+      --blue-dark:#005bb5;
+      --amber:#f5b544;
+      --amber-soft:#ffd58a;
+      --radius:28px;
+      --nav-height:64px;
+      --font:"Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background:var(--black);
+      color:var(--white);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      transition:background-color .35s ease,color .35s ease;
+    }
+    body[data-view="professional"]{background:var(--paper);color:var(--ink)}
+    body[data-view="personal"]{background:var(--black);color:var(--white)}
+    body[data-view="home"]{height:100dvh;overflow:hidden;padding-bottom:0}
+    body[data-view="home"] .site-nav,
+    body[data-view="home"] .site-footer{display:none}
+    a{color:inherit}
+    button,input{font:inherit}
+    button{min-height:44px;cursor:pointer}
+    :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+    body[data-view="professional"] :focus-visible{outline-color:var(--blue)}
+    .skip-link{
+      position:fixed;left:16px;top:-80px;z-index:100;
+      background:var(--white);color:var(--black);padding:12px 16px;border-radius:999px;
+      font-weight:700;text-decoration:none;transition:top .2s ease;
+    }
+    .skip-link:focus{top:12px}
+    .site-nav{
+      position:sticky;top:0;z-index:50;
+      min-height:var(--nav-height);
+      background:rgba(5,5,5,.78);
+      color:var(--white);
+      border-bottom:1px solid rgba(255,255,255,.1);
+      backdrop-filter:saturate(160%) blur(18px);
+      -webkit-backdrop-filter:saturate(160%) blur(18px);
+      transition:background-color .35s ease,color .35s ease,border-color .35s ease;
+    }
+    body[data-view="professional"] .site-nav{
+      background:rgba(251,251,253,.82);
+      color:var(--ink);
+      border-bottom-color:rgba(0,0,0,.09);
+    }
+    .nav-inner{
+      width:min(1220px,calc(100% - 40px));
+      min-height:var(--nav-height);
+      margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;gap:28px;
+    }
+    .brand{
+      display:inline-flex;align-items:center;min-height:44px;
+      font-size:17px;font-weight:750;letter-spacing:-.025em;text-decoration:none;white-space:nowrap;
+    }
+    .nav-links{display:flex;align-items:center;gap:6px}
+    .nav-links a{
+      display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;
+      color:inherit;text-decoration:none;font-size:14px;font-weight:560;letter-spacing:-.01em;
+      opacity:.78;transition:opacity .2s ease,background-color .2s ease;
+    }
+    .nav-links a:hover,.nav-links a[aria-current="page"]{opacity:1}
+    .nav-links a:hover{background:rgba(127,127,127,.14)}
+    .nav-links a[aria-current="page"]{font-weight:750}
+    .view{display:none}
+    .view.is-active{display:block}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+    .eyebrow{
+      margin:0 0 18px;font-size:13px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;
+    }
+    .eyebrow.blue{color:var(--blue)}
+    .eyebrow.amber{color:var(--amber)}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{letter-spacing:-.045em}
+    .reveal{opacity:1;transform:translateY(14px);transition:transform .7s ease}
+    .reveal.is-visible{transform:none}
+
+    /* Landing — one full screen, split halves, centered heading */
+    #view-home{height:100dvh}
+    .split{position:relative;display:flex;height:100dvh;width:100%}
+    .door{
+      position:relative;flex:1 1 0;min-width:0;overflow:hidden;
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:clamp(28px,4vw,56px);padding-bottom:clamp(60px,8vh,84px);
+      text-decoration:none;
+      transition:flex-grow .55s cubic-bezier(.22,1,.36,1),filter .35s ease;
+    }
+    .door-professional{background:var(--white);color:var(--ink)}
+    .door-personal{background:#101012;color:var(--white)}
+    @media (hover:hover){
+      .door:hover{flex-grow:1.12}
+      .door-professional:hover{filter:brightness(.985)}
+      .door-personal:hover{filter:brightness(1.35)}
+    }
+    .door:focus-visible{outline-offset:-4px;z-index:3}
+    .door-kicker{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .door-professional .door-kicker{color:var(--blue)}
+    .door-personal .door-kicker{color:var(--amber)}
+    .door h2{max-width:460px;margin:14px 0 12px;font-size:clamp(32px,3.6vw,52px);line-height:1;font-weight:800;letter-spacing:-.03em}
+    .door p{max-width:400px;margin-bottom:0;font-size:clamp(16px,1.5vw,20px);line-height:1.4;font-weight:540;letter-spacing:-.02em}
+    .door-professional p{color:var(--muted-light)}
+    .door-personal p{color:#c7c7cc}
+    .door-action{
+      display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+      font-size:16px;font-weight:760;letter-spacing:-.02em;
+    }
+    .door-action span:last-child{font-size:22px;line-height:1;transition:transform .25s ease}
+    .door:hover .door-action span:last-child{transform:translateX(5px)}
+    .landing-center{
+      position:absolute;inset:0;z-index:2;pointer-events:none;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:24px;padding-bottom:16vh;
+      color:#fff;mix-blend-mode:difference;
+    }
+    .landing-name{
+      margin:0 0 18px;font-size:clamp(60px,9.5vw,148px);line-height:.95;
+      font-weight:820;letter-spacing:-.03em;white-space:nowrap;
+    }
+    .landing-statement{
+      margin:0 0 14px;font-size:clamp(24px,3.1vw,44px);line-height:1.12;
+      font-weight:720;letter-spacing:-.03em;
+    }
+    .landing-sub{margin:0;color:#b9b9be;font-size:clamp(18px,2vw,26px);font-weight:560;letter-spacing:-.02em}
+    .choose-hint{
+      position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom,0px));z-index:2;
+      margin:0;text-align:center;pointer-events:none;
+      color:#fff;mix-blend-mode:difference;
+      font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    }
+
+    /* Shared sections */
+    .page-hero{padding:clamp(76px,11vh,132px) 0 clamp(64px,9vh,104px)}
+    .page-hero h1{max-width:980px;margin-bottom:26px;font-size:clamp(64px,10vw,138px);line-height:.9;font-weight:820}
+    .page-hero .lead{max-width:820px;margin-bottom:0;font-size:clamp(23px,3vw,36px);line-height:1.22;font-weight:590;letter-spacing:-.035em}
+    .section{padding:clamp(72px,10vh,118px) 0}
+    .section-heading{max-width:860px;margin-bottom:clamp(38px,6vh,64px)}
+    .section-heading h2{margin-bottom:16px;font-size:clamp(44px,6.4vw,82px);line-height:.96;font-weight:800}
+    .section-heading p{max-width:700px;margin-bottom:0;font-size:20px;line-height:1.45;letter-spacing:-.018em}
+    .professional-page{background:var(--paper);color:var(--ink)}
+    .professional-page .lead,.professional-page .section-heading p{color:var(--muted-light)}
+    .professional-page .section-heading .eyebrow{color:var(--blue)}
+    .personal-page .section-heading .eyebrow{color:var(--amber)}
+    .professional-page .section-white{background:var(--white)}
+    .personal-page{background:var(--black);color:var(--white)}
+    .personal-page .lead,.personal-page .section-heading p{color:#c7c7cc}
+
+    /* Ask about Fahim */
+    .ask-panel{
+      display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(34px,6vw,84px);
+      align-items:start;padding:clamp(30px,5vw,64px);
+      background:var(--paper);border-radius:34px;
+    }
+    .ask-panel h2{margin-bottom:16px;font-size:clamp(42px,5.6vw,72px);line-height:.96;font-weight:800}
+    .ask-panel .ask-intro{margin-bottom:0;color:var(--muted-light);font-size:19px;line-height:1.45}
+    .question-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .question-chip{
+      padding:0 14px;border:1px solid var(--line-light);border-radius:999px;background:var(--white);color:var(--ink);
+      font-size:14px;font-weight:680;letter-spacing:-.015em;transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+    }
+    .question-chip:hover{border-color:#b9b9c0}
+    .question-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+    .answer-card{min-height:218px;padding:28px;background:var(--white);border-radius:24px}
+    .answer-question{margin-bottom:12px;color:var(--blue);font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .answer-text{margin-bottom:22px;font-size:clamp(20px,2.3vw,27px);line-height:1.35;font-weight:590;letter-spacing:-.028em}
+    .answer-source{margin-bottom:0;color:var(--muted-light);font-size:14px;line-height:1.45}
+
+    /* Work */
+    .work-list{border-top:1px solid var(--line-light)}
+    .work-entry{
+      display:grid;grid-template-columns:minmax(0,.92fr) minmax(340px,1.08fr);gap:clamp(34px,6vw,84px);
+      align-items:center;padding:clamp(42px,7vh,72px) 0;border-bottom:1px solid var(--line-light);
+    }
+    .work-entry .work-number{margin-bottom:18px;color:var(--blue);font-size:14px;font-weight:820;letter-spacing:.14em}
+    .work-entry h3{margin-bottom:16px;font-size:clamp(34px,4.4vw,58px);line-height:1;font-weight:790}
+    .work-entry p{max-width:560px;margin-bottom:20px;color:var(--muted-light);font-size:19px;line-height:1.5;letter-spacing:-.015em}
+    .stack-line{margin:0;color:var(--muted-light);font-size:15px;font-weight:680;letter-spacing:.01em}
+    .diagram{
+      padding:clamp(20px,3vw,34px);background:var(--white);border-radius:28px;overflow:hidden;
+    }
+    .diagram svg{display:block;width:100%;height:auto}
+    .diagram .node{fill:#fff;stroke:#d9d9de;stroke-width:1.4}
+    .diagram .node-accent{fill:#eaf4ff;stroke:#9fc9f5;stroke-width:1.4}
+    .diagram .node-dark{fill:#111113;stroke:#111113;stroke-width:1.4}
+    .diagram .flow-line{fill:none;stroke:#8e8e96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .diagram .flow-accent{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+    .diagram text{font-family:var(--font);fill:#111113}
+    .diagram .svg-title{font-size:20px;font-weight:760;letter-spacing:-.02em}
+    .diagram .svg-small{font-size:18px;fill:#6e6e73;font-weight:560}
+    .diagram .svg-white{fill:#fff}
+    .diagram .svg-blue{fill:var(--blue);font-weight:780}
+
+    /* How I build */
+    .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .principle{min-height:250px;padding:28px;background:var(--paper);border-radius:26px}
+    .principle span{display:block;margin-bottom:54px;color:var(--blue);font-size:14px;font-weight:820}
+    .principle h3{margin-bottom:12px;font-size:27px;line-height:1.05;font-weight:780}
+    .principle p{margin-bottom:0;color:var(--muted-light);font-size:16px;line-height:1.45}
+
+    /* Personal highlights */
+    .highlight-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+    .highlight{
+      position:relative;overflow:hidden;min-height:330px;padding:clamp(28px,4vw,48px);
+      display:flex;flex-direction:column;justify-content:flex-end;
+      background:var(--charcoal);border:1px solid var(--line-dark);border-radius:30px;
+    }
+    .highlight.wide{grid-column:span 2;min-height:430px}
+    .highlight::before{
+      content:"";position:absolute;inset:auto -12% -48% 34%;height:78%;border-radius:50%;
+      background:radial-gradient(circle,rgba(245,181,68,.22),rgba(245,181,68,0) 68%);
+    }
+    .highlight .highlight-label{position:relative;margin-bottom:16px;color:var(--amber);font-size:13px;font-weight:820;letter-spacing:.15em;text-transform:uppercase}
+    .highlight h3{position:relative;max-width:680px;margin-bottom:14px;font-size:clamp(38px,5vw,68px);line-height:.96;font-weight:800}
+    .highlight p{position:relative;max-width:620px;margin-bottom:0;color:#c7c7cc;font-size:19px;line-height:1.45;letter-spacing:-.015em}
+    .gauge-art{position:absolute;top:34px;right:34px;width:min(300px,44vw);opacity:.95}
+    .road-art{position:absolute;top:28px;right:28px;width:min(340px,52vw);opacity:.8}
+
+    /* Posts */
+    .posts-tools{
+      display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:24px;align-items:start;
+      margin-bottom:18px;
+    }
+    .search-label{display:block;margin-bottom:9px;font-size:14px;font-weight:760}
+    .search-input{
+      width:100%;min-height:52px;padding:0 17px;border-radius:16px;font-size:16px;
+      outline:none;transition:border-color .2s ease,box-shadow .2s ease;
+    }
+    .professional-page .search-input{background:var(--white);border:1px solid var(--line-light);color:var(--ink)}
+    .professional-page .search-input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+    .personal-page .search-input{background:var(--charcoal);border:1px solid var(--line-dark);color:var(--white)}
+    .personal-page .search-input:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,181,68,.16)}
+    .search-input::placeholder{color:#8e8e96}
+    .filter-list{display:flex;flex-wrap:wrap;gap:9px;padding-top:31px}
+    .filter-chip{
+      padding:0 15px;border-radius:999px;font-size:14px;font-weight:700;
+      transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+    }
+    .professional-page .filter-chip{background:transparent;border:1px solid var(--line-light);color:var(--muted-light)}
+    .professional-page .filter-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+    .personal-page .filter-chip{background:transparent;border:1px solid var(--line-dark);color:#c7c7cc}
+    .personal-page .filter-chip[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--black)}
+    .post-count{margin:8px 0 0;font-size:14px}
+    .professional-page .post-count{color:var(--muted-light)}
+    .personal-page .post-count{color:var(--muted-dark)}
+    .post-list{margin-top:34px;border-top:1px solid var(--line-light)}
+    .personal-page .post-list{border-top-color:var(--line-dark)}
+    .post{padding:clamp(34px,5vh,52px) 0;border-bottom:1px solid var(--line-light)}
+    .personal-page .post{border-bottom-color:var(--line-dark)}
+    .post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:17px;font-size:13px;font-weight:700;letter-spacing:.035em;text-transform:uppercase}
+    .professional-page .post-meta{color:var(--muted-light)}
+    .personal-page .post-meta{color:var(--muted-dark)}
+    .post-category{color:var(--blue)}
+    .personal-page .post-category{color:var(--amber)}
+    .post-tag{padding:5px 9px;border:1px solid currentColor;border-radius:999px;font-size:11.5px;line-height:1;letter-spacing:.09em}
+    .post-tag.pinned{color:var(--blue)}
+    .personal-page .post-tag.pinned{color:var(--amber)}
+    .post h3{max-width:860px;margin-bottom:15px;font-size:clamp(32px,4.6vw,56px);line-height:1.02;font-weight:790}
+    .post-body{max-width:780px;margin-bottom:0;font-size:19px;line-height:1.58;letter-spacing:-.012em}
+    .professional-page .post-body{color:#424245}
+    .personal-page .post-body{color:#d6d6da}
+    .empty-state{padding:56px 0;border-bottom:1px solid var(--line-light)}
+    .personal-page .empty-state{border-bottom-color:var(--line-dark)}
+    .empty-state h3{margin-bottom:10px;font-size:34px}
+    .empty-state p{margin-bottom:24px;color:var(--muted-light);font-size:17px}
+    .personal-page .empty-state p{color:var(--muted-dark)}
+    .clear-button{padding:0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:750}
+
+    #selected-work,#contact{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    /* Footer / contact */
+    .site-footer{
+      background:var(--black);color:var(--white);border-top:1px solid var(--line-dark);
+      transition:background-color .35s ease,color .35s ease,border-color .35s ease;
+    }
+    body[data-view="professional"] .site-footer{background:var(--white);color:var(--ink);border-top-color:var(--line-light)}
+    .contact-block{padding:clamp(76px,11vh,124px) 0 54px}
+    .contact-block h2{max-width:900px;margin-bottom:22px;font-size:clamp(58px,9vw,124px);line-height:.9;font-weight:820}
+    .contact-block p{max-width:660px;margin-bottom:38px;color:var(--muted-dark);font-size:21px;line-height:1.45}
+    body[data-view="professional"] .contact-block p{color:var(--muted-light)}
+    .contact-links{display:flex;flex-wrap:wrap;gap:12px}
+    .contact-links a{
+      display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;
+      background:var(--white);color:var(--black);text-decoration:none;font-size:16px;font-weight:780;
+      transition:transform .2s ease,background-color .2s ease,color .2s ease;
+    }
+    .contact-links a:hover{transform:translateY(-2px)}
+    body[data-view="professional"] .contact-links a{background:var(--ink);color:var(--white)}
+    .footer-bottom{
+      display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;
+      padding:28px 0 38px;border-top:1px solid var(--line-dark);
+      color:var(--muted-dark);font-size:14px;line-height:1.5;
+    }
+    body[data-view="professional"] .footer-bottom{border-top-color:var(--line-light);color:var(--muted-light)}
+    .footer-bottom p{margin:0}
+    .footer-bottom nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+    .footer-bottom a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;font-weight:650}
+    .footer-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
+
+    /* Rich but organized — cybersecurity character + personal flare */
+    .professional-page{
+      background-color:var(--paper);
+      background-image:linear-gradient(rgba(0,113,227,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,113,227,.055) 1px,transparent 1px);
+      background-size:48px 48px;
+    }
+    .professional-page .section-white{
+      background-color:var(--white);
+      background-image:linear-gradient(rgba(0,113,227,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,113,227,.04) 1px,transparent 1px);
+      background-size:48px 48px;
+    }
+    .professional-page .eyebrow{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:none}
+    .trait-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:34px}
+    .trait-chip{padding:9px 15px;border:1px solid var(--line-light);border-radius:999px;background:rgba(255,255,255,.82);font-size:14.5px;font-weight:680;letter-spacing:-.015em}
+    .trait-chip b{color:var(--blue);font-weight:800}
+    .status-readout{
+      margin-top:22px;padding:16px 20px;border:1px solid var(--line-light);border-radius:16px;
+      background:rgba(255,255,255,.88);font-family:var(--mono);font-size:13.5px;line-height:1.7;color:#424245;
+      overflow-wrap:anywhere;
+    }
+    .status-readout .ok{color:#137333;font-weight:800}
+    .status-readout .key{color:var(--blue);font-weight:700}
+    /* Terminal Ask */
+    .ask-panel{background:#0d1117;color:#e6edf3;border-radius:28px;box-shadow:0 24px 60px rgba(13,17,23,.18)}
+    .ask-panel h2{color:#fff}
+    .ask-panel .ask-intro{color:#9aa7b4}
+    .terminal-bar{display:flex;align-items:center;gap:8px;margin-bottom:26px;font-family:var(--mono);font-size:12.5px;color:#7d8590}
+    .terminal-dot{width:11px;height:11px;border-radius:50%;background:#30363d}
+    .terminal-dot:first-child{background:#f85149}.terminal-dot:nth-child(2){background:#d29922}.terminal-dot:nth-child(3){background:#3fb950}
+    .terminal-prompt{margin:0 0 18px;font-family:var(--mono);font-size:15px;color:#7ee787;overflow-wrap:anywhere}
+    .terminal-prompt .path{color:#79c0ff}
+    .question-chip{background:transparent;border-color:#30363d;color:#e6edf3;font-family:var(--mono);font-size:13px;font-weight:600}
+    .question-chip::before{content:"> ";color:#7ee787}
+    .question-chip:hover{border-color:#7ee787}
+    .question-chip[aria-pressed="true"]{background:#7ee787;border-color:#7ee787;color:#0d1117}
+    .answer-card{background:#010409;border:1px solid #21262d;border-radius:18px}
+    .answer-question{color:#7ee787;font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:none}
+    .answer-question::before{content:"$ "}
+    .answer-text{color:#e6edf3;font-size:clamp(19px,2.1vw,24px)}
+    .answer-text::after{content:"▋";color:#7ee787;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .answer-source{color:#7d8590;font-family:var(--mono);font-size:12.5px}
+    /* Work as console cards */
+    .work-list{display:grid;gap:18px;border-top:0}
+    .work-entry{padding:clamp(28px,4vw,44px);background:rgba(255,255,255,.9);border:1px solid var(--line-light);border-radius:28px}
+    .work-entry .work-number{
+      display:inline-flex;padding:6px 12px;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
+      font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;
+    }
+    .stack-line{font-family:var(--mono);font-size:13px;line-height:1.8;color:#515154}
+    .diagram{border:1px solid #e8e8ec}
+    .principle{border:1px solid var(--line-light);background:rgba(255,255,255,.75)}
+    .principle span{font-family:var(--mono)}
+    .off-clock{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+      margin-top:22px;padding:26px 30px;border-radius:24px;background:var(--ink);color:#fff;text-decoration:none;
+      font-size:clamp(19px,2.4vw,26px);font-weight:720;letter-spacing:-.025em;transition:transform .2s ease;
+    }
+    .off-clock:hover{transform:translateY(-2px)}
+    .off-clock .arrow{color:var(--amber);font-size:30px}
+    .off-clock small{display:block;margin-top:5px;color:#a7a7ad;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.04em}
+    /* Posts as rich cards */
+    .post-list{display:grid;gap:16px;border-top:0}
+    .post{padding:clamp(26px,3.6vw,40px);border:1px solid var(--line-light);border-radius:26px;background:rgba(255,255,255,.9)}
+    .personal-page .post{border-color:var(--line-dark);background:var(--charcoal)}
+    .post-meta{font-family:var(--mono);font-size:12px;text-transform:none;letter-spacing:.03em}
+    .post h3{font-size:clamp(28px,3.8vw,44px)}
+    /* Personal texture + fun panels */
+    .personal-page{
+      background-color:var(--black);
+      background-image:radial-gradient(rgba(245,181,68,.07) 1px,transparent 1.4px),linear-gradient(115deg,transparent 0 49.8%,rgba(245,181,68,.035) 49.8% 50.2%,transparent 50.2%);
+      background-size:26px 26px,220px 220px;
+    }
+    .personal-page .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:none}
+    .systems-strip{
+      display:flex;flex-wrap:wrap;gap:10px 26px;padding:18px 22px;margin-bottom:16px;
+      border:1px solid var(--line-dark);border-radius:18px;background:rgba(21,21,23,.88);
+      font-family:var(--mono);font-size:13.5px;color:#d6d6da;
+    }
+    .systems-strip .ok{color:#7ee787;font-weight:800}
+    .systems-strip .wait{color:var(--amber);font-weight:800}
+    .systems-strip .tbd{color:#8e8e96;font-weight:800}
+    .fun-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+    .fun-panel{padding:clamp(26px,4vw,42px);border:1px solid var(--line-dark);border-radius:30px;background:rgba(21,21,23,.92)}
+    .fun-panel h3{margin-bottom:12px;font-size:clamp(30px,4vw,46px);line-height:1;font-weight:800}
+    .fun-panel .fun-label{margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
+    .fun-panel p{color:#c7c7cc;font-size:17px;line-height:1.5}
+    .gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:8px}
+    #horizon-canvas{width:min(340px,78vw);height:auto;aspect-ratio:1;border-radius:50%;cursor:pointer;touch-action:none;background:#050505}
+    .gauge-hint{margin:0;text-align:center;font-family:var(--mono);font-size:12.5px;color:#a7a7ad}
+    .preflight-status{min-height:24px;margin:0;text-align:center;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--amber-soft)}
+    .quick-facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0}
+    .quick-facts li{padding:14px 0;border-top:1px solid var(--line-dark);color:#e8e8ea;font-size:17px;line-height:1.45;letter-spacing:-.01em}
+    .quick-facts li::before{content:"> ";color:var(--amber);font-family:var(--mono);font-weight:800}
+    .highlight-art{position:absolute;top:26px;right:26px;width:min(220px,42vw);opacity:.92}
+    .gamertag-chip{position:relative;display:inline-flex;margin-top:20px;padding:9px 15px;border:1px solid rgba(245,181,68,.55);border-radius:999px;background:rgba(245,181,68,.1);color:var(--amber-soft);font-family:var(--mono);font-size:13.5px;font-weight:800;letter-spacing:.04em}
+    .friends-panel{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;
+      padding:28px 32px;border:1px dashed #3a3a40;border-radius:24px;background:rgba(21,21,23,.7);
+    }
+    .friends-panel h3{margin:0 0 6px;font-size:28px}
+    .friends-panel p{margin:0;color:#a7a7ad;font-size:15.5px}
+    .friends-panel a{
+      display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;
+      background:var(--amber);color:#000;text-decoration:none;font-weight:800;font-size:15.5px;
+    }
+    @media (max-width:900px){.fun-grid{grid-template-columns:1fr}}
+    @media (max-width:900px){
+      .ask-panel,.work-entry,.posts-tools{grid-template-columns:1fr}
+      .filter-list{padding-top:0}
+      .principles{grid-template-columns:1fr 1fr}
+      .highlight-grid{grid-template-columns:1fr}
+      .highlight.wide{grid-column:auto}
+    }
+    @media (max-width:680px){
+      :root{--nav-height:104px}
+      .nav-inner{width:calc(100% - 32px);flex-direction:column;align-items:stretch;justify-content:center;gap:2px;padding:8px 0}
+      .brand{min-height:36px;font-size:16px}
+      .nav-links{flex-wrap:wrap;justify-content:flex-start;gap:0 2px}
+      .nav-links a{min-height:44px;padding:0 5px;font-size:12.5px;white-space:nowrap}
+      .wrap{width:calc(100% - 32px)}
+      .split{flex-direction:column}
+      .door{padding:26px 24px}
+      .door-professional{justify-content:flex-start;padding-top:max(30px,env(safe-area-inset-top,0px))}
+      .door-personal{padding-bottom:64px}
+      .door h2{font-size:clamp(28px,8vw,36px);margin:10px 0 8px}
+      .door p{font-size:15.5px}
+      .door-action{margin-top:16px;font-size:15px}
+      .landing-center{padding-bottom:24px}
+      .landing-name{font-size:clamp(46px,13.5vw,72px);margin-bottom:12px}
+      .landing-statement{font-size:clamp(21px,6vw,28px)}
+      .landing-sub{font-size:17px}
+      .page-hero{padding-top:58px}
+      .page-hero h1{font-size:clamp(46px,12.6vw,72px);overflow-wrap:normal;hyphens:none}
+      .section{padding:68px 0}
+      .ask-panel{padding:28px 22px;border-radius:28px}
+      .answer-card{padding:24px 20px}
+      .diagram{padding:16px;border-radius:22px}
+      .principles{grid-template-columns:1fr}
+      .principle{min-height:0}
+      .principle span{margin-bottom:34px}
+      .highlight{min-height:360px;padding:28px}
+      .highlight.wide{min-height:430px}
+      .gauge-art,.road-art{top:24px;right:20px;width:190px}
+      .post-body{font-size:18px}
+      .contact-links a{width:100%;justify-content:center}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" data-nav="home">Fahim Nafis</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home" data-nav="home">← Both sides</a>
+        <a href="#professional" data-nav="professional">Professional</a>
+        <a href="#personal" data-nav="personal">Personal</a>
+        <a href="#work" data-nav="work">Selected work</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Landing -->
+    <section class="view is-active" id="view-home" aria-labelledby="landing-title">
+      <div class="split" aria-label="Choose a side">
+        <a class="door door-professional" href="#professional" data-go="professional" aria-label="Know me professionally — enter the work side">
+          <div>
+            <div class="door-kicker">Professional</div>
+            <h2>Know me professionally</h2>
+            <p>Work, tools, ideas, research, and opinions from the job.</p>
+          </div>
+          <div class="door-action"><span>Enter the work side</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="door door-personal" href="#personal" data-go="personal" aria-label="Know me personally — enter the personal side">
+          <div>
+            <div class="door-kicker">Personal</div>
+            <h2>Know me personally</h2>
+            <p>Drives, the car, games, photography and life outside of work.</p>
+          </div>
+          <div class="door-action"><span>Enter the personal side</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <div class="landing-center">
+          <h1 class="landing-name" id="landing-title">Fahim Nafis</h1>
+          <p class="landing-statement">Cybersecurity analyst.<br />Security automation builder.</p>
+          <p class="landing-sub">Two sides. One person.</p>
+        </div>
+
+        <p class="choose-hint">Choose a side</p>
+      </div>
+    </section>
+
+    <!-- Professional -->
+    <section class="view professional-page" id="view-professional" aria-labelledby="professional-title">
+      <div class="wrap page-hero">
+        <p class="eyebrow blue">// professional · status: operational</p>
+        <h1 id="professional-title">Fahim,<br />professionally.</h1>
+        <p class="lead">Junior cybersecurity analyst in New York. M.Sc. Cybersecurity from Fordham. I build security automation with Splunk and Tines, and I do security research.</p>
+        <div class="trait-chips" aria-label="Traits">
+          <span class="trait-chip"><b>◆</b> Security automation builder</span>
+          <span class="trait-chip"><b>◆</b> 350Z driver</span>
+          <span class="trait-chip"><b>◆</b> Warhammer convert</span>
+          <span class="trait-chip"><b>◆</b> Night-drive enjoyer</span>
+        </div>
+        <p class="status-readout"><span class="ok">[ OK ]</span> <span class="key">triage:</span> live · <span class="key">certs:</span> SC-900, Tines Core+Advanced · <span class="key">papers:</span> 2 · <span class="key">studying:</span> SC-100</p>
+      </div>
+
+      <div class="section section-white">
+        <div class="wrap">
+          <div class="ask-panel reveal" aria-labelledby="ask-title">
+            <div>
+              <p class="eyebrow" style="color:#7ee787">// ask_about_fahim</p>
+              <h2 id="ask-title">Short answers.<br />Real sources.</h2>
+              <p class="ask-intro">Pick a question. No guessing, no inflated claims — every answer names where it came from.</p>
+            </div>
+            <div>
+              <div class="terminal-bar" aria-hidden="true"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span>fahim — soc terminal</span></div>
+              <p class="terminal-prompt">fahim@soc:<span class="path">~</span>$ ask</p>
+              <div class="question-list" id="question-list" role="group" aria-label="Questions about Fahim"></div>
+              <article class="answer-card" aria-live="polite">
+                <p class="answer-question" id="answer-question"></p>
+                <p class="answer-text" id="answer-text"></p>
+                <p class="answer-source" id="answer-source"></p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="selected-work">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// selected work</p>
+            <h2>Built to make<br />decisions clearer.</h2>
+            <p>Automation should reduce noise, preserve evidence, and leave the important judgment to a human.</p>
+          </div>
+
+          <div class="work-list">
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ LIVE ] inbox-triage</p>
+                <h3>Inbox Email Triage</h3>
+                <p>A messy inbox becomes a clear verdict — real alerts routed separately from the noise.</p>
+                <p class="stack-line">SPF · DKIM · DMARC · enrichment · trust scoring</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Flow diagram: email enters authentication checks, then enrichment, trust scoring, and routed alerts">
+                <svg viewBox="0 0 620 300" aria-hidden="true">
+                  <defs>
+                    <marker id="arrow-blue-1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker>
+                  </defs>
+                  <rect class="node" x="24" y="104" width="118" height="92" rx="18"/>
+                  <text class="svg-title" x="83" y="143" text-anchor="middle">Inbox</text>
+                  <text class="svg-small" x="83" y="165" text-anchor="middle">new email</text>
+                  <path class="flow-accent" d="M146 150 H188" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-accent" x="194" y="104" width="132" height="92" rx="18"/>
+                  <text class="svg-title" x="260" y="139" text-anchor="middle">Verify</text>
+                  <text class="svg-small" x="260" y="161" text-anchor="middle">sender</text>
+                  <path class="flow-accent" d="M330 150 H372" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node" x="378" y="104" width="118" height="92" rx="18"/>
+                  <text class="svg-title" x="437" y="139" text-anchor="middle">Enrich</text>
+                  <text class="svg-small" x="437" y="161" text-anchor="middle">links, IPs</text>
+                  <path class="flow-accent" d="M437 200 V238 H300" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-dark" x="164" y="238" width="132" height="48" rx="14"/>
+                  <text class="svg-title svg-white" x="230" y="268" text-anchor="middle">Score</text>
+                  <path class="flow-accent" d="M300 262 H500" marker-end="url(#arrow-blue-1)"/>
+                  <rect class="node-accent" x="506" y="238" width="92" height="48" rx="14"/>
+                  <text class="svg-title svg-blue" x="552" y="268" text-anchor="middle">Route</text>
+                  <text class="svg-small" x="552" y="42" text-anchor="middle">live</text>
+                  <circle cx="552" cy="62" r="5" fill="#0071e3"/>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ IDEA ] soc-l1-concept</p>
+                <h3>SOC L1 idea</h3>
+                <p>A lightweight L1 layer on a team’s own Splunk — tune false positives, enrich alerts, correlate a few related alerts into one incident, and report clearly. An idea, not a service.</p>
+                <p class="stack-line">Splunk · correlation · reporting</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Flow diagram: Splunk alerts are tuned, enriched, correlated, and returned as one incident report">
+                <svg viewBox="0 0 620 300" aria-hidden="true">
+                  <defs>
+                    <marker id="arrow-blue-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker>
+                  </defs>
+                  <rect class="node-dark" x="34" y="52" width="170" height="82" rx="18"/>
+                  <text class="svg-title svg-white" x="119" y="88" text-anchor="middle">Splunk</text>
+                  <text class="svg-small svg-white" x="119" y="110" text-anchor="middle">team alerts</text>
+                  <path class="flow-accent" d="M208 93 H258" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node" x="264" y="52" width="142" height="82" rx="18"/>
+                  <text class="svg-title" x="335" y="88" text-anchor="middle">Tune</text>
+                  <text class="svg-small" x="335" y="110" text-anchor="middle">+ enrich</text>
+                  <path class="flow-accent" d="M410 93 H460" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node-accent" x="466" y="52" width="122" height="82" rx="18"/>
+                  <text class="svg-title" x="527" y="88" text-anchor="middle">Correlate</text>
+                  <text class="svg-small" x="527" y="110" text-anchor="middle">related</text>
+                  <path class="flow-accent" d="M527 138 V196 H392" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node" x="218" y="196" width="174" height="70" rx="18"/>
+                  <text class="svg-title" x="305" y="228" text-anchor="middle">Incident</text>
+                  <text class="svg-small" x="305" y="249" text-anchor="middle">evidence</text>
+                  <path class="flow-accent" d="M218 231 H150" marker-end="url(#arrow-blue-2)"/>
+                  <rect class="node-accent" x="34" y="196" width="112" height="70" rx="18"/>
+                  <text class="svg-title svg-blue" x="90" y="228" text-anchor="middle">Report</text>
+                  <text class="svg-small" x="90" y="249" text-anchor="middle">clear</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ LAB ] automation-lab</p>
+                <h3>Splunk + Tines Automation Lab</h3>
+                <p>The repeatable parts of triage, tested end to end — with the final decision kept human.</p>
+                <p class="stack-line">Splunk SPL · Tines SOAR · enrichment · human decision</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Flow diagram: Splunk alerts move into Tines enrichment, a human decision point, and documented action">
+                <svg viewBox="0 0 620 300" aria-hidden="true">
+                  <defs>
+                    <marker id="arrow-blue-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker>
+                  </defs>
+                  <circle class="node" cx="112" cy="150" r="76"/>
+                  <text class="svg-title" x="112" y="144" text-anchor="middle">Splunk</text>
+                  <text class="svg-small" x="112" y="166" text-anchor="middle">alerts</text>
+                  <path class="flow-accent" d="M194 150 H246" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node-accent" x="252" y="74" width="150" height="152" rx="24"/>
+                  <text class="svg-title" x="327" y="128" text-anchor="middle">Tines</text>
+                  <text class="svg-small" x="327" y="152" text-anchor="middle">stories</text>
+                  <text class="svg-small" x="327" y="174" text-anchor="middle">enrichment</text>
+                  <path class="flow-accent" d="M408 150 H460" marker-end="url(#arrow-blue-3)"/>
+                  <rect class="node-dark" x="466" y="74" width="124" height="152" rx="24"/>
+                  <text class="svg-title svg-white" x="528" y="128" text-anchor="middle">Human</text>
+                  <text class="svg-small svg-white" x="528" y="152" text-anchor="middle">decision</text>
+                  <text class="svg-small svg-white" x="528" y="174" text-anchor="middle">documented</text>
+                  <path class="flow-line" d="M528 232 V262 H112 V232" marker-end="url(#arrow-blue-3)"/>
+                  <text class="svg-small" x="320" y="284" text-anchor="middle">feedback loop</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="work-entry reveal">
+              <div>
+                <p class="work-number">[ PUBLISHED ] research</p>
+                <h3>Published research</h3>
+                <p>Two peer-reviewed papers: Siamese-network intrusion detection (IEEE WF-PST 2025) and WiFi CSI biometric authentication (Procedia Computer Science, 2026).</p>
+                <p class="stack-line">WiFi CSI · biometrics · IEEE WF-PST 2025 · Procedia 2026 · DOI 10.1016/j.procs.2026.09.112</p>
+              </div>
+              <div class="diagram" role="img" aria-label="Diagram: WiFi signal waves become channel state features, then a biometric identity decision">
+                <svg viewBox="0 0 620 300" aria-hidden="true">
+                  <defs>
+                    <marker id="arrow-blue-4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker>
+                  </defs>
+                  <circle cx="104" cy="150" r="10" fill="#0071e3"/>
+                  <path class="flow-accent" d="M82 118 A42 42 0 0 1 126 118"/>
+                  <path class="flow-accent" d="M62 92 A72 72 0 0 1 146 92"/>
+                  <path class="flow-accent" d="M42 66 A104 104 0 0 1 166 66"/>
+                  <text class="svg-title" x="104" y="238" text-anchor="middle">WiFi</text>
+                  <path class="flow-accent" d="M190 150 H238" marker-end="url(#arrow-blue-4)"/>
+                  <rect class="node" x="244" y="82" width="150" height="136" rx="22"/>
+                  <path class="flow-line" d="M270 178 C292 118 312 196 334 132 C348 92 360 150 372 118"/>
+                  <text class="svg-title" x="319" y="238" text-anchor="middle">CSI</text>
+                  <path class="flow-accent" d="M400 150 H448" marker-end="url(#arrow-blue-4)"/>
+                  <rect class="node-accent" x="454" y="82" width="132" height="136" rx="22"/>
+                  <circle cx="520" cy="132" r="25" fill="none" stroke="#0071e3" stroke-width="3"/>
+                  <path class="flow-accent" d="M486 194 C498 168 542 168 554 194"/>
+                  <text class="svg-title" x="520" y="238" text-anchor="middle">Identity</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-white">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// how_i_build</p>
+            <h2>Accuracy first.<br />Always.</h2>
+          </div>
+          <div class="principles">
+            <article class="principle reveal">
+              <span>01</span>
+              <h3>Accuracy over speed</h3>
+              <p>A fast wrong verdict is worse than a careful one.</p>
+            </article>
+            <article class="principle reveal">
+              <span>02</span>
+              <h3>No hardcoding</h3>
+              <p>A list of blocked phrases is whack-a-mole, not a fix.</p>
+            </article>
+            <article class="principle reveal">
+              <span>03</span>
+              <h3>Verify before shipping</h3>
+              <p>Claims get checked against evidence before they go out.</p>
+            </article>
+            <article class="principle reveal">
+              <span>04</span>
+              <h3>AI-assisted, human-reviewed</h3>
+              <p>Tools can draft and build. I review what carries my name.</p>
+            </article>
+          </div>
+          <a class="off-clock" href="#personal">
+            <span>Off the clock: drives, the car, games, photography<small>// same person, different weather</small></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="section" aria-labelledby="professional-posts-title">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// posts --professional</p>
+            <h2 id="professional-posts-title">Notes from<br />the work.</h2>
+            <p>Daily work, new tools, learning, ideas, and opinions.</p>
+          </div>
+          <div class="posts-tools">
+            <div>
+              <label class="search-label" for="professional-search">Search professional posts</label>
+              <input class="search-input" id="professional-search" type="search" placeholder="Search titles and text…" autocomplete="off" />
+              <p class="post-count" id="professional-count" aria-live="polite"></p>
+            </div>
+            <div class="filter-list" id="professional-filters" role="group" aria-label="Filter professional posts by category"></div>
+          </div>
+          <div class="post-list" id="professional-posts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal -->
+    <section class="view personal-page" id="view-personal" aria-labelledby="personal-title">
+      <div class="wrap page-hero">
+        <p class="eyebrow amber">// personal · off duty</p>
+        <h1 id="personal-title">Fahim,<br />personally.</h1>
+        <p class="lead">Drives, the car, games, photography and life outside of work.</p>
+      </div>
+
+      <div class="section" style="padding-top:0">
+        <div class="wrap">
+          <div class="systems-strip" aria-label="Systems status">
+            <span><span class="ok">[ OK ]</span> 350Z</span>
+            <span><span class="ok">[ OK ]</span> A7R2 charged</span>
+            <span><span class="wait">[ .. ]</span> Warhammer assembling</span>
+            <span><span class="tbd">[ -- ]</span> next touge TBD</span>
+          </div>
+
+          <div class="fun-grid">
+            <article class="fun-panel reveal">
+              <p class="fun-label">// try_it · artificial_horizon.demo</p>
+              <h3>Fly the dashboard.</h3>
+              <p>The gauge I’m building for the Z, in miniature. Move your mouse or drag — it rolls and pitches like the real thing.</p>
+              <div class="gauge-wrap">
+                <canvas id="horizon-canvas" width="680" height="680" role="img" aria-label="Interactive artificial horizon gauge. Move or drag to tilt it. Tap five times to run a preflight check."></canvas>
+                <p class="preflight-status" id="preflight-status" aria-live="polite"></p>
+                <p class="gauge-hint">move / drag to tilt · tap 5× for preflight</p>
+              </div>
+            </article>
+
+            <article class="fun-panel reveal">
+              <p class="fun-label">// quick_facts</p>
+              <h3>Fahim, in short.</h3>
+              <ul class="quick-facts">
+                <li>Drives a 2004 Nissan 350Z.</li>
+                <li>Building aircraft instruments for a car dashboard.</li>
+                <li>Gamertag GI13 — Space Marine 2 lately; it pulled him into Warhammer.</li>
+                <li>Shoots a Sony A7R2 with a 50mm.</li>
+                <li>Likes photos that feel a little unreal.</li>
+                <li>Accuracy over speed, even off duty.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="highlight-grid">
+            <article class="highlight wide reveal">
+              <svg class="gauge-art" viewBox="0 0 320 180" role="img" aria-label="Two round artificial horizon gauges">
+                <circle cx="82" cy="90" r="70" fill="#050505" stroke="#f5b544" stroke-width="3"/>
+                <path d="M18 96 A70 70 0 0 0 146 96 Z" fill="#3a2410"/>
+                <path d="M18 96 H146" stroke="#f5b544" stroke-width="3"/>
+                <path d="M58 90 H72 L82 102 L92 90 H106" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="238" cy="90" r="70" fill="#050505" stroke="#f5b544" stroke-width="3"/>
+                <path d="M174 82 A70 70 0 0 0 302 82 Z" fill="#3a2410"/>
+                <path d="M174 82 H302" stroke="#f5b544" stroke-width="3"/>
+                <path d="M214 90 H228 L238 102 L248 90 H262" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <p class="highlight-label">The car</p>
+              <h3>Aircraft instruments, 350Z dashboard.</h3>
+              <p>Orange on black, like the stock gauges.</p>
+            </article>
+
+            <article class="highlight reveal">
+              <svg class="road-art" viewBox="0 0 340 170" aria-hidden="true">
+                <path d="M20 150 C110 104 150 128 206 82 C248 48 292 52 326 24" fill="none" stroke="#f5b544" stroke-width="4" stroke-linecap="round"/>
+                <path d="M20 166 C112 122 158 142 218 94 C258 62 298 68 326 44" fill="none" stroke="#55555c" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="326" cy="24" r="7" fill="#f5b544"/>
+              </svg>
+              <p class="highlight-label">Drives</p>
+              <h3>The long way home.</h3>
+              <p>Roads worth taking slowly.</p>
+            </article>
+
+            <article class="highlight reveal">
+              <svg class="highlight-art" viewBox="0 0 220 150" aria-hidden="true">
+                <path d="M110 14 L168 34 V78 C168 112 142 130 110 142 C78 130 52 112 52 78 V34 Z" fill="none" stroke="#f5b544" stroke-width="4"/>
+                <circle cx="88" cy="70" r="7" fill="#f5b544"/><circle cx="132" cy="70" r="7" fill="#f5b544"/>
+                <path d="M82 104 H138 M96 118 H124" stroke="#8e8e96" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <p class="highlight-label">Games</p>
+              <h3>For the Emperor, eventually.</h3>
+              <p>Figures first. Painting skills pending.</p>
+              <span class="gamertag-chip">Gamertag: GI13</span>
+            </article>
+
+            <article class="highlight wide reveal">
+              <svg class="highlight-art" viewBox="0 0 240 160" aria-hidden="true">
+                <path d="M104 22 L146 122 H62 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M6 84 H78" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                <path d="M128 84 L228 52" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
+                <path d="M130 94 L228 88" stroke="#f5b544" stroke-width="4" stroke-linecap="round"/>
+                <path d="M128 104 L228 124" stroke="#4cc9f0" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <p class="highlight-label">Photography</p>
+              <h3>Photos, a little unreal.</h3>
+              <p>Glass, light, and a 50mm.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" aria-labelledby="personal-posts-title">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow amber">// posts --personal</p>
+            <h2 id="personal-posts-title">Notes from<br />the other side.</h2>
+            <p>Drives, car projects, games, photography, and whatever shows up next.</p>
+          </div>
+          <div class="posts-tools">
+            <div>
+              <label class="search-label" for="personal-search">Search personal posts</label>
+              <input class="search-input" id="personal-search" type="search" placeholder="Search titles and text…" autocomplete="off" />
+              <p class="post-count" id="personal-count" aria-live="polite"></p>
+            </div>
+            <div class="filter-list" id="personal-filters" role="group" aria-label="Filter personal posts by category"></div>
+          </div>
+          <div class="post-list" id="personal-posts"></div>
+          <div class="friends-panel reveal" style="margin-top:44px">
+            <div>
+              <p class="eyebrow amber" style="margin-bottom:10px">// friends</p>
+              <h3>Friends</h3>
+              <p>Good people, good corners of the web.</p>
+            </div>
+            <a href="https://www.takinur.com/" target="_blank" rel="noopener noreferrer">Takinur — ML/AI engineer ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="contact-block reveal">
+        <p class="eyebrow" id="contact-eyebrow">Contact</p>
+        <h2>Find me where<br />the work lives.</h2>
+        <p>Code and projects on GitHub. Professional history and updates on LinkedIn.</p>
+        <div class="contact-links">
+          <a href="https://github.com/fahimnafis2025" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/fahimnafis" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built with AI assistance. Reviewed and approved by Fahim.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var POSTS = [
+        {
+          side: "professional",
+          date: "2026-12-15",
+          category: "Opinion",
+          title: "Why I keep two doors",
+          body: "I keep professional and personal in separate rooms on purpose. Work is where I think in alerts, tools, and evidence. The rest of life is where the ideas breathe. Both sides feed each other — I just don't mix the weather.",
+          pinned: true
+        },
+        {
+          side: "professional",
+          date: "2026-12-15",
+          category: "Daily work",
+          title: "Building in security automation",
+          body: "Lately I've been working on email triage and security automation — thinking through how alerts get enriched, scored, and turned into decisions a SOC can actually act on. Accuracy matters more than speed here: a fast wrong verdict is worse than a careful one.",
+          pinned: false
+        },
+        {
+          side: "professional",
+          date: "2026-11-17",
+          category: "Daily work",
+          title: "Inbox email triage is live",
+          body: "Got my inbox email triage flow working live. It checks sender authentication, enriches links and IPs, scores trust, and routes real alerts separately from the noise. Seeing a messy inbox turn into a clear verdict is satisfying.",
+          pinned: false
+        },
+        {
+          side: "professional",
+          date: "2026-10-20",
+          category: "New tool learned",
+          title: "Tines clicked for me",
+          body: "Earned my Tines Core and Advanced certificates this month. Stories, cases, and records finally click as one system: automate the repeatable parts, keep a human decision where it matters.",
+          pinned: false
+        },
+        {
+          side: "professional",
+          date: "2026-11-05",
+          category: "Idea",
+          title: "A lighter SOC L1 idea",
+          body: "An idea I'm exploring: a lightweight L1 layer on a team's own Splunk — tune false positives, enrich alerts, correlate a few related alerts into one incident, and report clearly. An idea, not a service.",
+          pinned: false
+        },
+        {
+          side: "professional",
+          date: "2026-12-07",
+          category: "Learning",
+          title: "Studying for SC-100",
+          body: "Preparing for Microsoft's SC-100 cybersecurity architect exam. The architect mindset is different from analyst work — less \"what is this alert,\" more \"how should the whole system be designed so this alert matters less.\" Practice sources get things wrong — I verify against Microsoft Learn.",
+          pinned: false
+        },
+        {
+          side: "professional",
+          date: "2026-10-14",
+          category: "Opinion",
+          title: "Accuracy over speed, no hardcoding",
+          body: "Two rules I build by: accurate before fast — a careful verdict beats a quick wrong one. And no hardcoding — a list of blocked phrases is whack-a-mole, not a fix. General solutions or it isn't solved.",
+          pinned: false
+        },
+        {
+          side: "professional",
+          date: "2026-11-05",
+          category: "Daily work",
+          title: "Research published",
+          body: "My paper \"WiFi CSI–Driven Biometric Authentication for Human Identification and Re-Identification\" is published in Procedia Computer Science. Using WiFi signals to identify people still feels a little like magic, except it's signal processing.",
+          pinned: false
+        },
+        {
+          side: "personal",
+          date: "2026-12-15",
+          category: "Life notes",
+          title: "Two sides, one page",
+          body: "Made myself a little page with two doors: professional Fahim and personal Fahim. Same person, different weather. This side is for fog drives, car projects, trip ideas, and whatever new interest shows up next.",
+          pinned: true
+        },
+        {
+          side: "personal",
+          date: "2026-10-28",
+          category: "Car",
+          title: "Artificial horizon for the Z",
+          body: "Building a tiny aircraft-style artificial horizon gauge for my 350Z — two round displays side by side in the center cubby, orange on black to match the stock gauges, with a preflight checklist on boot. Useless? Maybe. Fun? Absolutely.",
+          pinned: false
+        },
+        {
+          side: "personal",
+          date: "2026-12-06",
+          category: "Drives",
+          title: "Reading Pagoda, someday",
+          body: "Saved the Reading Pagoda in Pennsylvania for a future Z drive. No date yet — just one of those places that looks like it deserves a slow drive up and a long look at the view.",
+          pinned: false
+        },
+        {
+          side: "personal",
+          date: "2026-12-08",
+          category: "Games",
+          title: "Thinking of making Warhammer figures",
+          body: "Space Marine 2 pulled me into Warhammer 40K properly. Now I'm thinking of making figures — starting with that Titus-style armor. Premade, DIY kit, or paint my own? Still deciding, but the interest is real.",
+          pinned: false
+        },
+        {
+          side: "personal",
+          date: "2026-10-31",
+          category: "Photography",
+          title: "Prism filters and the A7R2",
+          body: "Been exploring creative filters for my Sony A7R2 and 50mm — rainbow-split prism effects and soft mist diffusion. I like photos that feel a little unreal.",
+          pinned: false
+        }
+      ];
+
+      var CATEGORIES = {
+        professional: ["All", "Daily work", "New tool learned", "Learning", "Idea", "Opinion"],
+        personal: ["All", "Drives", "Car", "Games", "Photography", "Life notes"]
+      };
+
+      var QUESTIONS = [
+        {
+          question: "What do you do?",
+          answer: "I’m a junior cybersecurity analyst in New York, building security automation for SOC-style triage. My inbox email triage flow is working live.",
+          source: "Source: Professional intro and “Inbox email triage is live,” Nov 17, 2026."
+        },
+        {
+          question: "What tools do you use?",
+          answer: "Splunk and Tines are the center of my automation work. I use them to enrich alerts, correlate evidence, and turn noise into decisions.",
+          source: "Source: Selected work — Inbox Email Triage and the Splunk + Tines lab."
+        },
+        {
+          question: "What is your research?",
+          answer: "I hold an M.Sc. in Cybersecurity from Fordham and have two published papers: Siamese-network intrusion detection at IEEE WF-PST 2025, and WiFi CSI biometric authentication in Procedia Computer Science (2026).",
+          source: "Source: IEEE WF-PST 2025 · Procedia Computer Science, DOI 10.1016/j.procs.2026.09.112."
+        },
+        {
+          question: "What certifications do you hold?",
+          answer: "SC-900, Tines Core, and Tines Advanced. I’m currently studying for Microsoft SC-100 — not claimed as earned yet.",
+          source: "Source: Certifications — SC-900 · Tines Core + Advanced; “Studying for SC-100,” Dec 7, 2026."
+        },
+        {
+          question: "How do you work?",
+          answer: "Accuracy over speed, no hardcoding, verify before shipping. AI can assist, but I review what carries my name.",
+          source: "Source: “How I build” and “Accuracy over speed, no hardcoding,” Oct 14, 2026."
+        }
+      ];
+
+      var state = {
+        professional: { category: "All", query: "" },
+        personal: { category: "All", query: "" }
+      };
+
+      var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function formatDate(iso) {
+        var parts = iso.split("-");
+        var year = parts[0];
+        var month = monthNames[Number(parts[1]) - 1] || parts[1];
+        var day = Number(parts[2]);
+        return month + " " + day + ", " + year;
+      }
+
+      function sortedPosts(side) {
+        return POSTS.filter(function (post) { return post.side === side; }).sort(function (a, b) {
+          if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+          return b.date.localeCompare(a.date);
+        });
+      }
+
+      function renderFilters(side) {
+        var container = document.getElementById(side + "-filters");
+        container.innerHTML = "";
+        CATEGORIES[side].forEach(function (category) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "filter-chip";
+          button.textContent = category;
+          button.setAttribute("aria-pressed", state[side].category === category ? "true" : "false");
+          button.setAttribute("aria-label", "Filter " + side + " posts: " + category);
+          button.addEventListener("click", function () {
+            state[side].category = category;
+            renderFilters(side);
+            renderPosts(side);
+          });
+          container.appendChild(button);
+        });
+      }
+
+      function renderPosts(side) {
+        var container = document.getElementById(side + "-posts");
+        var count = document.getElementById(side + "-count");
+        var query = state[side].query.trim().toLowerCase();
+        var posts = sortedPosts(side).filter(function (post) {
+          var categoryMatches = state[side].category === "All" || post.category === state[side].category;
+          var haystack = (post.title + " " + post.category + " " + post.body).toLowerCase();
+          return categoryMatches && (!query || haystack.indexOf(query) !== -1);
+        });
+
+        count.textContent = posts.length === 1 ? "1 post" : posts.length + " posts";
+        container.innerHTML = "";
+
+        if (!posts.length) {
+          var empty = document.createElement("div");
+          empty.className = "empty-state";
+          var heading = document.createElement("h3");
+          heading.textContent = "Nothing matches.";
+          var text = document.createElement("p");
+          text.textContent = "Try another category or a shorter search.";
+          var clear = document.createElement("button");
+          clear.type = "button";
+          clear.className = "clear-button";
+          clear.textContent = "Clear filters";
+          clear.setAttribute("aria-label", "Clear " + side + " post filters");
+          clear.addEventListener("click", function () {
+            state[side].category = "All";
+            state[side].query = "";
+            document.getElementById(side + "-search").value = "";
+            renderFilters(side);
+            renderPosts(side);
+          });
+          empty.appendChild(heading);
+          empty.appendChild(text);
+          empty.appendChild(clear);
+          container.appendChild(empty);
+          return;
+        }
+
+        posts.forEach(function (post) {
+          var article = document.createElement("article");
+          article.className = "post";
+
+          var meta = document.createElement("div");
+          meta.className = "post-meta";
+
+          var date = document.createElement("time");
+          date.dateTime = post.date;
+          date.textContent = formatDate(post.date);
+          meta.appendChild(date);
+
+          var category = document.createElement("span");
+          category.className = "post-category";
+          category.textContent = post.category;
+          meta.appendChild(category);
+
+          if (post.pinned) {
+            var pinned = document.createElement("span");
+            pinned.className = "post-tag pinned";
+            pinned.textContent = "Pinned";
+            meta.appendChild(pinned);
+          }
+
+          var title = document.createElement("h3");
+          title.textContent = post.title;
+
+          var body = document.createElement("p");
+          body.className = "post-body";
+          body.textContent = post.body;
+
+          article.appendChild(meta);
+          article.appendChild(title);
+          article.appendChild(body);
+          container.appendChild(article);
+        });
+      }
+
+      var typingTimer = null;
+      function typeAnswer(item) {
+        var q = document.getElementById("answer-question");
+        var t = document.getElementById("answer-text");
+        var src = document.getElementById("answer-source");
+        q.textContent = "ask \"" + item.question + "\"";
+        src.textContent = item.source;
+        if (typingTimer) { clearInterval(typingTimer); typingTimer = null; }
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) { t.textContent = item.answer; return; }
+        t.textContent = "";
+        var i = 0;
+        typingTimer = setInterval(function () {
+          i += 3;
+          t.textContent = item.answer.slice(0, i);
+          if (i >= item.answer.length) { clearInterval(typingTimer); typingTimer = null; }
+        }, 14);
+      }
+
+      function renderQuestions() {
+        var list = document.getElementById("question-list");
+        QUESTIONS.forEach(function (item, index) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "question-chip";
+          button.textContent = item.question;
+          button.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+          button.addEventListener("click", function () {
+            var buttons = list.querySelectorAll(".question-chip");
+            buttons.forEach(function (chip) { chip.setAttribute("aria-pressed", "false"); });
+            button.setAttribute("aria-pressed", "true");
+            typeAnswer(item);
+          });
+          list.appendChild(button);
+        });
+        typeAnswer(QUESTIONS[0]);
+      }
+
+      var currentView = "home";
+
+      function setCurrentNav(view) {
+        document.querySelectorAll("[data-nav]").forEach(function (link) {
+          var key = link.getAttribute("data-nav");
+          if (key === view || (view === "professional" && key === "work" && window.location.hash === "#work")) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        var eyebrow = document.getElementById("contact-eyebrow");
+        eyebrow.className = "eyebrow " + (view === "professional" ? "blue" : "amber");
+      }
+
+      function showView(view, targetId) {
+        currentView = view;
+        document.body.setAttribute("data-view", view);
+        ["home", "professional", "personal"].forEach(function (name) {
+          document.getElementById("view-" + name).classList.toggle("is-active", name === view);
+        });
+        setCurrentNav(view);
+        window.requestAnimationFrame(function () {
+          observeReveals();
+          if (targetId) {
+            var target = document.getElementById(targetId);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              return;
+            }
+          }
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
+      }
+
+      function routeFromHash() {
+        var hash = window.location.hash.replace("#", "");
+        if (hash === "professional") showView("professional");
+        else if (hash === "personal") showView("personal");
+        else if (hash === "work") showView("professional", "selected-work");
+        else if (hash === "contact") {
+          if (currentView === "home") showView("professional");
+          else if (!document.getElementById("view-" + currentView).classList.contains("is-active")) showView(currentView);
+          window.requestAnimationFrame(function () {
+            document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          setCurrentNav("contact");
+        } else showView("home");
+      }
+
+      document.querySelectorAll("[data-go]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var view = link.getAttribute("data-go");
+          if (window.location.hash === "#" + view) showView(view);
+        });
+      });
+
+      document.querySelectorAll("[data-nav]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var key = link.getAttribute("data-nav");
+          if (key === "work" && window.location.hash === "#work") showView("professional", "selected-work");
+          if (key === "contact" && window.location.hash === "#contact") {
+            document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          if ((key === "home" || key === "professional" || key === "personal") && window.location.hash === "#" + key) {
+            showView(key);
+          }
+        });
+      });
+
+      ["professional", "personal"].forEach(function (side) {
+        renderFilters(side);
+        renderPosts(side);
+        document.getElementById(side + "-search").addEventListener("input", function (event) {
+          state[side].query = event.target.value;
+          renderPosts(side);
+        });
+      });
+
+      renderQuestions();
+
+      var revealObserver = null;
+      if ("IntersectionObserver" in window) {
+        revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+      }
+
+      function observeReveals() {
+        document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (element) {
+          if (revealObserver) revealObserver.observe(element);
+          else element.classList.add("is-visible");
+        });
+      }
+
+      /* Interactive artificial horizon */
+      (function initHorizon() {
+        var canvas = document.getElementById("horizon-canvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var status = document.getElementById("preflight-status");
+        var W = canvas.width, C = W / 2, R = W / 2 - 14;
+        var roll = 0, pitch = 0, targetRoll = 0, targetPitch = 0;
+        var taps = 0, tapTimer = null, preflight = false;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function draw() {
+          ctx.clearRect(0, 0, W, W);
+          ctx.save();
+          ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.clip();
+          ctx.translate(C, C); ctx.rotate(roll); ctx.translate(0, pitch);
+          ctx.fillStyle = "#14202e"; ctx.fillRect(-W, -W, W * 2, W);
+          ctx.fillStyle = "#4a2c10"; ctx.fillRect(-W, 0, W * 2, W);
+          ctx.strokeStyle = "#f5b544"; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(-W, 0); ctx.lineTo(W, 0); ctx.stroke();
+          ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.lineWidth = 3;
+          ctx.fillStyle = "rgba(255,255,255,.85)";
+          ctx.font = "700 22px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+          [-60, -30, 30, 60].forEach(function (deg) {
+            var y = -deg * 2.4, half = deg % 60 === 0 ? 86 : 52;
+            ctx.beginPath(); ctx.moveTo(-half, y); ctx.lineTo(half, y); ctx.stroke();
+            ctx.fillText(String(Math.abs(deg)), half + 34, y + 7);
+            ctx.fillText(String(Math.abs(deg)), -half - 34, y + 7);
+          });
+          ctx.restore();
+          /* fixed aircraft symbol */
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 8; ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(C - 118, C); ctx.lineTo(C - 38, C); ctx.lineTo(C, C + 30); ctx.lineTo(C + 38, C); ctx.lineTo(C + 118, C);
+          ctx.stroke();
+          ctx.fillStyle = "#f5b544"; ctx.beginPath(); ctx.arc(C, C, 9, 0, Math.PI * 2); ctx.fill();
+          /* roll ticks + pointer */
+          for (var a = -60; a <= 60; a += 15) {
+            var rad = (a - 90) * Math.PI / 180, long = a % 30 === 0;
+            ctx.strokeStyle = "#f5b544"; ctx.lineWidth = long ? 5 : 3;
+            ctx.beginPath();
+            ctx.moveTo(C + Math.cos(rad) * (R - (long ? 30 : 20)), C + Math.sin(rad) * (R - (long ? 30 : 20)));
+            ctx.lineTo(C + Math.cos(rad) * (R - 8), C + Math.sin(rad) * (R - 8));
+            ctx.stroke();
+          }
+          ctx.save(); ctx.translate(C, C); ctx.rotate(-roll);
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.moveTo(0, -R + 36); ctx.lineTo(-14, -R + 62); ctx.lineTo(14, -R + 62); ctx.closePath(); ctx.fill();
+          ctx.restore();
+          ctx.strokeStyle = "#f5b544"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI * 2); ctx.stroke();
+          if (preflight) {
+            ctx.fillStyle = "rgba(5,5,5,.55)"; ctx.fillRect(C - 190, C + 118, 380, 54);
+            ctx.fillStyle = "#ffd58a"; ctx.font = "800 25px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
+            ctx.fillText(status.textContent || "PREFLIGHT…", C, C + 154);
+          }
+        }
+        function frame() {
+          roll += (targetRoll - roll) * (reduced ? 1 : 0.08);
+          pitch += (targetPitch - pitch) * (reduced ? 1 : 0.08);
+          draw();
+          requestAnimationFrame(frame);
+        }
+        function pointTo(e) {
+          var r = canvas.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          targetRoll = Math.max(-0.9, Math.min(0.9, x * 1.7));
+          targetPitch = Math.max(-120, Math.min(120, y * 260));
+        }
+        canvas.addEventListener("pointermove", pointTo);
+        canvas.addEventListener("pointerdown", pointTo);
+        canvas.addEventListener("pointerleave", function () { targetRoll = 0; targetPitch = 0; });
+        canvas.addEventListener("click", function () {
+          if (preflight) return;
+          taps += 1;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(function () { taps = 0; }, 2600);
+          if (taps >= 5) {
+            taps = 0; preflight = true;
+            var steps = ["PREFLIGHT…", "displays OK", "sensors OK", "ready ✓"];
+            var i = 0;
+            status.textContent = steps[0];
+            var iv = setInterval(function () {
+              i += 1;
+              if (i < steps.length) { status.textContent = steps[i]; }
+              else {
+                clearInterval(iv);
+                setTimeout(function () { preflight = false; status.textContent = ""; }, 1600);
+              }
+            }, 650);
+          }
+        });
+        draw();
+        requestAnimationFrame(frame);
+      })();
+
+      window.addEventListener("hashchange", routeFromHash);
+      routeFromHash();
+      observeReveals();
+    })();
+  </script>
+</body>
+</html>
