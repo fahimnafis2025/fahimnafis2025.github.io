@@ -615,6 +615,67 @@
     .htb-badge-meta{display:block;color:#b9c6b2;font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1.5}
     .htb-badge-meta .rarity{color:#9fef00}
     #experience,#evidence,#resume,#toolbox{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    /* Publications: academic cards, console voice */
+    #publications{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    .pub-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px 44px;margin-bottom:clamp(38px,6vh,56px)}
+    .pub-head .section-heading{margin-bottom:0}
+    .pub-head-side{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:6px}
+    .scholar-btn{
+      display:inline-flex;align-items:center;gap:11px;min-height:56px;padding:0 26px;border-radius:999px;
+      background:var(--ink);color:#fff;text-decoration:none;font-size:16.5px;font-weight:800;letter-spacing:-.02em;
+      transition:transform .2s ease,background-color .2s ease;
+    }
+    .scholar-btn:hover{background:var(--blue-dark);transform:translateY(-2px)}
+    .scholar-btn svg{width:23px;height:23px;flex:0 0 auto}
+    .pub-stats{display:flex;flex-wrap:wrap;gap:8px}
+    .pub-stats:empty{display:none}
+    .pub-stat{padding:7px 13px;border:1px solid var(--line-light);border-radius:999px;background:rgba(255,255,255,.88);color:#424245;font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.35}
+    .pub-stat b{color:var(--blue-dark)}
+    .pub-list{display:grid;gap:18px}
+    .pub-card{
+      position:relative;padding:clamp(28px,4.4vw,48px);
+      background:rgba(255,255,255,.94);border:1px solid var(--line-light);border-radius:28px;
+      transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+    }
+    .pub-card:hover{border-color:#9fc9f5;transform:translateY(-2px);box-shadow:0 18px 44px rgba(0,60,120,.09)}
+    .pub-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:22px}
+    .pub-venue-chip{
+      display:inline-flex;padding:7px 13px;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
+      font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    }
+    .pub-year{color:var(--muted-light);font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.1em}
+    .pub-card h3{max-width:920px;margin-bottom:16px;font-size:clamp(30px,4.2vw,50px);line-height:1.04;font-weight:800}
+    .pub-title-link{color:var(--ink);text-decoration:none}
+    .pub-title-link::after{content:"";position:absolute;inset:0;border-radius:28px}
+    .pub-title-link:hover{color:var(--blue-dark)}
+    .pub-title-link .pub-arrow{color:var(--blue);font-size:.62em;vertical-align:.32em;white-space:nowrap}
+    .pub-authors{max-width:860px;margin-bottom:14px;color:#424245;font-size:18px;line-height:1.5;letter-spacing:-.012em}
+    .pub-authors strong{color:var(--ink);font-weight:800}
+    .pub-result{max-width:860px;margin-bottom:18px;color:var(--muted-light);font-size:17.5px;line-height:1.55}
+    .pub-result span{color:var(--blue);font-family:var(--mono);font-size:13.5px;font-weight:800;letter-spacing:.04em}
+    .pub-meta{display:flex;flex-wrap:wrap;gap:8px 30px;margin-bottom:26px;padding-top:18px;border-top:1px solid #e8e8ec}
+    .pub-venue{margin:0;color:#424245;font-size:15.5px;font-weight:680;line-height:1.5}
+    .pub-doi{margin:0;color:var(--muted-light);font-family:var(--mono);font-size:13.5px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+    .pub-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px}
+    .pub-actions a{
+      display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;
+      text-decoration:none;font-size:15.5px;font-weight:780;letter-spacing:-.015em;
+      transition:transform .2s ease,background-color .2s ease,border-color .2s ease;
+    }
+    .pub-actions a:hover{transform:translateY(-2px)}
+    .pub-read{background:var(--blue);color:#fff}
+    .pub-read:hover{background:var(--blue-dark)}
+    .pub-scholar{border:1px solid #c7c7cc;background:#fff;color:var(--ink)}
+    .pub-scholar:hover{border-color:#8e8e96}
+    .work-pointer{grid-template-columns:minmax(0,.92fr) minmax(320px,1.08fr)}
+    .work-pointer h3{margin-bottom:0}
+    .work-pointer-side p{max-width:560px}
+    @media (max-width:900px){.work-pointer{grid-template-columns:1fr}}
+    @media (max-width:680px){
+      .pub-head-side,.scholar-btn{width:100%}
+      .scholar-btn{justify-content:center}
+      .pub-actions a{flex:1 1 auto;justify-content:center}
+    }
     /* Toolbox: category cards with blueprint artwork */
     .toolbox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .tool-card{
@@ -752,6 +813,7 @@
         <a href="#professional" data-nav="professional">Professional</a>
         <a href="#personal" data-nav="personal">Personal</a>
         <a href="#work" data-nav="work">Selected work</a>
+        <a href="#publications" data-nav="publications">Publications</a>
         <a href="#toolbox" data-nav="toolbox">Toolbox</a>
         <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
         <a href="#contact" data-nav="contact">Contact</a>
@@ -796,7 +858,7 @@
       <div class="wrap page-hero">
         <p class="eyebrow blue">// professional · status: operational</p>
         <h1 id="professional-title">Fahim,<br />professionally.</h1>
-        <p class="lead">Junior Cybersecurity Analyst at Aspire Tech Services in New York. Currently working on a BofA SOAR migration. M.Sc. Cybersecurity from Fordham. Before the SOC: lead researcher on two peer-reviewed papers, Cisco network engineering for banking clients, and supervising a 40-member team. CTFs, forensics, and blue-team labs keep the rest sharp.</p>
+        <p class="lead">Junior Cybersecurity Analyst at Aspire Tech Services in New York. M.Sc. Cybersecurity from Fordham. Before the SOC: lead researcher on two peer-reviewed papers, Cisco network engineering for banking clients, and supervising a 40-member team. CTFs, forensics, and blue-team labs keep the rest sharp.</p>
         <div class="hero-actions">
           <a class="btn-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume (PDF) ↗</a>
           <a class="btn-ghost" href="https://github.com/fahimnafis2025" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1044,33 +1106,14 @@
               </div>
             </article>
 
-            <article class="work-entry reveal">
+            <article class="work-entry work-pointer reveal">
               <div>
                 <p class="work-number">[ PUBLISHED ] research</p>
                 <h3>Published research</h3>
-                <p>Lead researcher and first author on two peer-reviewed papers: Siamese-network intrusion detection for zero-day threats (IEEE WF-PST 2025) and WiFi CSI biometric authentication at 96% identification accuracy (Procedia Computer Science, 2026).</p>
-                <p class="stack-line">WiFi CSI · biometrics · IEEE WF-PST 2025 · Procedia 2026 · DOI 10.1016/j.procs.2026.09.112</p>
               </div>
-              <div class="diagram" role="img" aria-label="Diagram: WiFi signal waves become channel state features, then a biometric identity decision">
-                <svg viewBox="0 0 620 300" aria-hidden="true">
-                  <defs>
-                    <marker id="arrow-blue-4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0071e3"/></marker>
-                  </defs>
-                  <circle cx="104" cy="150" r="10" fill="#0071e3"/>
-                  <path class="flow-accent" d="M82 118 A42 42 0 0 1 126 118"/>
-                  <path class="flow-accent" d="M62 92 A72 72 0 0 1 146 92"/>
-                  <path class="flow-accent" d="M42 66 A104 104 0 0 1 166 66"/>
-                  <text class="svg-title" x="104" y="238" text-anchor="middle">WiFi</text>
-                  <path class="flow-accent" d="M190 150 H238" marker-end="url(#arrow-blue-4)"/>
-                  <rect class="node" x="244" y="82" width="150" height="136" rx="22"/>
-                  <path class="flow-line" d="M270 178 C292 118 312 196 334 132 C348 92 360 150 372 118"/>
-                  <text class="svg-title" x="319" y="238" text-anchor="middle">CSI</text>
-                  <path class="flow-accent" d="M400 150 H448" marker-end="url(#arrow-blue-4)"/>
-                  <rect class="node-accent" x="454" y="82" width="132" height="136" rx="22"/>
-                  <circle cx="520" cy="132" r="25" fill="none" stroke="#0071e3" stroke-width="3"/>
-                  <path class="flow-accent" d="M486 194 C498 168 542 168 554 194"/>
-                  <text class="svg-title" x="520" y="238" text-anchor="middle">Identity</text>
-                </svg>
+              <div class="work-pointer-side">
+                <p>Two peer-reviewed papers, first author on both, now in their own section with links to read each paper.</p>
+                <a class="work-link" href="#publications">See Publications ↓</a>
               </div>
             </article>
           </div>
@@ -1204,7 +1247,63 @@
         </div>
       </div>
 
-      <div class="section" id="evidence">
+
+      <div class="section" id="publications">
+        <div class="wrap">
+          <div class="pub-head reveal">
+            <div class="section-heading">
+              <p class="eyebrow blue">// publications</p>
+              <h2>Peer-reviewed,<br />not just posted.</h2>
+              <p>Two papers, first author on both. Click a paper to open it, or check the record on Google Scholar.</p>
+            </div>
+            <div class="pub-head-side">
+              <a class="scholar-btn" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.5 9 12 14l9.5-5L12 4z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9v5"/></svg>Google Scholar profile ↗</a>
+              <!-- Citation stat chips slot: filled after Scholar verification. -->
+              <div class="pub-stats" id="publication-stats" aria-label="Citation statistics"></div>
+            </div>
+          </div>
+
+          <div class="pub-list">
+            <article class="pub-card reveal">
+              <div class="pub-top">
+                <span class="pub-venue-chip">[01] Procedia Computer Science</span>
+                <span class="pub-year">2026</span>
+              </div>
+              <h3><a class="pub-title-link" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer" aria-label="Read paper: WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification">WiFi CSI-Driven Biometric Authentication for Human Identification and Re-Identification <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="pub-authors"><strong>MD Fahim Nafis</strong>, Mohamed Rahouti, Abdellah Chehri, Kaiqi Xiong, Thaier Hayajneh</p>
+              <p class="pub-result"><span>result:</span> Lightweight Siamese CNN on CSI heatmaps; 96% human-identification accuracy.</p>
+              <div class="pub-meta">
+                <p class="pub-venue">Procedia Computer Science, vol. 292, pp. 360-369, 2026. Open access.</p>
+                <p class="pub-doi">doi: 10.1016/j.procs.2026.09.112</p>
+              </div>
+              <div class="pub-actions">
+                <a class="pub-read" href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+              </div>
+            </article>
+
+            <article class="pub-card reveal">
+              <div class="pub-top">
+                <span class="pub-venue-chip">[02] IEEE WF-PST</span>
+                <span class="pub-year">2025</span>
+              </div>
+              <h3><a class="pub-title-link" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer" aria-label="Read paper: Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats">Few-Shot Intrusion Detection Using Siamese Networks for Zero-Day Threats <span class="pub-arrow" aria-hidden="true">↗</span></a></h3>
+              <p class="pub-authors"><strong>Md Fahim Nafis</strong>, Mohamed Rahouti, Yasmine Medjadba, Hamza Drid</p>
+              <p class="pub-result"><span>result:</span> Siamese few-shot learning detects zero-day intrusions from a handful of examples per class.</p>
+              <div class="pub-meta">
+                <p class="pub-venue">IEEE World Forum on Public Safety Technology (WF-PST) 2025.</p>
+                <p class="pub-doi">doi: 10.1109/WF-PST65083.2025.00029</p>
+              </div>
+              <div class="pub-actions">
+                <a class="pub-read" href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">Read paper ↗</a>
+                <a class="pub-scholar" href="https://scholar.google.com/citations?user=ykOJ8bsAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-white" id="evidence">
         <div class="wrap">
           <div class="section-heading reveal">
             <p class="eyebrow blue">// evidence</p>
@@ -2150,7 +2249,7 @@
       function setCurrentNav(view) {
         document.querySelectorAll("[data-nav]").forEach(function (link) {
           var key = link.getAttribute("data-nav");
-          if (key === view || (view === "professional" && key === "work" && window.location.hash === "#work")) {
+          if (key === view || (view === "professional" && ((key === "work" && window.location.hash === "#work") || (key === "publications" && window.location.hash === "#publications") || (key === "toolbox" && window.location.hash === "#toolbox")))) {
             link.setAttribute("aria-current", "page");
           } else {
             link.removeAttribute("aria-current");
@@ -2185,6 +2284,7 @@
         if (hash === "professional") showView("professional");
         else if (hash === "personal") showView("personal");
         else if (hash === "work") showView("professional", "selected-work");
+        else if (hash === "publications") showView("professional", "publications");
         else if (hash === "toolbox") showView("professional", "toolbox");
         else if (hash === "contact") {
           if (currentView === "home") showView("professional");
@@ -2207,6 +2307,7 @@
         link.addEventListener("click", function () {
           var key = link.getAttribute("data-nav");
           if (key === "work" && window.location.hash === "#work") showView("professional", "selected-work");
+          if (key === "publications" && window.location.hash === "#publications") showView("professional", "publications");
           if (key === "toolbox" && window.location.hash === "#toolbox") showView("professional", "toolbox");
           if (key === "contact" && window.location.hash === "#contact") {
             document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
