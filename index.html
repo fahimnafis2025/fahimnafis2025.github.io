@@ -515,7 +515,79 @@
     .evidence-chips a{background:#eaf4ff;color:var(--blue-dark);border:1px solid #c7ddf7;transition:background-color .2s ease,color .2s ease}
     .evidence-chips a:hover{background:var(--blue);color:#fff}
     .evidence-chips span{background:var(--paper);color:#515154;border:1px solid var(--line-light)}
-    #experience,#evidence,#resume{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    .ncl-block{margin:0 0 20px;padding:16px;border:1px solid #c7ddf7;border-radius:18px;background:#f4f9ff}
+    .ncl-block p{margin-bottom:12px;color:#424245;font-size:15px;line-height:1.5}
+    .ncl-block p b{color:var(--ink)}
+    .ncl-chips{display:flex;flex-wrap:wrap;gap:7px}
+    .ncl-chips span{padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #c7ddf7;color:var(--blue-dark);font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1.35}
+    #experience,#evidence,#resume,#toolbox{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    /* Toolbox: category cards with blueprint artwork */
+    .toolbox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tool-card{
+      display:flex;flex-direction:column;overflow:hidden;
+      background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:26px;
+    }
+    .tool-art{
+      position:relative;height:168px;overflow:hidden;background:#0d1117;
+      background-image:linear-gradient(rgba(121,192,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(121,192,255,.13) 1px,transparent 1px);
+      background-size:24px 24px;
+      border-bottom:1px solid #21262d;
+    }
+    .tool-art svg{display:block;width:100%;height:100%}
+    .tool-art .art-line{fill:none;stroke:#79c0ff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .tool-art .art-faint{fill:none;stroke:rgba(121,192,255,.42);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .tool-art .art-fill{fill:#79c0ff}
+    .tool-art .art-green{fill:none;stroke:#7ee787;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .tool-art .art-green-fill{fill:#7ee787}
+    .tool-art .art-panel{fill:rgba(121,192,255,.08);stroke:rgba(121,192,255,.55);stroke-width:2}
+    .tool-art .art-mono{font-family:var(--mono);font-size:15px;font-weight:700;fill:#7ee787}
+    .tool-art .art-tag{
+      position:absolute;left:16px;top:14px;padding:5px 10px;border:1px solid rgba(121,192,255,.45);border-radius:999px;
+      background:rgba(1,4,9,.72);color:#79c0ff;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.08em;
+    }
+    .tool-card-body{padding:24px 26px 10px}
+    .tool-card h3{margin-bottom:6px;font-size:26px;line-height:1.08;font-weight:790}
+    .tool-card .tool-kicker{margin-bottom:16px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.06em}
+    .tool-rows{margin:0;padding:0;list-style:none}
+    .tool-rows li{padding:11px 0;border-top:1px solid #e8e8ec}
+    .tool-rows .tool-name{display:block;margin-bottom:3px;font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+    .tool-rows .tool-name::before{content:"> ";color:var(--blue)}
+    .tool-rows .tool-use{display:block;padding-left:17px;color:var(--muted-light);font-size:14.5px;line-height:1.45}
+    .tool-card-wide{grid-column:1 / -1}
+    .file-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;margin:4px 0 16px;padding:0;list-style:none;counter-reset:chain}
+    .chain-step{
+      position:relative;padding:20px;border:1px solid #e8e8ec;border-radius:20px;background:var(--paper);
+    }
+    .chain-step::after{
+      content:"→";position:absolute;right:-27px;top:50%;transform:translateY(-50%);
+      color:var(--blue);font-size:22px;font-weight:800;line-height:1;
+    }
+    .chain-step:nth-child(3n)::after{content:none}
+    .chain-step .chain-num{
+      display:block;margin-bottom:10px;color:var(--blue);font-family:var(--mono);
+      font-size:12px;font-weight:800;letter-spacing:.08em;
+    }
+    .chain-step h4{margin:0 0 8px;font-size:21px;line-height:1.1;font-weight:790;letter-spacing:-.03em}
+    .chain-step .chain-tools{
+      display:block;margin-bottom:10px;font-family:var(--mono);font-size:14.5px;
+      font-weight:800;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;
+    }
+    .chain-step .chain-tools::before{content:"> ";color:var(--blue)}
+    .chain-step p{margin:0;color:var(--muted-light);font-size:14.5px;line-height:1.5}
+    @media (max-width:1020px){.toolbox-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:900px){
+      .file-chain{grid-template-columns:1fr 1fr}
+      .chain-step:nth-child(3n)::after{content:"→"}
+      .chain-step:nth-child(2n)::after{content:none}
+    }
+    @media (max-width:680px){
+      .toolbox-grid{grid-template-columns:1fr}.tool-art{height:150px}
+      .file-chain{grid-template-columns:1fr;gap:34px}
+      .chain-step::after,.chain-step:nth-child(3n)::after{
+        content:"↓";right:auto;left:50%;top:auto;bottom:-29px;transform:translateX(-50%);
+      }
+      .chain-step:last-child::after{content:none}
+    }
     @media (max-width:1020px){.evidence-grid{grid-template-columns:1fr 1fr}.record-strip{grid-template-columns:1fr}}
     @media (max-width:680px){
       .evidence-grid{grid-template-columns:1fr}
@@ -586,6 +658,7 @@
         <a href="#professional" data-nav="professional">Professional</a>
         <a href="#personal" data-nav="personal">Personal</a>
         <a href="#work" data-nav="work">Selected work</a>
+        <a href="#toolbox" data-nav="toolbox">Toolbox</a>
         <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
@@ -1030,6 +1103,7 @@
               <p class="evidence-label">[ FORENSICS ]</p>
               <h3>Forensics</h3>
               <p>FTK Imager, Autopsy, Wireshark, Ghidra. Static file triage: magic bytes, SHA-256, ClamAV and YARA, never detonating samples.</p>
+              <p>File-analysis chain: identify, metadata, strings, extract, carve, hash. The same workflow What_File automates.</p>
               <div class="evidence-chips">
                 <a href="https://github.com/fahimnafis2025/what_file" target="_blank" rel="noopener noreferrer">What_File workbench ↗</a>
               </div>
@@ -1059,11 +1133,239 @@
               <p class="evidence-label">[ CTF + LABS ]</p>
               <h3>CTF and labs</h3>
               <p>Hack The Box, National Cyber League, and blue-team labs. The hands-on side that keeps the theory honest.</p>
+              <div class="ncl-block">
+                <p><b>National Cyber League, Spring 2025:</b> competed in all four events (Gymnasium, Practice, Individual, Team). Team_Spartan finished 178th of 457. Strongest categories: Forensics, OSINT, Password Cracking, Web Application Exploitation.</p>
+                <div class="ncl-chips" aria-label="NCL Spring 2025 placements">
+                  <span>Team 178 / 457 · 910 pts</span>
+                  <span>Individual 3,184 / 8,575 · 465 pts</span>
+                  <span>Gymnasium 2,545 / 9,211 · 1,170 pts</span>
+                  <span>Practice 1,924 / 9,211 · 425 pts</span>
+                </div>
+              </div>
               <div class="evidence-chips">
                 <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">Hack The Box @GI13 ↗</a>
-                <span>National Cyber League</span>
+                <a href="https://tryhackme.com/p/fahimnafis2022" target="_blank" rel="noopener noreferrer">TryHackMe profile ↗</a>
                 <a href="https://github.com/fahimnafis2025/phishing-triage-api" target="_blank" rel="noopener noreferrer">phishing triage API ↗</a>
                 <a href="https://github.com/fahimnafis2025/SOC-L1-AgenticAI" target="_blank" rel="noopener noreferrer">SOC L1 agentic AI ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="toolbox">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// toolbox</p>
+            <h2>Tools I<br />actually use.</h2>
+            <p>The Linux and CTF toolbox behind the evidence above. Every tool here has shipped work behind it.</p>
+          </div>
+
+          <div class="toolbox-grid">
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Radar sweep artwork with target rings and blips">
+                <span class="art-tag">RECON</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <circle class="art-faint" cx="180" cy="84" r="72"/><circle class="art-faint" cx="180" cy="84" r="52"/><circle class="art-faint" cx="180" cy="84" r="32"/>
+                  <path class="art-faint" d="M108 84 H252 M180 12 V156"/>
+                  <path d="M180 84 L232 38 A72 72 0 0 1 250 66 Z" fill="rgba(126,231,135,.18)"/>
+                  <path class="art-green" d="M180 84 L232 38"/>
+                  <circle class="art-green-fill" cx="218" cy="58" r="4"/><circle class="art-fill" cx="146" cy="112" r="4"/><circle class="art-fill" cx="204" cy="122" r="3.5"/>
+                  <circle class="art-green-fill" cx="180" cy="84" r="4.5"/>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>Recon and scanning</h3>
+                <p class="tool-kicker">find the doors first</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Nmap</span><span class="tool-use">Service and port discovery, scripted scans.</span></li>
+                  <li><span class="tool-name">Naabu</span><span class="tool-use">Fast port enumeration feeding NetRecon inventories.</span></li>
+                  <li><span class="tool-name">Gobuster</span><span class="tool-use">Directory and DNS brute forcing.</span></li>
+                  <li><span class="tool-name">ffuf</span><span class="tool-use">Web fuzzing for hidden paths and parameters.</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Browser window artwork with a crack and a bug">
+                <span class="art-tag">WEB + PASSWORDS</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect class="art-panel" x="82" y="26" width="196" height="116" rx="12"/>
+                  <path class="art-line" d="M82 52 H278"/>
+                  <circle class="art-fill" cx="98" cy="39" r="4"/><circle class="art-fill" cx="114" cy="39" r="4"/><circle class="art-green-fill" cx="130" cy="39" r="4"/>
+                  <path class="art-faint" d="M102 76 H176 M102 94 H150 M102 112 H188"/>
+                  <path class="art-green" d="M226 58 L214 82 L232 96 L218 124 L238 142"/>
+                  <ellipse class="art-line" cx="248" cy="104" rx="15" ry="19"/>
+                  <path class="art-line" d="M248 85 V123 M234 94 L218 86 M234 112 L218 120 M262 94 L278 86 M262 112 L278 120"/>
+                  <circle class="art-green-fill" cx="248" cy="80" r="5"/>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>Web exploitation</h3>
+                <p class="tool-kicker">break it in the lab, prove it</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Burp Suite</span><span class="tool-use">Intercepting proxy, request tampering, repeater work.</span></li>
+                  <li><span class="tool-name">SQLMap</span><span class="tool-use">Automated SQL injection detection and extraction.</span></li>
+                  <li><span class="tool-name">Hydra</span><span class="tool-use">Credential brute forcing against lab services.</span></li>
+                  <li><span class="tool-name">John the Ripper / Hashcat</span><span class="tool-use">Password cracking, 100% accuracy in the NCL Spring 2025 Team Game.</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Fingerprint artwork under a magnifying glass">
+                <span class="art-tag">FORENSICS</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <path class="art-line" d="M128 138 V84 a34 38 0 0 1 68 0 v22"/>
+                  <path class="art-line" d="M144 138 V88 a18 22 0 0 1 36 0 v30"/>
+                  <path class="art-green" d="M162 138 V96 a7 10 0 0 1 14 0 v24"/>
+                  <path class="art-faint" d="M112 138 V80 a50 54 0 0 1 34 -50 M212 54 a50 54 0 0 1 8 44"/>
+                  <circle class="art-line" cx="238" cy="78" r="42"/>
+                  <path class="art-green" d="M268 110 L306 148"/>
+                  <circle class="art-green-fill" cx="238" cy="78" r="4"/>
+                  <path class="art-faint" d="M214 78 H228 M248 78 H262 M238 54 V68 M238 88 V102"/>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>Forensics</h3>
+                <p class="tool-kicker">evidence, handled carefully</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Wireshark</span><span class="tool-use">Packet capture analysis, stream following.</span></li>
+                  <li><span class="tool-name">FTK Imager</span><span class="tool-use">Disk imaging and artifact extraction.</span></li>
+                  <li><span class="tool-name">Autopsy</span><span class="tool-use">Timeline and file-system forensics.</span></li>
+                  <li><span class="tool-name">Ghidra</span><span class="tool-use">Reverse engineering binaries.</span></li>
+                  <li><span class="tool-name">YARA and ClamAV</span><span class="tool-use">Signature scanning inside What_File triage.</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Network switch artwork with connected nodes and ports">
+                <span class="art-tag">NETWORK</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <path class="art-faint" d="M180 84 L84 38 M180 84 L84 132 M180 84 L276 38 M180 84 L276 132 M180 84 V30"/>
+                  <rect class="art-panel" x="128" y="62" width="104" height="44" rx="10"/>
+                  <rect class="art-line" x="142" y="78" width="14" height="12"/><rect class="art-line" x="164" y="78" width="14" height="12"/><rect class="art-green" x="186" y="78" width="14" height="12"/><rect class="art-line" x="208" y="78" width="14" height="12"/>
+                  <circle class="art-panel" cx="84" cy="38" r="15"/><circle class="art-panel" cx="84" cy="132" r="15"/><circle class="art-panel" cx="276" cy="38" r="15"/><circle class="art-panel" cx="276" cy="132" r="15"/><circle class="art-panel" cx="180" cy="28" r="13"/>
+                  <circle class="art-fill" cx="84" cy="38" r="4"/><circle class="art-fill" cx="84" cy="132" r="4"/><circle class="art-green-fill" cx="276" cy="38" r="4"/><circle class="art-fill" cx="276" cy="132" r="4"/><circle class="art-green-fill" cx="180" cy="28" r="4"/>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>Network engineering</h3>
+                <p class="tool-kicker">banking networks, hardened</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Cisco IOS</span><span class="tool-use">ACLs, port security, secure routing on banking networks.</span></li>
+                  <li><span class="tool-name">tshark</span><span class="tool-use">Traffic verification after changes, the command-line side of packet analysis.</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Terminal window artwork with a command prompt">
+                <span class="art-tag">SCRIPTING</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect class="art-panel" x="76" y="24" width="208" height="120" rx="12"/>
+                  <path class="art-line" d="M76 50 H284"/>
+                  <circle class="art-fill" cx="92" cy="37" r="4"/><circle class="art-fill" cx="108" cy="37" r="4"/><circle class="art-green-fill" cx="124" cy="37" r="4"/>
+                  <text class="art-mono" x="96" y="82">fahim@linux:~$</text>
+                  <path class="art-green" d="M96 100 l12 10 l-12 10"/>
+                  <path class="art-faint" d="M120 120 H196"/>
+                  <rect class="art-green-fill" x="204" y="110" width="10" height="18"/>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>Scripting and automation</h3>
+                <p class="tool-kicker">glue that ships</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Python</span><span class="tool-use">Parsers, scoring engines, FastAPI services.</span></li>
+                  <li><span class="tool-name">Bash</span><span class="tool-use">Linux automation and CTF workflow glue.</span></li>
+                  <li><span class="tool-name">PowerShell</span><span class="tool-use">Windows administration and triage scripts.</span></li>
+                  <li><span class="tool-name">Git</span><span class="tool-use">Version control for every project.</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Shield artwork with a pulse line across it">
+                <span class="art-tag">SOC</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <path class="art-panel" d="M180 18 L246 40 V84 C246 120 218 142 180 154 C142 142 114 120 114 84 V40 Z"/>
+                  <path class="art-faint" d="M180 34 L230 50 V84 C230 110 210 128 180 138 C150 128 130 110 130 84 V50 Z"/>
+                  <path class="art-green" d="M128 88 H158 L170 66 L188 108 L200 88 H234"/>
+                  <circle class="art-green-fill" cx="128" cy="88" r="4"/><circle class="art-green-fill" cx="234" cy="88" r="4"/>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>SOC tooling</h3>
+                <p class="tool-kicker">detect, enrich, decide</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Splunk SPL</span><span class="tool-use">Detection searches and correlation.</span></li>
+                  <li><span class="tool-name">Microsoft Sentinel KQL</span><span class="tool-use">Honeypot detections.</span></li>
+                  <li><span class="tool-name">Tines</span><span class="tool-use">SOAR stories and enrichment pipelines.</span></li>
+                  <li><span class="tool-name">Wazuh</span><span class="tool-use">File integrity monitoring.</span></li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="tool-card tool-card-wide reveal">
+              <div class="tool-art" role="img" aria-label="File artwork peeled open in layers, revealing embedded files inside">
+                <span class="art-tag">FILE ANALYSIS</span>
+                <svg viewBox="0 0 720 168" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                  <path class="art-faint" d="M268 132 V44 a10 10 0 0 1 10-10 h62 l34 34 v64 a10 10 0 0 1-10 10 Z"/>
+                  <path class="art-faint" d="M292 146 V58 a10 10 0 0 1 10-10 h62 l34 34 v54 a10 10 0 0 1-10 10 Z"/>
+                  <path class="art-panel" d="M316 140 V44 a10 10 0 0 1 10-10 h62 l34 34 v62 a10 10 0 0 1-10 10 Z"/>
+                  <path class="art-line" d="M388 34 v34 h34"/>
+                  <path class="art-faint" d="M338 72 h48 M338 88 h62 M338 104 h38"/>
+                  <path class="art-green" d="M338 120 h26"/>
+                  <circle class="art-line" cx="452" cy="82" r="34"/>
+                  <path class="art-green" d="M476 108 L506 138"/>
+                  <path class="art-faint" d="M434 82 h36 M452 64 v36"/>
+                  <circle class="art-green-fill" cx="452" cy="82" r="4"/>
+                  <text class="art-mono" x="150" y="76">file mystery.bin</text>
+                  <text class="art-mono" x="150" y="100" fill="#79c0ff">binwalk -e</text>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>File analysis workflow</h3>
+                <p class="tool-kicker">the CTF chain of thought, step by step</p>
+                <ol class="file-chain">
+                  <li class="chain-step">
+                    <span class="chain-num">STEP 01</span>
+                    <h4>Identify</h4>
+                    <span class="chain-tools">file · magic bytes</span>
+                    <p>Is the file what it claims to be? Extensions lie. Magic bytes do not. This is exactly what my What_File workbench automates.</p>
+                  </li>
+                  <li class="chain-step">
+                    <span class="chain-num">STEP 02</span>
+                    <h4>Metadata</h4>
+                    <span class="chain-tools">exiftool</span>
+                    <p>Creation dates, software tags, GPS and author fields hiding in documents and images.</p>
+                  </li>
+                  <li class="chain-step">
+                    <span class="chain-num">STEP 03</span>
+                    <h4>Strings</h4>
+                    <span class="chain-tools">strings · xxd</span>
+                    <p>Readable text and hex views pulled from binaries and unknown blobs.</p>
+                  </li>
+                  <li class="chain-step">
+                    <span class="chain-num">STEP 04</span>
+                    <h4>Extract</h4>
+                    <span class="chain-tools">tar · unzip · 7z</span>
+                    <p>Open archives safely. List before extracting, and watch for path traversal and zip bombs.</p>
+                  </li>
+                  <li class="chain-step">
+                    <span class="chain-num">STEP 05</span>
+                    <h4>Carve</h4>
+                    <span class="chain-tools">binwalk · foremost</span>
+                    <p>Find embedded files and firmware images hiding inside other files.</p>
+                  </li>
+                  <li class="chain-step">
+                    <span class="chain-num">STEP 06</span>
+                    <h4>Hash and scan</h4>
+                    <span class="chain-tools">sha256sum · ClamAV · YARA</span>
+                    <p>Fingerprint first. Reputation and signature checks after.</p>
+                  </li>
+                </ol>
               </div>
             </article>
           </div>
@@ -1645,6 +1947,7 @@
         if (hash === "professional") showView("professional");
         else if (hash === "personal") showView("personal");
         else if (hash === "work") showView("professional", "selected-work");
+        else if (hash === "toolbox") showView("professional", "toolbox");
         else if (hash === "contact") {
           if (currentView === "home") showView("professional");
           else if (!document.getElementById("view-" + currentView).classList.contains("is-active")) showView(currentView);
@@ -1666,6 +1969,7 @@
         link.addEventListener("click", function () {
           var key = link.getAttribute("data-nav");
           if (key === "work" && window.location.hash === "#work") showView("professional", "selected-work");
+          if (key === "toolbox" && window.location.hash === "#toolbox") showView("professional", "toolbox");
           if (key === "contact" && window.location.hash === "#contact") {
             document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
           }
