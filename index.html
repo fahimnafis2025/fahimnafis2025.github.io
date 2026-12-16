@@ -442,6 +442,91 @@
       display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;
       background:var(--amber);color:#000;text-decoration:none;font-weight:800;font-size:15.5px;
     }
+    /* Resume, experience timeline, evidence */
+    .nav-links a.nav-resume{background:var(--blue);color:#fff;opacity:1;font-weight:780;margin-left:6px}
+    .nav-links a.nav-resume:hover{background:var(--blue-dark)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .hero-actions a{
+      display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:999px;
+      text-decoration:none;font-size:16.5px;font-weight:780;letter-spacing:-.02em;
+      transition:transform .2s ease,background-color .2s ease,border-color .2s ease;
+    }
+    .hero-actions a:hover{transform:translateY(-2px)}
+    .btn-resume{background:var(--blue);color:#fff}
+    .btn-resume:hover{background:var(--blue-dark)}
+    .btn-ghost{border:1px solid #c7c7cc;background:rgba(255,255,255,.85);color:var(--ink)}
+    .btn-ghost:hover{border-color:#8e8e96}
+    .resume-panel{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 36px;
+      margin-bottom:22px;padding:clamp(28px,4vw,44px);
+      background:var(--ink);color:#fff;border-radius:28px;
+    }
+    .resume-panel .resume-label{margin-bottom:12px;color:#7ee787;font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
+    .resume-panel h2{margin-bottom:10px;font-size:clamp(34px,4.4vw,52px);line-height:1;font-weight:800}
+    .resume-panel p.resume-note{max-width:560px;margin-bottom:0;color:#c7c7cc;font-size:17.5px;line-height:1.5}
+    .resume-panel .resume-side{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+    .resume-panel .resume-btn{
+      display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;
+      background:var(--blue);color:#fff;text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-.02em;
+      transition:transform .2s ease,background-color .2s ease;
+    }
+    .resume-panel .resume-btn:hover{background:var(--blue-dark);transform:translateY(-2px)}
+    .resume-panel .resume-meta{margin:0;font-family:var(--mono);font-size:12.5px;color:#8e8e96}
+    .timeline{position:relative;display:grid;gap:16px}
+    .timeline::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--blue),#c7ddf7)}
+    .role{
+      position:relative;margin-left:44px;padding:clamp(26px,3.6vw,38px);
+      background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:26px;
+    }
+    .role::before{
+      content:"";position:absolute;left:-41px;top:38px;width:16px;height:16px;border-radius:50%;
+      background:#fff;border:4px solid var(--blue);
+    }
+    .role .role-date{
+      display:inline-flex;padding:6px 12px;margin-bottom:16px;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
+      font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.06em;
+    }
+    .role h3{margin-bottom:6px;font-size:clamp(26px,3.4vw,38px);line-height:1.05;font-weight:790}
+    .role .role-org{margin-bottom:16px;color:var(--blue);font-size:16.5px;font-weight:720;letter-spacing:-.015em}
+    .role ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+    .role li{position:relative;padding-left:22px;color:#424245;font-size:17px;line-height:1.5;letter-spacing:-.012em}
+    .role li::before{content:">";position:absolute;left:0;color:var(--blue);font-family:var(--mono);font-weight:800}
+    .record-strip{
+      display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:16px;margin-top:16px;
+    }
+    .record-panel{padding:26px 28px;background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:24px}
+    .record-panel .record-label{margin-bottom:14px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
+    .record-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .record-panel li{color:#424245;font-size:16px;line-height:1.45}
+    .record-panel li b{color:var(--ink)}
+    .evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .evidence-card{
+      display:flex;flex-direction:column;padding:clamp(26px,3.4vw,36px);
+      background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:26px;
+    }
+    .evidence-card .evidence-label{margin-bottom:16px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
+    .evidence-card h3{margin-bottom:12px;font-size:28px;line-height:1.05;font-weight:790}
+    .evidence-card p{margin-bottom:20px;color:var(--muted-light);font-size:16.5px;line-height:1.5}
+    .evidence-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+    .evidence-chips a,.evidence-chips span{
+      display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;border-radius:999px;
+      font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.35;text-decoration:none;
+    }
+    .evidence-chips a{background:#eaf4ff;color:var(--blue-dark);border:1px solid #c7ddf7;transition:background-color .2s ease,color .2s ease}
+    .evidence-chips a:hover{background:var(--blue);color:#fff}
+    .evidence-chips span{background:var(--paper);color:#515154;border:1px solid var(--line-light)}
+    #experience,#evidence,#resume{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    @media (max-width:1020px){.evidence-grid{grid-template-columns:1fr 1fr}.record-strip{grid-template-columns:1fr}}
+    @media (max-width:680px){
+      .evidence-grid{grid-template-columns:1fr}
+      .role{margin-left:34px}
+      .role::before{left:-31px}
+      .timeline::before{left:7px}
+      .hero-actions a{flex:1 1 auto;justify-content:center}
+      .resume-panel .resume-side,.resume-panel .resume-btn{width:100%}
+      .resume-panel .resume-btn{justify-content:center}
+      .nav-links a.nav-resume{margin-left:2px;padding:0 10px}
+    }
     @media (max-width:900px){.fun-grid{grid-template-columns:1fr}}
     @media (max-width:900px){
       .ask-panel,.work-entry,.posts-tools{grid-template-columns:1fr}
@@ -501,6 +586,7 @@
         <a href="#professional" data-nav="professional">Professional</a>
         <a href="#personal" data-nav="personal">Personal</a>
         <a href="#work" data-nav="work">Selected work</a>
+        <a class="nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume</a>
         <a href="#contact" data-nav="contact">Contact</a>
       </nav>
     </div>
@@ -543,9 +629,16 @@
       <div class="wrap page-hero">
         <p class="eyebrow blue">// professional · status: operational</p>
         <h1 id="professional-title">Fahim,<br />professionally.</h1>
-        <p class="lead">Junior Cybersecurity Analyst at Aspire Tech Services in New York. Currently working on a BofA SOAR migration. M.Sc. Cybersecurity from Fordham. I build security automation with Splunk and Tines, and I do security research.</p>
+        <p class="lead">Junior Cybersecurity Analyst at Aspire Tech Services in New York. Currently working on a BofA SOAR migration. M.Sc. Cybersecurity from Fordham. Before the SOC: lead researcher on two peer-reviewed papers, Cisco network engineering for banking clients, and supervising a 40-member team. CTFs, forensics, and blue-team labs keep the rest sharp.</p>
+        <div class="hero-actions">
+          <a class="btn-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume (PDF) ↗</a>
+          <a class="btn-ghost" href="https://github.com/fahimnafis2025" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/fahimnafis" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
         <div class="trait-chips" aria-label="Traits">
           <span class="trait-chip"><b>◆</b> Security automation builder</span>
+          <span class="trait-chip"><b>◆</b> Lead researcher, 2 papers</span>
+          <span class="trait-chip"><b>◆</b> Hack The Box @GI13</span>
           <span class="trait-chip"><b>◆</b> 350Z driver</span>
           <span class="trait-chip"><b>◆</b> Warhammer convert</span>
           <span class="trait-chip"><b>◆</b> Night-drive enjoyer</span>
@@ -555,6 +648,17 @@
 
       <div class="section section-white">
         <div class="wrap">
+          <div class="resume-panel reveal" id="resume">
+            <div>
+              <p class="resume-label">// resume.pdf</p>
+              <h2>Resume</h2>
+              <p class="resume-note">Public version. Phone and email removed on purpose. The fastest way to reach me is LinkedIn.</p>
+            </div>
+            <div class="resume-side">
+              <a class="resume-btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume (PDF) ↗</a>
+              <p class="resume-meta">3 pages · experience, projects, publications</p>
+            </div>
+          </div>
           <div class="ask-panel reveal" aria-labelledby="ask-title">
             <div>
               <p class="eyebrow" style="color:#7ee787">// ask_about_fahim</p>
@@ -776,7 +880,7 @@
               <div>
                 <p class="work-number">[ PUBLISHED ] research</p>
                 <h3>Published research</h3>
-                <p>Two peer-reviewed papers: Siamese-network intrusion detection (IEEE WF-PST 2025) and WiFi CSI biometric authentication (Procedia Computer Science, 2026).</p>
+                <p>Lead researcher and first author on two peer-reviewed papers: Siamese-network intrusion detection for zero-day threats (IEEE WF-PST 2025) and WiFi CSI biometric authentication at 96% identification accuracy (Procedia Computer Science, 2026).</p>
                 <p class="stack-line">WiFi CSI · biometrics · IEEE WF-PST 2025 · Procedia 2026 · DOI 10.1016/j.procs.2026.09.112</p>
               </div>
               <div class="diagram" role="img" aria-label="Diagram: WiFi signal waves become channel state features, then a biometric identity decision">
@@ -799,6 +903,167 @@
                   <path class="flow-accent" d="M486 194 C498 168 542 168 554 194"/>
                   <text class="svg-title" x="520" y="238" text-anchor="middle">Identity</text>
                 </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section section-white" id="experience">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// experience</p>
+            <h2>The record<br />so far.</h2>
+            <p>SOC work now. Research, network engineering, and team supervision before it. Each step left evidence.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="role reveal">
+              <p class="role-date">SEP 2026 TO PRESENT</p>
+              <h3>Junior Cybersecurity Analyst</h3>
+              <p class="role-org">Aspire Tech Services and Solutions Corp, New York</p>
+              <ul>
+                <li>Currently working on a BofA SOAR migration: detections and response playbooks moved with the evidence trail intact.</li>
+                <li>Monitor, triage, and escalate security alerts in Splunk and Cribl across client environments, with documented incidents and remediation.</li>
+                <li>Built Inbox Email Triage, the live 27-step Tines phishing pipeline, and automated Level-1 triage for first-pass enrichment.</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">JUN 2025 TO MAY 2026</p>
+              <h3>Graduate Assistant, Lead Researcher: WiFi CSI Biometrics</h3>
+              <p class="role-org">Fordham University, New York</p>
+              <ul>
+                <li>Led design of a contactless biometric authentication system using consumer Wi-Fi channel-state information, reaching 96% human-identification accuracy with no cameras or biometric devices.</li>
+                <li>First author on the published paper in Procedia Computer Science (2026).</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">AUG 2024 TO MAY 2025</p>
+              <h3>Graduate Assistant, Lead Researcher: AI Zero-Day Detection</h3>
+              <p class="role-org">Fordham University, New York</p>
+              <ul>
+                <li>Engineered Siamese neural networks in PyTorch and TensorFlow for few-shot detection of zero-day intrusion threats, with full preprocessing and cross-validation pipelines.</li>
+                <li>Published at IEEE WF-PST 2025.</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">NOV 2022 TO JAN 2024</p>
+              <h3>Jr. GIS Engineer / Project Supervisor</h3>
+              <p class="role-org">Institute of Water Modelling, Dhaka</p>
+              <ul>
+                <li>Supervised technical delivery for a 40-member team, administering access controls with IAM/RBAC practices, credential hygiene, and least-privilege principles.</li>
+                <li>Kept infrastructure-data workflows focused on data integrity, controlled sharing, and documentation.</li>
+              </ul>
+            </article>
+
+            <article class="role reveal">
+              <p class="role-date">APR 2022 TO OCT 2022</p>
+              <h3>Junior Network Engineer</h3>
+              <p class="role-org">Express Systems Limited, Dhaka</p>
+              <ul>
+                <li>Provisioned and hardened Cisco network infrastructure for three banking clients: ACLs, port security, and secure routing.</li>
+                <li>Handled technical escalations by phone and remote support, with comprehensive incident documentation.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="record-strip">
+            <div class="record-panel reveal">
+              <p class="record-label">// education</p>
+              <ul>
+                <li><b>M.Sc. Cybersecurity, Fordham University.</b> GPA 4.00, May 2026.</li>
+                <li><b>B.Sc. Computer Science and Engineering, BRAC University.</b> GPA 3.49, Jan 2022.</li>
+              </ul>
+            </div>
+            <div class="record-panel reveal">
+              <p class="record-label">// recognition</p>
+              <ul>
+                <li><b>Sigma Xi</b>, The Scientific Research Honor Society.</li>
+                <li><b>Phi Kappa Phi</b> honor society.</li>
+              </ul>
+            </div>
+            <div class="record-panel reveal">
+              <p class="record-label">// certifications</p>
+              <ul>
+                <li><b>SC-900</b> Microsoft Security, Compliance, and Identity Fundamentals.</li>
+                <li><b>Tines Core</b> and <b>Tines Advanced</b>.</li>
+                <li><b>SC-100</b> Cybersecurity Architect Expert: in progress.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="evidence">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// evidence</p>
+            <h2>Proof, not<br />adjectives.</h2>
+            <p>Capability claims are cheap. Every card below links to something you can open: papers, public code, profiles, live systems.</p>
+          </div>
+
+          <div class="evidence-grid">
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ SOC + SOAR ]</p>
+              <h3>SOC and SOAR</h3>
+              <p>Splunk SPL, Microsoft Sentinel KQL, Wazuh, Cribl, Defender XDR. Playbooks in Tines, n8n, and Azure Logic Apps.</p>
+              <div class="evidence-chips">
+                <span>live: Inbox Email Triage</span>
+                <a href="https://github.com/fahimnafis2025/soc-automation-splunk-dfriris" target="_blank" rel="noopener noreferrer">SOAR pipeline repo ↗</a>
+                <a href="https://github.com/fahimnafis2025/Wazuh-FIM-Config" target="_blank" rel="noopener noreferrer">Wazuh FIM ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ DETECTION + RESPONSE ]</p>
+              <h3>Detection and response</h3>
+              <p>Alert triage, incident response, log analysis, detection engineering, MITRE ATT&amp;CK mapping, Atomic Red Team.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot" target="_blank" rel="noopener noreferrer">Sentinel honeypot: real brute-force captures ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ FORENSICS ]</p>
+              <h3>Forensics</h3>
+              <p>FTK Imager, Autopsy, Wireshark, Ghidra. Static file triage: magic bytes, SHA-256, ClamAV and YARA, never detonating samples.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/what_file" target="_blank" rel="noopener noreferrer">What_File workbench ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ NETWORK ENGINEERING ]</p>
+              <h3>Network engineering</h3>
+              <p>Cisco ACLs, port security, and secure routing, hardened for banking clients. Reconnaissance tooling with Nmap and Naabu.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/NetRecon" target="_blank" rel="noopener noreferrer">NetRecon ↗</a>
+                <a href="https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner" target="_blank" rel="noopener noreferrer">AWS S3 scanner ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ RESEARCH + ML ]</p>
+              <h3>Research and ML</h3>
+              <p>Lead researcher on two peer-reviewed papers: 96% WiFi CSI identification accuracy, and Siamese networks for zero-day detection. PyTorch, TensorFlow, scikit-learn.</p>
+              <div class="evidence-chips">
+                <a href="https://doi.org/10.1109/WF-PST65083.2025.00029" target="_blank" rel="noopener noreferrer">IEEE WF-PST 2025 DOI ↗</a>
+                <a href="https://doi.org/10.1016/j.procs.2026.09.112" target="_blank" rel="noopener noreferrer">Procedia 2026 DOI ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card reveal">
+              <p class="evidence-label">[ CTF + LABS ]</p>
+              <h3>CTF and labs</h3>
+              <p>Hack The Box, National Cyber League, and blue-team labs. The hands-on side that keeps the theory honest.</p>
+              <div class="evidence-chips">
+                <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">Hack The Box @GI13 ↗</a>
+                <span>National Cyber League</span>
+                <a href="https://github.com/fahimnafis2025/phishing-triage-api" target="_blank" rel="noopener noreferrer">phishing triage API ↗</a>
+                <a href="https://github.com/fahimnafis2025/SOC-L1-AgenticAI" target="_blank" rel="noopener noreferrer">SOC L1 agentic AI ↗</a>
               </div>
             </article>
           </div>
@@ -993,8 +1258,9 @@
       <div class="contact-block reveal">
         <p class="eyebrow" id="contact-eyebrow">Contact</p>
         <h2>Find me where<br />the work lives.</h2>
-        <p>Code and projects on GitHub. Professional history and updates on LinkedIn.</p>
+        <p>Resume first, then the proof: code and projects on GitHub, professional history and updates on LinkedIn.</p>
         <div class="contact-links">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume ↗</a>
           <a href="https://github.com/fahimnafis2025" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/fahimnafis" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
@@ -1017,6 +1283,14 @@
           title: "Why I keep two doors",
           body: "I keep professional and personal in separate rooms on purpose. Work is where I think in alerts, tools, and evidence. The rest of life is where the ideas breathe. Both sides feed each other. I just don't mix the weather.",
           pinned: true
+        },
+        {
+          side: "professional",
+          date: "2026-12-15",
+          category: "Daily work",
+          title: "Evidence over adjectives",
+          body: "Capability claims are cheap. Proof is not. This page now links the evidence: two peer-reviewed papers where I was lead researcher, a live phishing pipeline, public code, CTF profiles, and a resume with the full record. Network engineering and supervising a 40-member team came before the SOC work, and they still shape how I build. Judge the artifacts.",
+          pinned: false
         },
         {
           side: "professional",
@@ -1157,6 +1431,11 @@
           question: "What certifications do you hold?",
           answer: "SC-900, Tines Core, and Tines Advanced. I’m currently studying for Microsoft SC-100, not claimed as earned yet.",
           source: "Source: Certifications: SC-900 · Tines Core + Advanced; “Studying for SC-100,” Dec 7, 2026."
+        },
+        {
+          question: "What backs this up?",
+          answer: "Two peer-reviewed papers as lead researcher, a live phishing triage pipeline at work, a SOAR migration in progress, and public code on GitHub. Before security, I hardened Cisco networks for banking clients and supervised a 40-member team. The Evidence section links the proof, and my resume has the full record.",
+          source: "Source: Experience and Evidence sections on this page."
         },
         {
           question: "How do you work?",
