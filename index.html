@@ -577,9 +577,36 @@
       transition:transform .2s ease,border-color .2s ease;
     }
     .photo-thumb:hover{transform:translateY(-3px);border-color:rgba(245,181,68,.6)}
-    .photo-thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+    .photo-thumb img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#1c1c1f}
+    .photo-thumb.is-featured,.photo-thumb.is-wide{grid-column:span 2}
+    .photo-thumb.is-featured img,.photo-thumb.is-wide img{aspect-ratio:8/5}
     .photo-caption{padding:12px 15px;color:#e8e8ea;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.03em;line-height:1.4}
-    @media (max-width:900px){.photo-strip{grid-template-columns:1fr 1fr}}
+    .photo-credit{position:relative;margin:14px 0 0;color:#a7a7ad;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+    .photo-credit a{color:var(--amber-soft);text-decoration:none}
+    .photo-credit a:hover{text-decoration:underline;text-underline-offset:3px}
+    /* Camera history */
+    .camera-history{position:relative;width:100%;margin-top:28px;padding-top:26px;border-top:1px solid var(--line-dark)}
+    .camera-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+    .camera-head h4{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:#fff}
+    .camera-head span{color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
+    .camera-list{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0;padding:0;list-style:none}
+    .camera-card{
+      display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:158px;
+      padding:18px;border:1px solid #2e2e34;border-radius:20px;background:rgba(5,5,5,.55);color:#c7c7cc;
+    }
+    .camera-card svg{width:46px;height:34px;margin-bottom:12px;color:#8e8e96}
+    .camera-index{color:#8e8e96;font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.1em}
+    .camera-brand{color:var(--amber);font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .camera-model{color:#fff;font-size:23px;line-height:1.05;font-weight:820;letter-spacing:-.03em}
+    .camera-card.is-current{border-color:var(--amber);background:rgba(245,181,68,.12)}
+    .camera-card.is-current svg{color:var(--amber)}
+    .camera-current{
+      margin-top:auto;padding:6px 11px;border-radius:999px;background:var(--amber);color:#000;
+      font-family:var(--mono);font-size:11px;font-weight:900;letter-spacing:.1em;line-height:1.3;
+    }
+    .camera-line{margin:18px 0 0;color:var(--amber-soft);font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.55}
+    @media (max-width:900px){.photo-strip{grid-template-columns:1fr 1fr}.photo-thumb.is-wide{grid-column:auto}.photo-thumb.is-wide img{aspect-ratio:4/5}.camera-list{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:680px){.camera-list{grid-template-columns:1fr 1fr}.camera-card{min-height:142px;padding:16px}.camera-card.is-current{grid-column:span 2}}
     .highlight-tall{padding-top:clamp(150px,18vw,190px)}
     .highlight-tall .highlight-art{width:min(180px,40vw)}
     @media (max-width:680px){
@@ -1784,7 +1811,7 @@
             <span><span class="ok">[ OK ]</span> A7R2 charged</span>
             <span class="discord-pulse"><span class="wait">[ .. ]</span> Discord connecting...</span>
             <span><span class="ok">[ OK ]</span> Steam: GI13 online</span>
-            <span><span class="ok">[ OK ]</span> Flickr: 739 photos</span>
+            <span><span class="ok">[ OK ]</span> Flickr: 10 years of photography</span>
             <span><span class="wait">[ .. ]</span> Warhammer assembling</span>
             <span><span class="tbd">[ -- ]</span> next touge TBD</span>
           </div>
@@ -1932,7 +1959,7 @@
                   <span class="photo-platform">Flickr ↗</span>
                   <span class="photo-handle">Flickr photostream</span>
                   <span class="photo-note">The full archive, cars and all.</span>
-                  <span class="photo-stats"><span>739 photos on Flickr</span></span>
+                  <span class="photo-stats"><span>10 years of photography</span></span>
                 </a>
                 <a class="photo-link-card" href="https://www.instagram.com/north.spectra/" target="_blank" rel="noopener noreferrer">
                   <span class="photo-platform">Instagram · North Spectra ↗</span>
@@ -1942,30 +1969,75 @@
                 </a>
               </div>
               <div class="photo-strip" data-photo-strip>
-                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/54805136162/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://live.staticflickr.com/65535/54805136162_8daf8ba682_b.jpg" alt="Light Painted Z" loading="lazy" />
-                  <span class="photo-caption">Light Painted Z</span>
+                <a class="photo-thumb is-featured" href="https://www.instagram.com/p/DfIa4ujoF6M/?img_index=1" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig1.jpg" alt="370Zs from the fall cruise 2026" loading="lazy" />
+                  <span class="photo-caption">370Zs from the fall cruise 2026</span>
                 </a>
-                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/54806319690/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://live.staticflickr.com/65535/54806319690_b0af1bb4f2_b.jpg" alt="Light Painted Z" loading="lazy" />
-                  <span class="photo-caption">Light Painted Z</span>
+                <a class="photo-thumb" href="https://www.instagram.com/p/DQUq7Q-jnq4/?img_index=1" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig2.jpg" alt="Bear Mountain fall cruise with the Z crew" loading="lazy" />
+                  <span class="photo-caption">Bear Mountain fall cruise with the Z crew</span>
                 </a>
-                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/54806225709/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://live.staticflickr.com/65535/54806225709_579778c9d3_b.jpg" alt="350z by the lake" loading="lazy" />
-                  <span class="photo-caption">350z by the lake</span>
+                <a class="photo-thumb" href="https://www.instagram.com/p/DecnuEdoD_R/?img_index=6" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig3.jpg" alt="2026 GR86. Clean and elegant" loading="lazy" />
+                  <span class="photo-caption">2026 GR86. Clean and elegant</span>
                 </a>
-                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/52418483231/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://live.staticflickr.com/65535/52418483231_eb17e6a407_c.jpg" alt="Dextorovich" loading="lazy" />
-                  <span class="photo-caption">Dextorovich</span>
+                <a class="photo-thumb" href="https://www.instagram.com/p/DYvtomwDGxj/?img_index=1" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig4.jpg" alt="NJ Englishtown local drift event" loading="lazy" />
+                  <span class="photo-caption">NJ Englishtown local drift event</span>
                 </a>
-                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/52075050183/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://live.staticflickr.com/65535/52075050183_60f407344d_b.jpg" alt="Nike X Initial D" loading="lazy" />
-                  <span class="photo-caption">Nike X Initial D</span>
+                <a class="photo-thumb" href="https://www.instagram.com/p/DSAjwZTjkTA/?img_index=3" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig5.jpg" alt="Cousin’s new car, shot by North Spectra" loading="lazy" />
+                  <span class="photo-caption">Cousin’s new car, shot by North Spectra</span>
                 </a>
-                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/52075050313/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://live.staticflickr.com/65535/52075050313_910e1b4c31_c.jpg" alt="Nike X Initial D" loading="lazy" />
-                  <span class="photo-caption">Nike X Initial D</span>
+                <a class="photo-thumb" href="https://www.instagram.com/p/DX9yJ58IHlS/?img_index=7" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig6.jpg" alt="Spicy as hot sauce" loading="lazy" />
+                  <span class="photo-caption">Spicy as hot sauce</span>
                 </a>
+                <a class="photo-thumb is-wide" href="https://www.instagram.com/p/DEnqH4bpEX8/?img_index=1" target="_blank" rel="noopener noreferrer">
+                  <img src="https://fahimnafis2025.github.io/photos/ig7.jpg" alt="From the scrapbook" loading="lazy" />
+                  <span class="photo-caption">From the scrapbook</span>
+                </a>
+              </div>
+              <p class="photo-credit">Shot by <a href="https://www.instagram.com/north.spectra/" target="_blank" rel="noopener noreferrer">@north.spectra</a></p>
+              <div class="camera-history">
+                <div class="camera-head">
+                  <h4>Cameras I have shot with</h4>
+                  <span>// 05 bodies</span>
+                </div>
+                <ol class="camera-list">
+                  <li class="camera-card">
+                    <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h7l3-5h11l3 5h14a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/><circle cx="24" cy="22" r="7"/><circle cx="24" cy="22" r="2.6"/></svg>
+                    <span class="camera-index">01</span>
+                    <span class="camera-brand">Canon</span>
+                    <span class="camera-model">1100D</span>
+                  </li>
+                  <li class="camera-card">
+                    <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h7l3-5h11l3 5h14a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/><circle cx="24" cy="22" r="7"/><circle cx="24" cy="22" r="2.6"/></svg>
+                    <span class="camera-index">02</span>
+                    <span class="camera-brand">Canon</span>
+                    <span class="camera-model">6D</span>
+                  </li>
+                  <li class="camera-card">
+                    <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h7l3-5h11l3 5h14a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/><circle cx="24" cy="22" r="7"/><circle cx="24" cy="22" r="2.6"/></svg>
+                    <span class="camera-index">03</span>
+                    <span class="camera-brand">Sony</span>
+                    <span class="camera-model">A7 II</span>
+                  </li>
+                  <li class="camera-card">
+                    <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h7l3-5h11l3 5h14a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/><circle cx="24" cy="22" r="7"/><circle cx="24" cy="22" r="2.6"/></svg>
+                    <span class="camera-index">04</span>
+                    <span class="camera-brand">Canon</span>
+                    <span class="camera-model">60D</span>
+                  </li>
+                  <li class="camera-card is-current">
+                    <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h7l3-5h11l3 5h14a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/><circle cx="24" cy="22" r="7"/><circle cx="24" cy="22" r="2.6"/></svg>
+                    <span class="camera-index">05</span>
+                    <span class="camera-brand">Sony</span>
+                    <span class="camera-model">A7R II</span>
+                    <span class="camera-current">CURRENT</span>
+                  </li>
+                </ol>
+                <p class="camera-line">Canon years, Sony now. The 50mm stayed.</p>
               </div>
             </article>
           </div>
@@ -2016,7 +2088,7 @@
               <div class="desk-item">
                 <span class="desk-tag">PHOTOGRAPHY KIT</span>
                 <h4>Photography kit</h4>
-                <p>A7R2, 50mm prime, prism and mist filters for photos that feel a little unreal.</p>
+                <p>Sony A7R II, current body. 50mm prime, prism and mist filters for photos that feel a little unreal.</p>
               </div>
             </div>
           </article>
