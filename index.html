@@ -442,6 +442,65 @@
       display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;
       background:var(--amber);color:#000;text-decoration:none;font-weight:800;font-size:15.5px;
     }
+    .friends-links{display:flex;flex-wrap:wrap;gap:10px}
+    .friend-pending{
+      display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:999px;
+      border:1px dashed #4a4a52;color:#c7c7cc;font-weight:750;font-size:15.5px;
+    }
+    .friend-pending small{margin-left:8px;color:#8e8e96;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em}
+    /* Games + photography detail */
+    .highlight .games-lines{position:relative;display:grid;gap:12px;max-width:560px}
+    .highlight .games-lines p{font-size:17.5px}
+    .highlight .squad-line{color:var(--amber-soft);font-family:var(--mono);font-size:14.5px!important;font-weight:700;line-height:1.55}
+    /* Most played: bar width (--w) and .play-hours are where real Steam hours land later */
+    .most-played{position:relative;width:100%;margin-top:30px;padding-top:26px;border-top:1px solid var(--line-dark)}
+    .most-played h4{margin:0 0 8px;font-size:clamp(26px,3vw,34px);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:#fff}
+    .most-played .most-played-sub{max-width:460px;margin-bottom:22px;color:#a7a7ad;font-size:15.5px;line-height:1.45}
+    .play-list{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:play-rank}
+    .play-row{counter-increment:play-rank}
+    .play-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:5px}
+    .play-name{color:#fff;font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:.01em;line-height:1.35}
+    .play-name::before{content:"0" counter(play-rank) "  ";color:var(--amber)}
+    .play-hours{flex:0 0 auto;color:#8e8e96;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    .play-note{display:block;margin-bottom:9px;color:#a7a7ad;font-size:14px;line-height:1.4}
+    .play-bar{height:10px;border-radius:999px;background:#26262b;overflow:hidden}
+    .play-bar span{display:block;height:100%;width:var(--w,50%);border-radius:999px;background:var(--amber)}
+    .play-row:nth-child(2) .play-bar span{background:#e09a2e}
+    .play-row:nth-child(3) .play-bar span{background:#c07f24}
+    .play-row:nth-child(4) .play-bar span{background:#9a651f}
+    .most-played-foot{margin:20px 0 0;color:var(--amber-soft);font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em}
+    .photo-bio{max-width:760px!important;font-size:20px!important}
+    .photo-links{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:28px}
+    .photo-link-card{
+      display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-radius:22px;text-decoration:none;
+      border:1px solid rgba(245,181,68,.45);background:rgba(245,181,68,.08);
+      transition:transform .2s ease,background-color .2s ease,border-color .2s ease;
+    }
+    .photo-link-card:hover{transform:translateY(-2px);background:rgba(245,181,68,.15);border-color:var(--amber)}
+    .photo-link-card .photo-platform{color:var(--amber);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .photo-link-card .photo-handle{color:#fff;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .photo-link-card .photo-note{color:#c7c7cc;font-size:15px;line-height:1.45}
+    .photo-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .photo-stats span{padding:5px 11px;border:1px solid #3a3a40;border-radius:999px;color:#d6d6da;font-family:var(--mono);font-size:12px;font-weight:700}
+    .photo-strip{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}
+    .photo-strip:not(:empty){margin-top:14px}
+    .photo-thumb{
+      display:flex;flex-direction:column;overflow:hidden;border-radius:20px;text-decoration:none;
+      border:1px solid var(--line-dark);background:rgba(5,5,5,.55);
+      transition:transform .2s ease,border-color .2s ease;
+    }
+    .photo-thumb:hover{transform:translateY(-3px);border-color:rgba(245,181,68,.6)}
+    .photo-thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+    .photo-caption{padding:12px 15px;color:#e8e8ea;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.03em;line-height:1.4}
+    @media (max-width:900px){.photo-strip{grid-template-columns:1fr 1fr}}
+    .highlight-tall{padding-top:clamp(150px,18vw,190px)}
+    .highlight-tall .highlight-art{width:min(180px,40vw)}
+    @media (max-width:680px){
+      .photo-links{grid-template-columns:1fr}
+      .photo-strip{grid-template-columns:1fr 1fr}
+      .friends-links,.friends-links a,.friend-pending{width:100%}
+      .friends-links a,.friend-pending{justify-content:center}
+    }
     /* Resume, experience timeline, evidence */
     .nav-links a.nav-resume{background:var(--blue);color:#fff;opacity:1;font-weight:780;margin-left:6px}
     .nav-links a.nav-resume:hover{background:var(--blue-dark)}
@@ -1491,12 +1550,10 @@
               <p class="fun-label">// quick_facts</p>
               <h3>Fahim, in short.</h3>
               <ul class="quick-facts">
-                <li>Drives a 2004 Nissan 350Z.</li>
+                <li>5 by 5… ready for take off… ’04 350Z</li>
                 <li>Building aircraft instruments for a car dashboard.</li>
-                <li>Gamertag GI13. Space Marine 2 lately; it pulled me into Warhammer.</li>
+                <li>GI13: Call me GI in any game to have your back.</li>
                 <li>Shoots a Sony A7R2 with a 50mm.</li>
-                <li>Likes photos that feel a little unreal.</li>
-                <li>Accuracy over speed, even off duty.</li>
               </ul>
             </article>
           </div>
@@ -1529,7 +1586,7 @@
               <p>Roads worth taking slowly.</p>
             </article>
 
-            <article class="highlight reveal">
+            <article class="highlight highlight-tall reveal">
               <svg class="highlight-art" viewBox="0 0 220 150" aria-hidden="true">
                 <path d="M110 14 L168 34 V78 C168 112 142 130 110 142 C78 130 52 112 52 78 V34 Z" fill="none" stroke="#f5b544" stroke-width="4"/>
                 <circle cx="88" cy="70" r="7" fill="#f5b544"/><circle cx="132" cy="70" r="7" fill="#f5b544"/>
@@ -1537,11 +1594,43 @@
               </svg>
               <p class="highlight-label">Games</p>
               <h3>For the Emperor, eventually.</h3>
-              <p>Figures first. Painting skills pending.</p>
+              <div class="games-lines">
+                <p>No Man’s Sky is the forever game. Endless exploring, zero pressure.</p>
+                <p>Wardogs lately. Way better than Battlefield 6. Every decision counts, feels like real war.</p>
+                <p>Age of Empires is a lifelong love, though pro lessons turned it into more of a chore than a game.</p>
+                <p class="squad-line">Usual squad: L1MBO, Cyphonhawkex, Yasha, Greekarmo.</p>
+              </div>
               <span class="gamertag-chip">Gamertag: GI13</span>
+              <div class="most-played">
+                <h4>Most played, most loved.</h4>
+                <p class="most-played-sub">Ranked by love until Steam tells the truth in hours.</p>
+                <ol class="play-list">
+                  <li class="play-row" data-hours="">
+                    <div class="play-head"><span class="play-name">No Man’s Sky</span><span class="play-hours">-- hrs</span></div>
+                    <span class="play-note">the forever game</span>
+                    <div class="play-bar" role="img" aria-label="No Man’s Sky, ranked first by love"><span style="--w:100%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="">
+                    <div class="play-head"><span class="play-name">Age of Empires</span><span class="play-hours">-- hrs</span></div>
+                    <span class="play-note">lifelong love, pro lessons made it a chore</span>
+                    <div class="play-bar" role="img" aria-label="Age of Empires, ranked second by love"><span style="--w:86%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="">
+                    <div class="play-head"><span class="play-name">Wardogs</span><span class="play-hours">-- hrs</span></div>
+                    <span class="play-note">every decision counts</span>
+                    <div class="play-bar" role="img" aria-label="Wardogs, ranked third by love"><span style="--w:72%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="">
+                    <div class="play-head"><span class="play-name">Warhammer 40K: Space Marine 2</span><span class="play-hours">-- hrs</span></div>
+                    <span class="play-note">for the Emperor</span>
+                    <div class="play-bar" role="img" aria-label="Warhammer 40K: Space Marine 2, ranked fourth by love"><span style="--w:58%"></span></div>
+                  </li>
+                </ol>
+                <p class="most-played-foot">// Steam hours coming</p>
+              </div>
             </article>
 
-            <article class="highlight wide reveal">
+            <article class="highlight wide highlight-tall reveal">
               <svg class="highlight-art" viewBox="0 0 240 160" aria-hidden="true">
                 <path d="M104 22 L146 122 H62 Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
                 <path d="M6 84 H78" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
@@ -1551,7 +1640,47 @@
               </svg>
               <p class="highlight-label">Photography</p>
               <h3>Photos, a little unreal.</h3>
-              <p>Glass, light, and a 50mm.</p>
+              <p class="photo-bio">Retired automotive cinematographer, photographer and scale model collector. Now this is my scrapbook. I don’t shoot for money or fame.</p>
+              <div class="photo-links">
+                <a class="photo-link-card" href="https://www.flickr.com/photos/148656101@N04/" target="_blank" rel="noopener noreferrer">
+                  <span class="photo-platform">Flickr ↗</span>
+                  <span class="photo-handle">Flickr photostream</span>
+                  <span class="photo-note">The full archive, cars and all.</span>
+                  <span class="photo-stats"><span>739 photos on Flickr</span></span>
+                </a>
+                <a class="photo-link-card" href="https://www.instagram.com/north.spectra/" target="_blank" rel="noopener noreferrer">
+                  <span class="photo-platform">Instagram · North Spectra ↗</span>
+                  <span class="photo-handle">@north.spectra</span>
+                  <span class="photo-note">The scrapbook, posted as it happens.</span>
+                  <span class="photo-stats"><span>128 posts</span><span>1K followers</span></span>
+                </a>
+              </div>
+              <div class="photo-strip" data-photo-strip>
+                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/54805136162/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://live.staticflickr.com/65535/54805136162_8daf8ba682_b.jpg" alt="Light Painted Z" loading="lazy" />
+                  <span class="photo-caption">Light Painted Z</span>
+                </a>
+                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/54806319690/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://live.staticflickr.com/65535/54806319690_b0af1bb4f2_b.jpg" alt="Light Painted Z" loading="lazy" />
+                  <span class="photo-caption">Light Painted Z</span>
+                </a>
+                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/54806225709/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://live.staticflickr.com/65535/54806225709_579778c9d3_b.jpg" alt="350z by the lake" loading="lazy" />
+                  <span class="photo-caption">350z by the lake</span>
+                </a>
+                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/52418483231/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://live.staticflickr.com/65535/52418483231_eb17e6a407_c.jpg" alt="Dextorovich" loading="lazy" />
+                  <span class="photo-caption">Dextorovich</span>
+                </a>
+                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/52075050183/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://live.staticflickr.com/65535/52075050183_60f407344d_b.jpg" alt="Nike X Initial D" loading="lazy" />
+                  <span class="photo-caption">Nike X Initial D</span>
+                </a>
+                <a class="photo-thumb" href="https://www.flickr.com/photos/148656101@N04/52075050313/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://live.staticflickr.com/65535/52075050313_910e1b4c31_c.jpg" alt="Nike X Initial D" loading="lazy" />
+                  <span class="photo-caption">Nike X Initial D</span>
+                </a>
+              </div>
             </article>
           </div>
         </div>
@@ -1579,7 +1708,10 @@
               <h3>Friends</h3>
               <p>Good people, good corners of the web.</p>
             </div>
-            <a href="https://www.takinur.com/" target="_blank" rel="noopener noreferrer">Takinur: ML/AI engineer ↗</a>
+            <div class="friends-links">
+              <a href="https://www.takinur.com/" target="_blank" rel="noopener noreferrer">L1MBO: ML/AI engineer ↗</a>
+              <span class="friend-pending">Cyphonhawkex<small>link coming soon</small></span>
+            </div>
           </div>
         </div>
       </div>
@@ -1711,14 +1843,6 @@
           category: "Car",
           title: "Artificial horizon for the Z",
           body: "Building a tiny aircraft-style artificial horizon gauge for my 350Z: two round displays side by side in the center cubby, orange on black to match the stock gauges, with a preflight checklist on boot. Useless? Maybe. Fun? Absolutely.",
-          pinned: false
-        },
-        {
-          side: "personal",
-          date: "2026-12-06",
-          category: "Drives",
-          title: "Reading Pagoda, someday",
-          body: "Saved the Reading Pagoda in Pennsylvania for a future Z drive. No date yet, just one of those places that looks like it deserves a slow drive up and a long look at the view.",
           pinned: false
         },
         {
