@@ -520,6 +520,18 @@
     .ncl-block p b{color:var(--ink)}
     .ncl-chips{display:flex;flex-wrap:wrap;gap:7px}
     .ncl-chips span{padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #c7ddf7;color:var(--blue-dark);font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1.35}
+    .htb-block{margin:0 0 14px;padding:16px;border:1px solid #24331f;border-radius:18px;background:#111927;color:#e8f0e4}
+    .htb-block p{margin-bottom:14px;color:#c9d4c2;font-size:15px;line-height:1.5}
+    .htb-block p b{color:#fff}
+    .htb-block p a{color:#9fef00;font-weight:800;text-decoration:none}
+    .htb-block p a:hover{text-decoration:underline;text-underline-offset:3px}
+    .htb-badges{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .htb-badges li{display:flex;align-items:center;gap:13px;padding:12px 13px;border:1px solid rgba(159,239,0,.28);border-radius:14px;background:rgba(159,239,0,.06)}
+    .htb-badge-icon{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border:1.5px solid #9fef00;border-radius:50%;color:#9fef00}
+    .htb-badge-icon svg{width:21px;height:21px}
+    .htb-badge-name{display:block;margin-bottom:3px;color:#fff;font-size:16px;font-weight:790;letter-spacing:-.015em;line-height:1.2}
+    .htb-badge-meta{display:block;color:#b9c6b2;font-family:var(--mono);font-size:11.5px;font-weight:700;line-height:1.5}
+    .htb-badge-meta .rarity{color:#9fef00}
     #experience,#evidence,#resume,#toolbox{scroll-margin-top:calc(var(--nav-height) + 12px)}
     /* Toolbox: category cards with blueprint artwork */
     .toolbox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -1133,6 +1145,25 @@
               <p class="evidence-label">[ CTF + LABS ]</p>
               <h3>CTF and labs</h3>
               <p>Hack The Box, National Cyber League, and blue-team labs. The hands-on side that keeps the theory honest.</p>
+              <div class="htb-block">
+                <p><b>Hack The Box Academy badges:</b> verified on my profile <a href="https://profile.hackthebox.com/profile/019e90ad-ff69-7297-807a-9172ac359d33" target="_blank" rel="noopener noreferrer">@GI13 ↗</a></p>
+                <ul class="htb-badges" aria-label="Hack The Box Academy badges">
+                  <li>
+                    <span class="htb-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                    <span>
+                      <span class="htb-badge-name">SOC Fundamentals</span>
+                      <span class="htb-badge-meta">Module completed · Earned November 11, 2026 · <span class="rarity">Rarity 1.3%</span></span>
+                    </span>
+                  </li>
+                  <li>
+                    <span class="htb-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+                    <span>
+                      <span class="htb-badge-name">Cyber Rookie 365</span>
+                      <span class="htb-badge-meta">365 days with Hack The Box Academy · Earned September 21, 2026</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
               <div class="ncl-block">
                 <p><b>National Cyber League, Spring 2025:</b> competed in all four events (Gymnasium, Practice, Individual, Team). Team_Spartan finished 178th of 457. Strongest categories: Forensics, OSINT, Password Cracking, Web Application Exploitation.</p>
                 <div class="ncl-chips" aria-label="NCL Spring 2025 placements">
