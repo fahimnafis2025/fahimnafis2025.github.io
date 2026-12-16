@@ -389,14 +389,14 @@
     .diagram{border:1px solid #e8e8ec}
     .principle{border:1px solid var(--line-light);background:rgba(255,255,255,.75)}
     .principle span{font-family:var(--mono)}
-    .off-clock{
+    .side-door{
       display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
       margin-top:22px;padding:26px 30px;border-radius:24px;background:var(--ink);color:#fff;text-decoration:none;
       font-size:clamp(19px,2.4vw,26px);font-weight:720;letter-spacing:-.025em;transition:transform .2s ease;
     }
-    .off-clock:hover{transform:translateY(-2px)}
-    .off-clock .arrow{color:var(--amber);font-size:30px}
-    .off-clock small{display:block;margin-top:5px;color:#a7a7ad;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.04em}
+    .side-door:hover{transform:translateY(-2px)}
+    .side-door .arrow{color:var(--amber);font-size:30px}
+    .side-door small{display:block;margin-top:5px;color:#a7a7ad;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.04em}
     /* Posts as rich cards */
     .post-list{display:grid;gap:16px;border-top:0}
     .post{padding:clamp(26px,3.6vw,40px);border:1px solid var(--line-light);border-radius:26px;background:rgba(255,255,255,.9)}
@@ -559,13 +559,28 @@
     .role li{position:relative;padding-left:22px;color:#424245;font-size:17px;line-height:1.5;letter-spacing:-.012em}
     .role li::before{content:">";position:absolute;left:0;color:var(--blue);font-family:var(--mono);font-weight:800}
     .record-strip{
-      display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:16px;margin-top:16px;
+      display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;
     }
     .record-panel{padding:26px 28px;background:rgba(255,255,255,.92);border:1px solid var(--line-light);border-radius:24px}
     .record-panel .record-label{margin-bottom:14px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
     .record-panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
     .record-panel li{color:#424245;font-size:16px;line-height:1.45}
     .record-panel li b{color:var(--ink)}
+    .honor-strip{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    .honor-card{
+      display:flex;align-items:center;gap:22px;padding:26px 28px;
+      background:rgba(255,255,255,.92);border:1px solid #e8d9ae;border-radius:24px;
+    }
+    .honor-art{
+      flex:0 0 auto;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;
+      background:#fdf6e3;border:1px solid #e8d9ae;
+    }
+    .honor-art svg{width:52px;height:52px}
+    .honor-label{margin-bottom:8px;color:#9a6b0f;font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
+    .honor-card h3{margin-bottom:4px;font-size:26px;line-height:1.08;font-weight:790}
+    .honor-society{margin-bottom:8px;color:var(--muted-light);font-size:15px;font-weight:680}
+    .honor-line{margin-bottom:0;color:#424245;font-size:16px;line-height:1.45}
+    @media (max-width:680px){.honor-strip{grid-template-columns:1fr}.honor-card{padding:22px}.honor-art{width:64px;height:64px}.honor-art svg{width:44px;height:44px}}
     .evidence-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .evidence-card{
       display:flex;flex-direction:column;padding:clamp(26px,3.4vw,36px);
@@ -791,9 +806,10 @@
           <span class="trait-chip"><b>◆</b> Security automation builder</span>
           <span class="trait-chip"><b>◆</b> Lead researcher, 2 papers</span>
           <span class="trait-chip"><b>◆</b> Hack The Box @GI13</span>
-          <span class="trait-chip"><b>◆</b> 350Z driver</span>
-          <span class="trait-chip"><b>◆</b> Warhammer convert</span>
-          <span class="trait-chip"><b>◆</b> Night-drive enjoyer</span>
+          <span class="trait-chip"><b>◆</b> NCL competitor</span>
+          <span class="trait-chip"><b>◆</b> Detection and response</span>
+          <span class="trait-chip"><b>◆</b> Fordham M.Sc. 4.0</span>
+          <span class="trait-chip"><b>◆</b> Sigma Xi · Phi Kappa Phi</span>
         </div>
         <p class="status-readout"><span class="ok">[ OK ]</span> <span class="key">role:</span> Aspire Tech Services · <span class="key">current:</span> BofA SOAR migration · <span class="key">triage:</span> live · <span class="key">certs:</span> SC-900, Tines Core+Advanced · <span class="key">papers:</span> 2 · <span class="key">studying:</span> SC-100</p>
       </div>
@@ -1131,13 +1147,6 @@
               </ul>
             </div>
             <div class="record-panel reveal">
-              <p class="record-label">// recognition</p>
-              <ul>
-                <li><b>Sigma Xi</b>, The Scientific Research Honor Society.</li>
-                <li><b>Phi Kappa Phi</b> honor society.</li>
-              </ul>
-            </div>
-            <div class="record-panel reveal">
               <p class="record-label">// certifications</p>
               <ul>
                 <li><b>SC-900</b> Microsoft Security, Compliance, and Identity Fundamentals.</li>
@@ -1145,6 +1154,52 @@
                 <li><b>SC-100</b> Cybersecurity Architect Expert: in progress.</li>
               </ul>
             </div>
+          </div>
+
+          <div class="honor-strip" aria-label="Recognition">
+            <article class="honor-card reveal">
+              <div class="honor-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <g fill="none" stroke="#b07d10" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M21 53 C11 45 8.5 30 13.5 15" />
+                    <path d="M43 53 C53 45 55.5 30 50.5 15" />
+                    <path d="M24 55 H40" />
+                  </g>
+                  <g fill="#d9a441">
+                    <ellipse cx="11.5" cy="40" rx="3" ry="6" transform="rotate(-28 11.5 40)" />
+                    <ellipse cx="11" cy="28" rx="3" ry="6" transform="rotate(-14 11 28)" />
+                    <ellipse cx="14.5" cy="17" rx="3" ry="6" transform="rotate(8 14.5 17)" />
+                    <ellipse cx="52.5" cy="40" rx="3" ry="6" transform="rotate(28 52.5 40)" />
+                    <ellipse cx="53" cy="28" rx="3" ry="6" transform="rotate(14 53 28)" />
+                    <ellipse cx="49.5" cy="17" rx="3" ry="6" transform="rotate(-8 49.5 17)" />
+                  </g>
+                  <path d="M32 20 L34.8 26.2 L41.5 27 L36.5 31.6 L38 38.2 L32 34.8 L26 38.2 L27.5 31.6 L22.5 27 L29.2 26.2 Z" fill="#b07d10" />
+                </svg>
+              </div>
+              <div>
+                <p class="honor-label">// recognition</p>
+                <h3>Sigma Xi</h3>
+                <p class="honor-society">The Scientific Research Honor Society</p>
+                <p class="honor-line">Elected to Sigma Xi for research achievement.</p>
+              </div>
+            </article>
+            <article class="honor-card reveal">
+              <div class="honor-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <polygon points="21,4 29.5,4 34,29 26.5,29" fill="#0071e3" />
+                  <polygon points="43,4 34.5,4 30,29 37.5,29" fill="#d9a441" />
+                  <circle cx="32" cy="43" r="15.5" fill="#fdf6e3" stroke="#b07d10" stroke-width="2.4" />
+                  <circle cx="32" cy="43" r="10.5" fill="none" stroke="#d9a441" stroke-width="1.8" />
+                  <path d="M32 36.5 L33.9 40.8 L38.6 41.3 L35.1 44.4 L36.1 49 L32 46.6 L27.9 49 L28.9 44.4 L25.4 41.3 L30.1 40.8 Z" fill="#b07d10" />
+                </svg>
+              </div>
+              <div>
+                <p class="honor-label">// recognition</p>
+                <h3>Phi Kappa Phi</h3>
+                <p class="honor-society">Honor society</p>
+                <p class="honor-line">Inducted into Phi Kappa Phi for academic excellence.</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -1498,8 +1553,8 @@
               <p>Tools can draft and build. I review what carries my name.</p>
             </article>
           </div>
-          <a class="off-clock" href="#personal">
-            <span>Off the clock: drives, the car, games, photography<small>// same person, different weather</small></span>
+          <a class="side-door" href="#personal">
+            <span>Personal side<small>// the other door</small></span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>
