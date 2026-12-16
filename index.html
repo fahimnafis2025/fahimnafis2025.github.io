@@ -452,22 +452,30 @@
     .highlight .games-lines{position:relative;display:grid;gap:12px;max-width:560px}
     .highlight .games-lines p{font-size:17.5px}
     .highlight .squad-line{color:var(--amber-soft);font-family:var(--mono);font-size:14.5px!important;font-weight:700;line-height:1.55}
-    /* Most played: bar width (--w) and .play-hours are where real Steam hours land later */
+    /* Most played: real Steam hours, bars scaled to the top game via --w */
     .most-played{position:relative;width:100%;margin-top:30px;padding-top:26px;border-top:1px solid var(--line-dark)}
     .most-played h4{margin:0 0 8px;font-size:clamp(26px,3vw,34px);line-height:1.02;font-weight:800;letter-spacing:-.035em;color:#fff}
-    .most-played .most-played-sub{max-width:460px;margin-bottom:22px;color:#a7a7ad;font-size:15.5px;line-height:1.45}
+    .most-played .most-played-sub{max-width:460px;margin-bottom:16px;color:#a7a7ad;font-size:15.5px;line-height:1.45}
+    .steam-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+    .steam-chips span,.steam-chips a{padding:6px 12px;border:1px solid #3a3a40;border-radius:999px;color:#d6d6da;font-family:var(--mono);font-size:12px;font-weight:700;line-height:1.35;text-decoration:none}
+    .steam-chips a{border-color:rgba(245,181,68,.55);background:rgba(245,181,68,.1);color:var(--amber-soft);transition:background-color .2s ease,border-color .2s ease}
+    .steam-chips a:hover{background:rgba(245,181,68,.18);border-color:var(--amber)}
     .play-list{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:play-rank}
     .play-row{counter-increment:play-rank}
     .play-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:5px}
     .play-name{color:#fff;font-family:var(--mono);font-size:14.5px;font-weight:800;letter-spacing:.01em;line-height:1.35}
     .play-name::before{content:"0" counter(play-rank) "  ";color:var(--amber)}
-    .play-hours{flex:0 0 auto;color:#8e8e96;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+    .play-hours{flex:0 0 auto;color:var(--amber-soft);font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
     .play-note{display:block;margin-bottom:9px;color:#a7a7ad;font-size:14px;line-height:1.4}
     .play-bar{height:10px;border-radius:999px;background:#26262b;overflow:hidden}
     .play-bar span{display:block;height:100%;width:var(--w,50%);border-radius:999px;background:var(--amber)}
     .play-row:nth-child(2) .play-bar span{background:#e09a2e}
     .play-row:nth-child(3) .play-bar span{background:#c07f24}
     .play-row:nth-child(4) .play-bar span{background:#9a651f}
+    .play-row:nth-child(5) .play-bar span{background:#85571d}
+    .play-row:nth-child(6) .play-bar span{background:#714a1b}
+    .play-row:nth-child(7) .play-bar span{background:#5e3e19}
+    .play-row:nth-child(8) .play-bar span{background:#4c3317}
     .most-played-foot{margin:20px 0 0;color:var(--amber-soft);font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.04em}
     .photo-bio{max-width:760px!important;font-size:20px!important}
     .photo-links{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:28px}
@@ -1603,30 +1611,50 @@
               <span class="gamertag-chip">Gamertag: GI13</span>
               <div class="most-played">
                 <h4>Most played, most loved.</h4>
-                <p class="most-played-sub">Ranked by love until Steam tells the truth in hours.</p>
+                <p class="most-played-sub">Steam tells the truth in hours.</p>
+                <div class="steam-chips">
+                  <span>2,777 hours on record</span>
+                  <span>78 games, 56 played</span>
+                  <a href="https://steamdb.info/calculator/76561198166485453/?cc=us" target="_blank" rel="noopener noreferrer">SteamDB calculator ↗</a>
+                </div>
                 <ol class="play-list">
-                  <li class="play-row" data-hours="">
-                    <div class="play-head"><span class="play-name">No Man’s Sky</span><span class="play-hours">-- hrs</span></div>
-                    <span class="play-note">the forever game</span>
-                    <div class="play-bar" role="img" aria-label="No Man’s Sky, ranked first by love"><span style="--w:100%"></span></div>
+                  <li class="play-row" data-hours="672.1">
+                    <div class="play-head"><span class="play-name">Warface: Clutch</span><span class="play-hours" title="672.1 hours on Steam">672h</span></div>
+                    <div class="play-bar" role="img" aria-label="Warface: Clutch, 672.1 hours on Steam"><span style="--w:100%"></span></div>
                   </li>
-                  <li class="play-row" data-hours="">
-                    <div class="play-head"><span class="play-name">Age of Empires</span><span class="play-hours">-- hrs</span></div>
-                    <span class="play-note">lifelong love, pro lessons made it a chore</span>
-                    <div class="play-bar" role="img" aria-label="Age of Empires, ranked second by love"><span style="--w:86%"></span></div>
+                  <li class="play-row" data-hours="545.4">
+                    <div class="play-head"><span class="play-name">Battlefield 6</span><span class="play-hours" title="545.4 hours on Steam">545h</span></div>
+                    <span class="play-note">545 hours in, and Wardogs still wins</span>
+                    <div class="play-bar" role="img" aria-label="Battlefield 6, 545.4 hours on Steam"><span style="--w:81.2%"></span></div>
                   </li>
-                  <li class="play-row" data-hours="">
-                    <div class="play-head"><span class="play-name">Wardogs</span><span class="play-hours">-- hrs</span></div>
+                  <li class="play-row" data-hours="292.6">
+                    <div class="play-head"><span class="play-name">Grand Theft Auto V</span><span class="play-hours" title="292.6 hours on Steam">293h</span></div>
+                    <div class="play-bar" role="img" aria-label="Grand Theft Auto V, 292.6 hours on Steam"><span style="--w:43.5%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="226.1">
+                    <div class="play-head"><span class="play-name">WARDOGS</span><span class="play-hours" title="226.1 hours on Steam">226h</span></div>
                     <span class="play-note">every decision counts</span>
-                    <div class="play-bar" role="img" aria-label="Wardogs, ranked third by love"><span style="--w:72%"></span></div>
+                    <div class="play-bar" role="img" aria-label="WARDOGS, 226.1 hours on Steam"><span style="--w:33.6%"></span></div>
                   </li>
-                  <li class="play-row" data-hours="">
-                    <div class="play-head"><span class="play-name">Warhammer 40K: Space Marine 2</span><span class="play-hours">-- hrs</span></div>
-                    <span class="play-note">for the Emperor</span>
-                    <div class="play-bar" role="img" aria-label="Warhammer 40K: Space Marine 2, ranked fourth by love"><span style="--w:58%"></span></div>
+                  <li class="play-row" data-hours="166.6">
+                    <div class="play-head"><span class="play-name">ARC Raiders</span><span class="play-hours" title="166.6 hours on Steam">167h</span></div>
+                    <div class="play-bar" role="img" aria-label="ARC Raiders, 166.6 hours on Steam"><span style="--w:24.8%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="158.8">
+                    <div class="play-head"><span class="play-name">The Division 2</span><span class="play-hours" title="158.8 hours on Steam">159h</span></div>
+                    <div class="play-bar" role="img" aria-label="The Division 2, 158.8 hours on Steam"><span style="--w:23.6%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="88.5">
+                    <div class="play-head"><span class="play-name">Age of Empires IV</span><span class="play-hours" title="88.5 hours on Steam">89h</span></div>
+                    <span class="play-note">lifelong love, pro lessons made it a chore</span>
+                    <div class="play-bar" role="img" aria-label="Age of Empires IV, 88.5 hours on Steam"><span style="--w:13.2%"></span></div>
+                  </li>
+                  <li class="play-row" data-hours="88.4">
+                    <div class="play-head"><span class="play-name">No Man’s Sky</span><span class="play-hours" title="88.4 hours on Steam">88h</span></div>
+                    <span class="play-note">the forever game</span>
+                    <div class="play-bar" role="img" aria-label="No Man’s Sky, 88.4 hours on Steam"><span style="--w:13.2%"></span></div>
                   </li>
                 </ol>
-                <p class="most-played-foot">// Steam hours coming</p>
               </div>
             </article>
 
