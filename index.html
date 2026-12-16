@@ -428,22 +428,9 @@
     .discord-pulse{color:var(--amber-soft);animation:discord-pulse 2.2s ease-in-out infinite}
     @keyframes discord-pulse{0%,100%{opacity:1}50%{opacity:.42}}
     @media (prefers-reduced-motion:reduce){.discord-pulse{animation:none}}
-    /* Personal hero with featured photo */
-    .personal-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
-    .personal-hero h1{font-size:clamp(56px,7.6vw,112px)}
-    .hero-photo{
-      display:block;overflow:hidden;border-radius:30px;text-decoration:none;
-      border:1px solid rgba(245,181,68,.5);background:var(--charcoal);
-      box-shadow:0 24px 70px rgba(245,181,68,.14),0 18px 44px rgba(0,0,0,.45);
-      transition:transform .25s ease,border-color .25s ease;
-    }
-    .hero-photo:hover{transform:translateY(-3px);border-color:var(--amber)}
-    .hero-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-    .hero-photo-caption{
-      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;
-      padding:16px 20px;color:#e8e8ea;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.03em;line-height:1.45;
-    }
-    .hero-photo-caption span:last-child{color:var(--amber-soft)}
+    /* Personal hero: heading and subline full width, no photo card */
+    .personal-hero h1{font-size:clamp(64px,9vw,128px)}
+    .personal-hero .lead{max-width:900px}
     /* Garage / desk / now playing */
     .personal-block{margin-top:16px;padding:clamp(28px,4.4vw,48px);border:1px solid var(--line-dark);border-radius:30px;background:rgba(21,21,23,.92)}
     .personal-block .block-label{margin-bottom:14px;color:var(--amber);font-family:var(--mono);font-size:12.5px;font-weight:800;letter-spacing:.08em}
@@ -486,7 +473,6 @@
     .discord-chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--amber);animation:discord-pulse 2.2s ease-in-out infinite}
     @media (prefers-reduced-motion:reduce){.discord-chip::before{animation:none}}
     @media (max-width:900px){
-      .personal-hero{grid-template-columns:1fr}
       .project-grid,.desk-grid{grid-template-columns:1fr}
       .desk-item{padding:22px 0}
       .desk-item + .desk-item{padding-left:0;border-left:0;border-top:1px solid #2e2e34}
@@ -504,6 +490,8 @@
     .drives-panel .drives-lines p{font-size:17.5px}
     .drive-chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
     .drive-chips span{padding:7px 13px;border:1px solid rgba(245,181,68,.5);border-radius:999px;background:rgba(245,181,68,.09);color:var(--amber-soft);font-family:var(--mono);font-size:12.5px;font-weight:700;line-height:1.35}
+    .drives-panel .drive-photo{position:relative;max-width:340px;margin-top:22px}
+    .drives-panel .drive-photo:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
     .fun-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
     .fun-panel{padding:clamp(26px,4vw,42px);border:1px solid var(--line-dark);border-radius:30px;background:rgba(21,21,23,.92)}
     .fun-panel h3{margin-bottom:12px;font-size:clamp(30px,4vw,46px);line-height:1;font-weight:800}
@@ -702,6 +690,20 @@
     .evidence-card .evidence-label{margin-bottom:16px;color:var(--blue);font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em}
     .evidence-card h3{margin-bottom:12px;font-size:28px;line-height:1.05;font-weight:790}
     .evidence-card p{margin-bottom:16px;color:var(--muted-light);font-size:16.5px;line-height:1.5}
+    /* Cloud security: compact full-width strip closing the evidence grid */
+    .evidence-card-wide{
+      grid-column:1 / -1;display:grid;grid-template-columns:minmax(190px,.55fr) minmax(0,1.45fr) auto;
+      gap:14px 36px;align-items:center;padding:clamp(22px,3vw,28px) clamp(24px,3vw,30px);
+    }
+    .evidence-card-wide .evidence-label{margin-bottom:8px}
+    .evidence-card-wide h3{margin-bottom:0}
+    .evidence-card-wide p{margin-bottom:0}
+    .evidence-card-wide .evidence-chips{margin-top:0;flex-direction:column;align-items:stretch}
+    .evidence-card-wide .evidence-chips a{justify-content:center;white-space:nowrap}
+    @media (max-width:900px){
+      .evidence-card-wide{grid-template-columns:1fr}
+      .evidence-card-wide .evidence-chips{flex-direction:row}
+    }
     .evidence-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
     .evidence-chips a,.evidence-chips span{
       display:inline-flex;align-items:center;min-height:38px;padding:6px 13px;border-radius:999px;
@@ -829,40 +831,32 @@
     .tool-rows .tool-name{display:block;margin-bottom:3px;font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
     .tool-rows .tool-name::before{content:"> ";color:var(--blue)}
     .tool-rows .tool-use{display:block;padding-left:17px;color:var(--muted-light);font-size:14.5px;line-height:1.45}
-    .tool-card-wide{grid-column:1 / -1}
-    .file-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;margin:4px 0 16px;padding:0;list-style:none;counter-reset:chain}
-    .chain-step{
-      position:relative;padding:18px;border:1px solid #e8e8ec;border-radius:20px;background:var(--paper);
+    /* Cloud card proof line + cert chips */
+    .cloud-proof{margin:16px 0 0;color:var(--muted-light);font-size:14.5px;line-height:1.55}
+    .cloud-proof a{color:var(--blue-dark);font-weight:750;text-decoration:none}
+    .cloud-proof a:hover{text-decoration:underline;text-underline-offset:3px}
+    .cloud-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .cloud-chips span{
+      padding:6px 12px;border:1px solid #c7ddf7;border-radius:999px;background:#eaf4ff;color:var(--blue-dark);
+      font-family:var(--mono);font-size:12px;font-weight:800;line-height:1.35;
     }
-    .chain-step::after{
-      content:"→";position:absolute;right:-27px;top:50%;transform:translateY(-50%);
-      color:var(--blue);font-size:22px;font-weight:800;line-height:1;
+    /* File analysis: one slim strip beside the Cloud card, no step cards */
+    .tool-card-file{grid-column:span 2}
+    .tool-card-file .tool-card-body{padding-bottom:24px}
+    .file-chain-line{
+      margin:0 0 14px;padding:16px 18px;border-radius:16px;background:#0d1117;color:#e6edf3;
+      font-family:var(--mono);font-size:14.5px;font-weight:700;line-height:1.9;overflow-wrap:anywhere;
     }
-    .chain-step:nth-child(3n)::after{content:none}
-    .chain-step .chain-num{
-      display:block;margin-bottom:10px;color:var(--blue);font-family:var(--mono);
-      font-size:12px;font-weight:800;letter-spacing:.08em;
-    }
-    .chain-step h4{margin:0 0 8px;font-size:21px;line-height:1.1;font-weight:790;letter-spacing:-.03em}
-    .chain-step .chain-tools{
-      display:block;margin-bottom:10px;font-family:var(--mono);font-size:14.5px;
-      font-weight:800;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;
-    }
-    .chain-step .chain-tools::before{content:"> ";color:var(--blue)}
-    .chain-step p{margin:0;color:var(--muted-light);font-size:14.5px;line-height:1.5}
-    @media (max-width:1020px){.toolbox-grid{grid-template-columns:1fr 1fr}}
-    @media (max-width:900px){
-      .file-chain{grid-template-columns:1fr 1fr}
-      .chain-step:nth-child(3n)::after{content:"→"}
-      .chain-step:nth-child(2n)::after{content:none}
+    .file-chain-line .arrow{color:#79c0ff;font-weight:800}
+    .file-sub{margin:0;color:var(--muted-light);font-size:15.5px;line-height:1.5}
+    .file-sub a{color:var(--blue-dark);font-weight:750;text-decoration:none}
+    .file-sub a:hover{text-decoration:underline;text-underline-offset:3px}
+    @media (max-width:1020px){
+      .toolbox-grid{grid-template-columns:1fr 1fr}
+      .tool-card-file{grid-column:auto}
     }
     @media (max-width:680px){
       .toolbox-grid{grid-template-columns:1fr}.tool-art{height:128px}
-      .file-chain{grid-template-columns:1fr;gap:34px}
-      .chain-step::after,.chain-step:nth-child(3n)::after{
-        content:"↓";right:auto;left:50%;top:auto;bottom:-29px;transform:translateX(-50%);
-      }
-      .chain-step:last-child::after{content:none}
     }
     @media (max-width:1020px){.evidence-grid{grid-template-columns:1fr 1fr}.record-strip{grid-template-columns:1fr}}
     @media (max-width:680px){
@@ -1073,7 +1067,7 @@
           <div class="section-heading reveal">
             <p class="eyebrow blue">// toolbox</p>
             <h2>Tools I<br />actually use.</h2>
-            <p>The Linux and CTF toolbox behind the evidence above. Every tool here has shipped work behind it.</p>
+            <p>The Linux, CTF, SOC, and cloud toolbox behind the evidence. Every tool here has shipped work behind it.</p>
           </div>
 
           <div class="toolbox-grid">
@@ -1223,7 +1217,37 @@
               </div>
             </article>
 
-            <article class="tool-card tool-card-wide reveal">
+            <article class="tool-card reveal">
+              <div class="tool-art" role="img" aria-label="Cloud artwork with a lock inside and connected nodes below">
+                <span class="art-tag">CLOUD</span>
+                <svg viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <path class="art-panel" d="M105 118 h150 a26 26 0 0 0 6-51 a40 40 0 0 0-74-18 a34 34 0 0 0-64 22 a28 28 0 0 0-18 47 Z"/>
+                  <rect class="art-line" x="164" y="82" width="32" height="27" rx="6"/>
+                  <path class="art-green" d="M172 82 v-7 a8 8 0 0 1 16 0 v7"/>
+                  <circle class="art-green-fill" cx="180" cy="95" r="4"/>
+                  <path class="art-faint" d="M132 118 v18 M180 118 v18 M228 118 v18"/>
+                  <circle class="art-fill" cx="132" cy="143" r="4"/><circle class="art-green-fill" cx="180" cy="143" r="4"/><circle class="art-fill" cx="228" cy="143" r="4"/>
+                  <text class="art-mono" x="24" y="140">azure</text>
+                  <text class="art-mono" x="296" y="140">aws</text>
+                </svg>
+              </div>
+              <div class="tool-card-body">
+                <h3>Cloud</h3>
+                <p class="tool-kicker">azure and aws, hands on</p>
+                <ul class="tool-rows">
+                  <li><span class="tool-name">Microsoft Azure</span><span class="tool-use">Sentinel, Logic Apps, ARM templates, Data Collection Rules.</span></li>
+                  <li><span class="tool-name">Microsoft Entra ID · Microsoft 365</span><span class="tool-use">Identity, security, and compliance.</span></li>
+                  <li><span class="tool-name">AWS</span><span class="tool-use">S3 security and EC2.</span></li>
+                </ul>
+                <p class="cloud-proof"><a href="https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot" target="_blank" rel="noopener noreferrer">Live Azure honeypot ↗</a> with custom KQL detections. <a href="https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner" target="_blank" rel="noopener noreferrer">AWS S3 insecurity scanner ↗</a> on GitHub.</p>
+                <div class="cloud-chips">
+                  <span>SC-900 certified</span>
+                  <span>SC-100 in progress</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="tool-card tool-card-file reveal">
               <div class="tool-art" role="img" aria-label="File artwork peeled open in layers, revealing embedded files inside">
                 <span class="art-tag">FILE ANALYSIS</span>
                 <svg viewBox="0 0 720 168" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -1243,45 +1267,9 @@
               </div>
               <div class="tool-card-body">
                 <h3>File analysis workflow</h3>
-                <p class="tool-kicker">the CTF chain of thought, step by step</p>
-                <ol class="file-chain">
-                  <li class="chain-step">
-                    <span class="chain-num">STEP 01</span>
-                    <h4>Identify</h4>
-                    <span class="chain-tools">file · magic bytes</span>
-                    <p>Is the file what it claims to be? Extensions lie. Magic bytes do not. This is exactly what my What_File workbench automates.</p>
-                  </li>
-                  <li class="chain-step">
-                    <span class="chain-num">STEP 02</span>
-                    <h4>Metadata</h4>
-                    <span class="chain-tools">exiftool</span>
-                    <p>Creation dates, software tags, GPS and author fields hiding in documents and images.</p>
-                  </li>
-                  <li class="chain-step">
-                    <span class="chain-num">STEP 03</span>
-                    <h4>Strings</h4>
-                    <span class="chain-tools">strings · xxd</span>
-                    <p>Readable text and hex views pulled from binaries and unknown blobs.</p>
-                  </li>
-                  <li class="chain-step">
-                    <span class="chain-num">STEP 04</span>
-                    <h4>Extract</h4>
-                    <span class="chain-tools">tar · unzip · 7z</span>
-                    <p>Open archives safely. List before extracting, and watch for path traversal and zip bombs.</p>
-                  </li>
-                  <li class="chain-step">
-                    <span class="chain-num">STEP 05</span>
-                    <h4>Carve</h4>
-                    <span class="chain-tools">binwalk · foremost</span>
-                    <p>Find embedded files and firmware images hiding inside other files.</p>
-                  </li>
-                  <li class="chain-step">
-                    <span class="chain-num">STEP 06</span>
-                    <h4>Hash and scan</h4>
-                    <span class="chain-tools">sha256sum · ClamAV · YARA</span>
-                    <p>Fingerprint first. Reputation and signature checks after.</p>
-                  </li>
-                </ol>
+                <p class="tool-kicker">the ctf chain of thought</p>
+                <p class="file-chain-line">file (magic bytes) <span class="arrow">→</span> exiftool <span class="arrow">→</span> strings · xxd <span class="arrow">→</span> extract safely <span class="arrow">→</span> binwalk · foremost <span class="arrow">→</span> sha256sum · YARA</p>
+                <p class="file-sub">The chain behind <a href="https://github.com/fahimnafis2025/what_file" target="_blank" rel="noopener noreferrer">What_File ↗</a>, my offline file triage workbench.</p>
               </div>
             </article>
           </div>
@@ -1513,6 +1501,18 @@
                 <a href="https://tryhackme.com/p/fahimnafis2022" target="_blank" rel="noopener noreferrer">TryHackMe profile ↗</a>
                 <a href="https://github.com/fahimnafis2025/phishing-triage-api" target="_blank" rel="noopener noreferrer">phishing triage API ↗</a>
                 <a href="https://github.com/fahimnafis2025/SOC-L1-AgenticAI" target="_blank" rel="noopener noreferrer">SOC L1 agentic AI ↗</a>
+              </div>
+            </article>
+
+            <article class="evidence-card evidence-card-wide reveal">
+              <div>
+                <p class="evidence-label">[ CLOUD SECURITY ]</p>
+                <h3>Cloud security</h3>
+              </div>
+              <p>Azure Sentinel honeypot with custom KQL detections, Logic Apps alerting, and Sysmon collected via ARM templates and Data Collection Rules. AWS S3 insecurity scanner on GitHub. SC-900 held, SC-100 in progress.</p>
+              <div class="evidence-chips">
+                <a href="https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot" target="_blank" rel="noopener noreferrer">Sentinel honeypot ↗</a>
+                <a href="https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner" target="_blank" rel="noopener noreferrer">AWS S3 scanner ↗</a>
               </div>
             </article>
           </div>
@@ -1793,10 +1793,6 @@
           <h1 id="personal-title">Fahim,<br />personally.</h1>
           <p class="lead">Drives, the car, games, photography and life outside of work.</p>
         </div>
-        <a class="hero-photo reveal" href="https://www.flickr.com/photos/148656101@N04/54805136162/" target="_blank" rel="noopener noreferrer">
-          <img src="https://live.staticflickr.com/65535/54805136162_8daf8ba682_b.jpg" alt="Light Painted Z, Fahim's 350Z painted with light at night" />
-          <span class="hero-photo-caption"><span>Light Painted Z. Shot on the A7R2.</span><span>Flickr ↗</span></span>
-        </a>
       </div>
 
       <div class="section" style="padding-top:0">
@@ -1867,6 +1863,10 @@
                 <p>Night drives are the reset button. Empty roads, full tank, no destination required.</p>
                 <p>The Z was built for corners. Touge thoughts are always loading.</p>
               </div>
+              <a class="photo-thumb drive-photo" href="https://www.instagram.com/p/De-ieAwIO1Q/?img_index=1" target="_blank" rel="noopener noreferrer">
+                <img src="https://fahimnafis2025.github.io/photos/drive1.jpg" alt="Bear Mountain fall cruise with the Z crew" loading="lazy" />
+                <span class="photo-caption">Bear Mountain fall cruise with the Z crew</span>
+              </a>
               <div class="drive-chips">
                 <span>NYZE Bear Mountain cruise</span>
                 <span>Next touge: TBD</span>
