@@ -1514,10 +1514,10 @@
           <div class="nervous-panel reveal">
             <div class="nervous-bar">
               <span><span class="live">signals live</span> nervous_system --all-clusters</span>
-              <span class="counts">36 tools · 7 clusters · 1 operator</span>
+              <span class="counts">45 tools · 8 clusters · 1 operator</span>
             </div>
             <div class="nervous-stage" id="nervous-stage">
-              <svg id="nervous-svg" role="group" aria-label="Animated network map of Fahim's security tools in seven clusters around a central FAHIM SOC core. Each tool node can be focused to read its evidence and activated to jump to the toolbox or evidence section."></svg>
+              <svg id="nervous-svg" role="group" aria-label="Animated network map of Fahim's security tools in eight clusters around a central FAHIM SOC core. Each tool node can be focused to read its evidence and activated to jump to the toolbox or evidence section."></svg>
               <div class="nervous-tooltip" id="nervous-tooltip" hidden aria-live="polite">
                 <p class="tip-cluster" id="nervous-tip-cluster"></p>
                 <p class="tip-name" id="nervous-tip-name"></p>
@@ -2954,17 +2954,19 @@
         var mobileQuery = window.matchMedia ? window.matchMedia("(max-width: 680px)") : null;
 
         /* tools: [full name, desktop label, mobile label, evidence, jump target] */
+        /* stepD/stepM widen the fan; ringsD/ringsM set each tool's ring (i inner, o outer)
+           so wide labels sit outside the spoke paths and no line crosses a label.
+           rInM/rOutM override the ring radii on the tall mobile layout. */
         var CLUSTERS = [
-          { id: "siem", label: "SIEM + SOAR", name: "SIEM and SOAR", color: "#0071e3", angleD: -90, angleM: -42, tools: [
+          { id: "siem", label: "SIEM + SOAR", name: "SIEM and SOAR", color: "#0071e3", angleD: -94, angleM: -40, stepD: 8.5, stepM: 9.5, ringsD: "ioioio", ringsM: "ooooio", rIn: 0.86, rOut: 0.99, rInM: 0.84, rOutM: 1.01, tools: [
             ["Splunk (SPL)", "Splunk (SPL)", "Splunk", "Daily SOC queue, correlation rules and detection searches in SPL.", "evidence"],
+            ["Splunk SOAR", "Splunk SOAR", "Splunk SOAR", "Source platform in the SOAR migration, playbooks moving to Tines.", "evidence"],
             ["Microsoft Sentinel (KQL)", "Sentinel (KQL)", "Sentinel", "Live Azure honeypot with custom KQL detections.", "evidence"],
-            ["Tines", "Tines", "Tines", "27-step Inbox Email Triage story, live in production.", "evidence"],
+            ["Tines", "Tines", "Tines", "Inbox Email Triage story, live in production.", "evidence"],
             ["Wazuh", "Wazuh", "Wazuh", "File integrity monitoring in the SOC stack.", "evidence"],
             ["Microsoft Defender XDR", "Defender XDR", "Defender", "Endpoint detection in the Microsoft security stack.", "evidence"]
           ]},
-          /* stepD/stepM widen the fan; ringsD/ringsM set each tool's ring (i inner, o outer)
-             so wide labels sit outside the spoke paths and no line crosses a label. */
-          { id: "ioc", label: "IOC ENRICHMENT", labelM: "IOC", name: "IOC enrichment", color: "#0090c1", angleD: -34.5, angleM: 6, stepD: 8.5, stepM: 7, ringsD: "iioooii", ringsM: "iiooioo", rIn: 0.82, rOut: 1, tools: [
+          { id: "ioc", label: "IOC ENRICHMENT", labelM: "IOC", name: "IOC enrichment", color: "#0090c1", angleD: -36, angleM: 5.5, stepD: 9.5, stepM: 6.5, ringsD: "iioooii", ringsM: "ioooioo", rIn: 0.82, rOut: 1, rInM: 0.8, rOutM: 0.96, tools: [
             ["VirusTotal", "VirusTotal", "VirusTotal", "Enrichment in the phishing triage pipeline.", "evidence"],
             ["AbuseIPDB", "AbuseIPDB", "AbuseIPDB", "IP reputation checks inside the email triage scoring.", "evidence"],
             ["AlienVault OTX", "AlienVault OTX", "OTX", "Threat intel lookups feeding the triage verdict.", "evidence"],
@@ -2973,37 +2975,47 @@
             ["Farsight DNSDB", "Farsight", "Farsight", "Passive DNS in the domain protection workflow.", "evidence"],
             ["PhishLabs", "PhishLabs", "PhishLabs", "Takedown workflow in the domain protection stack.", "evidence"]
           ]},
-          { id: "forensics", label: "FORENSICS", name: "Forensics", color: "#6558b8", angleD: 18, angleM: 56, tools: [
+          { id: "forensics", label: "FORENSICS", name: "Forensics", color: "#6558b8", angleD: 20, angleM: 52, stepD: 7.5, stepM: 7.5, ringsD: "ooiioii", ringsM: "ooooioo", rInM: 0.84, rOutM: 0.99, tools: [
             ["Wireshark", "Wireshark", "Wireshark", "Packet analysis, NCL forensics at 545 points.", "toolbox"],
+            ["tshark", "tshark", "tshark", "Traffic verification after changes, command-line packet analysis.", "toolbox"],
             ["FTK Imager", "FTK Imager", "FTK", "Disk imaging and artifact extraction.", "toolbox"],
             ["Autopsy", "Autopsy", "Autopsy", "Timeline and file system forensics.", "toolbox"],
             ["Ghidra", "Ghidra", "Ghidra", "Reverse engineering binaries in the lab.", "toolbox"],
             ["YARA", "YARA", "YARA", "Signature scanning inside What_File triage.", "toolbox"],
             ["ClamAV", "ClamAV", "ClamAV", "Malware signature checks in the file triage chain.", "toolbox"]
           ]},
-          { id: "recon", label: "RECON + WEB", labelM: "RECON", name: "Recon and web", color: "#c2610a", angleD: 70, angleM: -158, stepD: 8.5, stepM: 7.5, ringsD: "iooioioi", ringsM: "oiiooooi", rIn: 0.84, rOut: 1, tools: [
+          { id: "recon", label: "RECON + WEB", labelM: "RECON", name: "Recon and web", color: "#c2610a", angleD: 63.5, angleM: -138, stepD: 8, stepM: 6.5, ringsD: "iooiiiioi", ringsM: "oiooooooi", rIn: 0.86, rOut: 1, rInM: 0.78, rOutM: 1.01, tools: [
             ["Nmap", "Nmap", "Nmap", "Service and port discovery, scripted scans.", "toolbox"],
             ["Naabu", "Naabu", "Naabu", "Fast port enumeration feeding NetRecon inventories.", "toolbox"],
             ["Burp Suite", "Burp Suite", "Burp", "Intercepting proxy work, NCL web exploitation at 100%.", "toolbox"],
             ["SQLMap", "SQLMap", "SQLMap", "Automated SQL injection detection and extraction.", "toolbox"],
             ["ffuf", "ffuf", "ffuf", "Web fuzzing for hidden paths and parameters.", "toolbox"],
             ["Gobuster", "Gobuster", "Gobuster", "Directory and DNS brute forcing.", "toolbox"],
+            ["Hydra", "Hydra", "Hydra", "Credential brute forcing against lab services.", "toolbox"],
             ["John the Ripper", "John the Ripper", "John", "Password cracking, 100% accuracy in the NCL Team Game.", "evidence"],
             ["Hashcat", "Hashcat", "Hashcat", "Hash cracking behind the same 100% NCL result.", "evidence"]
           ]},
-          { id: "cloud", label: "CLOUD", name: "Cloud", color: "#0e8a5f", angleD: 126, angleM: 104, tools: [
+          { id: "cloud", label: "CLOUD", name: "Cloud", color: "#0e8a5f", angleD: 121, angleM: 101, stepD: 10, stepM: 10, ringsD: "iooo", ringsM: "ioio", rOut: 1.01, rOutM: 0.99, tools: [
             ["Microsoft Azure", "Microsoft Azure", "Azure", "Sentinel honeypot, Logic Apps, ARM templates.", "toolbox"],
             ["Microsoft Entra ID", "Entra ID", "Entra", "Identity and access security, SC-900 certified.", "toolbox"],
             ["Microsoft 365", "Microsoft 365", "M365", "Identity, security, and compliance work.", "toolbox"],
             ["AWS", "AWS", "AWS", "S3 insecurity scanner, public on GitHub.", "toolbox"]
           ]},
-          { id: "scripting", label: "SCRIPTING", name: "Scripting", color: "#3a3a3c", angleD: 176, angleM: 150, tools: [
+          { id: "scripting", label: "SCRIPTING", name: "Scripting", color: "#3a3a3c", angleD: 154, angleM: 144, stepD: 9, stepM: 11, ringsD: "ioio", ringsM: "ioii", rIn: 0.8, rOut: 1, rInM: 0.8, rOutM: 0.99, tools: [
             ["Python", "Python", "Python", "Parsers, scoring engines, FastAPI services.", "toolbox"],
             ["PowerShell", "PowerShell", "PowerShell", "Windows administration and triage scripts.", "toolbox"],
             ["Bash", "Bash", "Bash", "Linux automation and CTF workflow glue.", "toolbox"],
             ["Git", "Git", "Git", "Version control across every public project.", "toolbox"]
           ]},
-          { id: "case", label: "CASE + COMMS", name: "Case and comms", color: "#b04a7a", angleD: -146, angleM: -90, tools: [
+          { id: "network", label: "NETWORK + FILE", labelM: "NET + FILE", name: "Network and file", color: "#8c6a00", angleD: -169.5, angleM: 180, stepD: 7.5, stepM: 8.5, ringsD: "ioiiio", ringsM: "iooooo", rIn: 0.84, rInM: 0.8, rOutM: 1, labelRM: 0.62, tools: [
+            ["Cisco IOS", "Cisco IOS", "Cisco IOS", "ACLs, port security, secure routing on banking networks.", "toolbox"],
+            ["NetRecon", "NetRecon", "NetRecon", "Recon inventory tooling built on Nmap and Naabu, public on GitHub.", "toolbox"],
+            ["exiftool", "exiftool", "exiftool", "Metadata extraction in the What_File chain.", "toolbox"],
+            ["strings / xxd", "strings / xxd", "strings", "Indicator and hex inspection of unknown files.", "toolbox"],
+            ["binwalk", "binwalk", "binwalk", "Embedded file extraction in the offline triage chain.", "toolbox"],
+            ["foremost", "foremost", "foremost", "File carving in the offline triage chain.", "toolbox"]
+          ]},
+          { id: "case", label: "CASE + COMMS", name: "Case and comms", color: "#b04a7a", angleD: -128, angleM: -89, stepD: 10.5, stepM: 12.5, ringsD: "io", ringsM: "oi", rOut: 0.99, rInM: 0.76, rOutM: 1.01, tools: [
             ["DFIR-IRIS", "DFIR-IRIS", "DFIR-IRIS", "Case management in the SOAR migration stack.", "evidence"],
             ["Slack", "Slack", "Slack", "Malicious verdicts routed to the alert channel.", "evidence"]
           ]}
@@ -3081,7 +3093,8 @@
 
             var hubDot = el("circle", { "class": "ns-hub-dot", cx: hub.x, cy: hub.y, r: view.mobile ? 8 : 6 });
             hubDot.style.setProperty("--c", cluster.color);
-            var labelPos = polar(view.cx, view.cy, view.rx, view.ry, centerAngle, view.mobile ? 0.44 : 0.6);
+            var labelR = view.mobile && cluster.labelRM ? cluster.labelRM : view.mobile ? 0.44 : 0.6;
+            var labelPos = polar(view.cx, view.cy, view.rx, view.ry, centerAngle, labelR);
             var hubLabel = el("text", {
               "class": "ns-hub-label", x: labelPos.x, y: labelPos.y + (view.mobile ? 6 : 4),
               "text-anchor": "middle"
@@ -3098,7 +3111,9 @@
             cluster.tools.forEach(function (tool, ti) {
               var angle = centerAngle + (ti - (count - 1) / 2) * step;
               var outer = rings ? rings.charAt(ti) === "o" : ti % 2 === 1;
-              var r = outer ? (cluster.rOut || 0.99) : (cluster.rIn || 0.8);
+              var rIn = view.mobile && cluster.rInM ? cluster.rInM : cluster.rIn;
+              var rOut = view.mobile && cluster.rOutM ? cluster.rOutM : cluster.rOut;
+              var r = outer ? (rOut || 0.99) : (rIn || 0.8);
               var pos = polar(view.cx, view.cy, view.rx, view.ry, angle, r);
               var id = cluster.id + "-" + ti;
 
