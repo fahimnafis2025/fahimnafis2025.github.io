@@ -2962,7 +2962,9 @@
             ["Wazuh", "Wazuh", "Wazuh", "File integrity monitoring in the SOC stack.", "evidence"],
             ["Microsoft Defender XDR", "Defender XDR", "Defender", "Endpoint detection in the Microsoft security stack.", "evidence"]
           ]},
-          { id: "ioc", label: "IOC ENRICHMENT", labelM: "IOC", name: "IOC enrichment", color: "#0090c1", angleD: -36, angleM: 6, tools: [
+          /* stepD/stepM widen the fan; ringsD/ringsM set each tool's ring (i inner, o outer)
+             so wide labels sit outside the spoke paths and no line crosses a label. */
+          { id: "ioc", label: "IOC ENRICHMENT", labelM: "IOC", name: "IOC enrichment", color: "#0090c1", angleD: -34.5, angleM: 6, stepD: 8.5, stepM: 7, ringsD: "iioooii", ringsM: "iiooioo", rIn: 0.82, rOut: 1, tools: [
             ["VirusTotal", "VirusTotal", "VirusTotal", "Enrichment in the phishing triage pipeline.", "evidence"],
             ["AbuseIPDB", "AbuseIPDB", "AbuseIPDB", "IP reputation checks inside the email triage scoring.", "evidence"],
             ["AlienVault OTX", "AlienVault OTX", "OTX", "Threat intel lookups feeding the triage verdict.", "evidence"],
@@ -2979,7 +2981,7 @@
             ["YARA", "YARA", "YARA", "Signature scanning inside What_File triage.", "toolbox"],
             ["ClamAV", "ClamAV", "ClamAV", "Malware signature checks in the file triage chain.", "toolbox"]
           ]},
-          { id: "recon", label: "RECON + WEB", labelM: "RECON", name: "Recon and web", color: "#c2610a", angleD: 72, angleM: -158, tools: [
+          { id: "recon", label: "RECON + WEB", labelM: "RECON", name: "Recon and web", color: "#c2610a", angleD: 70, angleM: -158, stepD: 8.5, stepM: 7.5, ringsD: "iooioioi", ringsM: "oiiooooi", rIn: 0.84, rOut: 1, tools: [
             ["Nmap", "Nmap", "Nmap", "Service and port discovery, scripted scans.", "toolbox"],
             ["Naabu", "Naabu", "Naabu", "Fast port enumeration feeding NetRecon inventories.", "toolbox"],
             ["Burp Suite", "Burp Suite", "Burp", "Intercepting proxy work, NCL web exploitation at 100%.", "toolbox"],
@@ -3091,10 +3093,12 @@
             nodesLayer.appendChild(hubLabel);
 
             var count = cluster.tools.length;
-            var step = stepFor(count, view.mobile);
+            var step = (view.mobile ? cluster.stepM : cluster.stepD) || stepFor(count, view.mobile);
+            var rings = view.mobile ? cluster.ringsM : cluster.ringsD;
             cluster.tools.forEach(function (tool, ti) {
               var angle = centerAngle + (ti - (count - 1) / 2) * step;
-              var r = ti % 2 === 0 ? 0.8 : 0.99;
+              var outer = rings ? rings.charAt(ti) === "o" : ti % 2 === 1;
+              var r = outer ? (cluster.rOut || 0.99) : (cluster.rIn || 0.8);
               var pos = polar(view.cx, view.cy, view.rx, view.ry, angle, r);
               var id = cluster.id + "-" + ti;
 
@@ -3127,14 +3131,19 @@
               }));
 
               var sin = Math.sin(pos.rad), cos = Math.cos(pos.rad);
+              var labelText = view.mobile ? tool[2] : tool[1];
+              /* On mobile, outer labels sit beside their dot. Long inner labels on the
+                 flanks do the same, so centered text never spans the spoke fan. */
+              var sideLabel = view.mobile && (outer ||
+                (Math.abs(cos) > 0.72 && Math.abs(sin) <= 0.38 && labelText.length > 8));
               var lx = pos.x, ly = pos.y, anchor = "middle";
               var dy = view.mobile ? 30 : 21;
-              if (view.mobile && ti % 2 === 1 && cos > 0.55) {
+              if (sideLabel && cos > 0.55) {
                 anchor = "start"; lx = pos.x + 14; ly = pos.y + 7;
-              } else if (view.mobile && ti % 2 === 1 && cos < -0.55) {
+              } else if (sideLabel && cos < -0.55) {
                 anchor = "end"; lx = pos.x - 14; ly = pos.y + 7;
               } else if (view.mobile && Math.abs(cos) > 0.72 && Math.abs(sin) <= 0.38) {
-                ly = pos.y + (ti % 2 === 0 ? -dy + 6 : dy);
+                ly = pos.y + (outer ? dy : -dy + 6);
               } else if (Math.abs(sin) > 0.38) {
                 ly = pos.y + (sin > 0 ? dy : -dy + (view.mobile ? 6 : 4));
               } else if (cos > 0) {
@@ -3145,7 +3154,7 @@
               var label = el("text", {
                 "class": "ns-label", x: lx, y: ly, "text-anchor": anchor
               });
-              label.textContent = view.mobile ? tool[2] : tool[1];
+              label.textContent = labelText;
               group.appendChild(label);
               nodesLayer.appendChild(group);
 
@@ -3173,10 +3182,11 @@
             d: "M " + (view.cx - arcR) + " " + (view.cy - arcR * 0.25) +
                " Q " + view.cx + " " + (view.cy - arcR * 1.15) + " " + (view.cx + arcR) + " " + (view.cy - arcR * 0.25)
           }));
+          /* Lower arc sits below the SOC sublabel so it never strikes through the text. */
           core.appendChild(el("path", {
             "class": "ns-core-arc",
-            d: "M " + (view.cx - arcR) + " " + (view.cy + arcR * 0.55) +
-               " Q " + view.cx + " " + (view.cy - arcR * 0.1) + " " + (view.cx + arcR) + " " + (view.cy + arcR * 0.55)
+            d: "M " + (view.cx - view.coreR * 0.62) + " " + (view.cy + view.coreR * 0.62) +
+               " Q " + view.cx + " " + (view.cy + view.coreR * 0.82) + " " + (view.cx + view.coreR * 0.62) + " " + (view.cy + view.coreR * 0.62)
           }));
           var coreName = el("text", {
             "class": "ns-core-name", x: view.cx, y: view.cy - 1, "text-anchor": "middle"
