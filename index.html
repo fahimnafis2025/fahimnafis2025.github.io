@@ -940,7 +940,7 @@
       .post-body{font-size:18px}
       .contact-links a{width:100%;justify-content:center}
     }
-    /* Now card, impact strip, fit checker */
+    /* Now card and impact strip */
     .now-card{
       display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px 40px;
       margin-top:14px;padding:22px 24px;border:1px solid var(--line-light);border-radius:20px;
@@ -971,59 +971,6 @@
     .impact-metric + .impact-metric{padding-left:26px;border-left:1px solid var(--line-light)}
     .impact-number{display:block;margin-bottom:10px;font-family:var(--mono);font-size:clamp(46px,5.4vw,68px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
     .impact-caption{display:block;max-width:230px;color:var(--muted-light);font-size:15px;line-height:1.45;letter-spacing:-.01em}
-    .fit-panel{
-      margin-top:22px;padding:clamp(30px,5vw,56px);
-      background:#0d1117;color:#e6edf3;border-radius:28px;box-shadow:0 24px 60px rgba(13,17,23,.18);
-      scroll-margin-top:calc(var(--nav-height) + 12px);
-    }
-    .fit-panel :focus-visible{outline-color:#7ee787}
-    .fit-panel h2{margin-bottom:14px;color:#fff;font-size:clamp(38px,5vw,60px);line-height:.98;font-weight:800}
-    .fit-intro{max-width:680px;margin-bottom:28px;color:#9aa7b4;font-size:18px;line-height:1.5}
-    .fit-label{display:block;margin-bottom:10px;color:#9aa7b4;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.03em}
-    .fit-input{
-      width:100%;min-height:168px;padding:16px 18px;border:1px solid #21262d;border-radius:16px;
-      background:#010409;color:#e6edf3;font-family:var(--mono);font-size:14.5px;line-height:1.65;
-      resize:vertical;outline:none;transition:border-color .2s ease,box-shadow .2s ease;
-    }
-    .fit-input::placeholder{color:#6e7681}
-    .fit-input:focus{border-color:#7ee787;box-shadow:0 0 0 4px rgba(126,231,135,.16)}
-    .fit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-    .fit-btn{
-      display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;
-      font-size:15.5px;font-weight:800;letter-spacing:-.015em;transition:background-color .2s ease,color .2s ease,border-color .2s ease;
-    }
-    .fit-btn-primary{background:#7ee787;border:1px solid #7ee787;color:#0d1117}
-    .fit-btn-primary:hover{background:#56d364;border-color:#56d364}
-    .fit-btn-sample{background:transparent;border:1px solid #30363d;color:#e6edf3;font-family:var(--mono);font-size:13.5px;font-weight:700}
-    .fit-btn-sample:hover{border-color:#7ee787;color:#7ee787}
-    .fit-privacy{margin:16px 0 0;color:#7d8590;font-family:var(--mono);font-size:12.5px;line-height:1.6}
-    .fit-results{margin-top:26px}
-    .fit-placeholder{
-      margin:0;padding:20px 22px;border:1px dashed #30363d;border-radius:18px;
-      color:#9aa7b4;font-family:var(--mono);font-size:14px;line-height:1.65;
-    }
-    .fit-score-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
-    .fit-score{font-family:var(--mono);font-size:clamp(54px,7vw,78px);line-height:1;font-weight:800;letter-spacing:-.04em;color:#7ee787}
-    .fit-summary{max-width:520px;margin:0;color:#e6edf3;font-size:17.5px;line-height:1.45;font-weight:640;letter-spacing:-.015em}
-    .fit-bar{height:10px;margin-top:20px;border-radius:999px;background:#21262d;overflow:hidden}
-    .fit-bar span{display:block;height:100%;border-radius:999px;background:#7ee787;transition:width .6s ease}
-    .fit-note{margin:14px 0 0;color:#7d8590;font-family:var(--mono);font-size:12.5px;line-height:1.6}
-    .fit-lists{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;align-items:start}
-    .fit-list-box{padding:22px;border:1px solid #21262d;border-radius:18px;background:#010409}
-    .fit-list-box h3{margin-bottom:8px;font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.06em}
-    .fit-list-box h3.matched{color:#7ee787}
-    .fit-list-box h3.missing{color:#f5b544}
-    .fit-list-sub{margin-bottom:6px;color:#7d8590;font-size:14px;line-height:1.5}
-    .fit-items{margin:0;padding:0;list-style:none}
-    .fit-item{padding:13px 0;border-top:1px solid #21262d}
-    .fit-item:first-child{border-top:0}
-    .fit-item-name{display:block;margin-bottom:4px;color:#fff;font-size:16.5px;font-weight:750;letter-spacing:-.015em;line-height:1.3}
-    .fit-item-name::before{content:"> ";color:#7ee787;font-family:var(--mono);font-weight:800}
-    .fit-item.missing-item .fit-item-name::before{color:#f5b544}
-    .fit-item-evidence{display:block;padding-left:18px;color:#9aa7b4;font-size:14.5px;line-height:1.5}
-    .fit-item-link{display:inline-flex;align-items:center;min-height:36px;margin:4px 0 0 18px;color:#7ee787;font-family:var(--mono);font-size:12.5px;font-weight:700;text-decoration:none}
-    .fit-item-link:hover{text-decoration:underline;text-underline-offset:3px}
-    .fit-none{margin:0;padding:13px 0 4px;color:#9aa7b4;font-size:15px;line-height:1.55}
     #professional-posts{scroll-margin-top:calc(var(--nav-height) + 12px)}
     @media (max-width:900px){
       .now-card{grid-template-columns:1fr}
@@ -1032,7 +979,6 @@
       .impact-metric + .impact-metric{padding-left:22px}
       .impact-metric:nth-child(odd){padding-left:0;border-left:0}
       .impact-metric:nth-child(n+3){padding-top:26px;border-top:1px solid var(--line-light)}
-      .fit-lists{grid-template-columns:1fr}
     }
     @media (max-width:680px){
       :root{--nav-height:146px}
@@ -1041,8 +987,6 @@
       .impact-strip{padding:24px 20px}
       .impact-number{font-size:42px}
       .impact-caption{font-size:14px}
-      .fit-panel{padding:28px 22px}
-      .fit-actions .fit-btn{flex:1 1 100%}
     }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
@@ -1061,7 +1005,6 @@
         <a href="#home" data-nav="home">← Both sides</a>
         <a href="#professional" data-nav="professional">Professional</a>
         <a href="#publications" data-nav="publications">Publications</a>
-        <a href="#fit-check" data-nav="fit-check">Fit check</a>
         <a href="#toolbox" data-nav="toolbox">Toolbox</a>
         <a href="#work" data-nav="work">Selected work</a>
         <a href="#personal" data-nav="personal">Personal</a>
@@ -1148,8 +1091,8 @@
             <p class="impact-label" id="impact-title">// impact</p>
             <div class="impact-grid">
               <div class="impact-metric">
-                <span class="impact-number" data-count="27">27</span>
-                <span class="impact-caption">steps in the live Inbox Email Triage pipeline</span>
+                <span class="impact-number" data-count="4">4</span>
+                <span class="impact-caption">threat-intel sources fused into every phishing verdict</span>
               </div>
               <div class="impact-metric">
                 <span class="impact-number" data-count="96" data-suffix="%">96%</span>
@@ -1157,11 +1100,11 @@
               </div>
               <div class="impact-metric">
                 <span class="impact-number" data-count="2">2</span>
-                <span class="impact-caption">peer-reviewed papers published</span>
+                <span class="impact-caption">SOAR platforms worked end to end, Splunk SOAR to Tines</span>
               </div>
               <div class="impact-metric">
-                <span class="impact-number" data-count="40">40</span>
-                <span class="impact-caption">member team supervised with IAM/RBAC access controls</span>
+                <span class="impact-number" data-count="100" data-suffix="%">100%</span>
+                <span class="impact-caption">password-cracking accuracy, NCL Team Game 2025</span>
               </div>
             </div>
           </div>
@@ -1230,23 +1173,6 @@
                 <p class="answer-text" id="answer-text"></p>
                 <p class="answer-source" id="answer-source"></p>
               </article>
-            </div>
-          </div>
-          <div class="fit-panel reveal" id="fit-check" aria-labelledby="fit-title">
-            <div class="terminal-bar" aria-hidden="true"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span>fahim: fit check</span></div>
-            <p class="eyebrow" style="color:#7ee787">// fit_check</p>
-            <h2 id="fit-title">Check fit for your role.</h2>
-            <p class="fit-intro">Paste a job description and this page matches it against the skills and evidence listed here, requirement by requirement.</p>
-            <p class="terminal-prompt">fahim@soc:<span class="path">~</span>$ fit_check</p>
-            <label class="fit-label" for="fit-input">Job description</label>
-            <textarea class="fit-input" id="fit-input" rows="8" placeholder="Paste the full posting here, including the requirements list." autocomplete="off" spellcheck="false"></textarea>
-            <div class="fit-actions">
-              <button class="fit-btn fit-btn-primary" id="fit-run" type="button">Check fit</button>
-              <button class="fit-btn fit-btn-sample" id="fit-sample" type="button">Try a sample SOC analyst posting</button>
-            </div>
-            <p class="fit-privacy">Runs in your browser. Nothing you paste leaves this page.</p>
-            <div class="fit-results" id="fit-results" aria-live="polite">
-              <p class="fit-placeholder">&gt; Paste a posting above, then run the check. Matched requirements will link to the evidence.</p>
             </div>
           </div>
         </div>
@@ -2741,7 +2667,7 @@
       function setCurrentNav(view) {
         document.querySelectorAll("[data-nav]").forEach(function (link) {
           var key = link.getAttribute("data-nav");
-          if (key === view || (view === "professional" && ((key === "work" && window.location.hash === "#work") || (key === "publications" && window.location.hash === "#publications") || (key === "fit-check" && window.location.hash === "#fit-check") || (key === "toolbox" && window.location.hash === "#toolbox")))) {
+          if (key === view || (view === "professional" && ((key === "work" && window.location.hash === "#work") || (key === "publications" && window.location.hash === "#publications") || (key === "toolbox" && window.location.hash === "#toolbox")))) {
             link.setAttribute("aria-current", "page");
           } else {
             link.removeAttribute("aria-current");
@@ -2777,7 +2703,6 @@
         else if (hash === "personal") showView("personal");
         else if (hash === "work") showView("professional", "selected-work");
         else if (hash === "publications") showView("professional", "publications");
-        else if (hash === "fit-check") showView("professional", "fit-check");
         else if (hash === "professional-posts") showView("professional", "professional-posts");
         else if (hash === "toolbox") showView("professional", "toolbox");
         else if (hash === "gauge-demo") showView("personal", "gauge-demo");
@@ -2803,7 +2728,6 @@
           var key = link.getAttribute("data-nav");
           if (key === "work" && window.location.hash === "#work") showView("professional", "selected-work");
           if (key === "publications" && window.location.hash === "#publications") showView("professional", "publications");
-          if (key === "fit-check" && window.location.hash === "#fit-check") showView("professional", "fit-check");
           if (key === "toolbox" && window.location.hash === "#toolbox") showView("professional", "toolbox");
           if (key === "contact" && window.location.hash === "#contact") {
             document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2876,231 +2800,6 @@
         numbers.forEach(function (el) {
           el.textContent = "0" + (el.getAttribute("data-suffix") || "");
           observer.observe(el);
-        });
-      })();
-
-      /* Role-fit checker: fully client-side keyword matching against on-page evidence */
-      (function initFitCheck() {
-        var input = document.getElementById("fit-input");
-        var runButton = document.getElementById("fit-run");
-        var sampleButton = document.getElementById("fit-sample");
-        var results = document.getElementById("fit-results");
-        if (!input || !runButton || !sampleButton || !results) return;
-
-        var MATCHED = [
-          { name: "SOC operations", match: /\bsoc\b(?!\s*2\b)|security operations cent(er|re)/i, evidence: "Junior Cybersecurity Analyst at Aspire Tech Services, working the SOC queue since September 2026.", href: "#experience", link: "See experience" },
-          { name: "SIEM", match: /\bsiem\b/i, evidence: "Splunk, Microsoft Sentinel, and Wazuh in daily use and in labs.", href: "#evidence", link: "See evidence" },
-          { name: "Splunk / SPL", match: /splunk|\bspl\b/i, evidence: "Detection searches and correlation in Splunk SPL; daily alert triage at Aspire.", href: "#toolbox", link: "See the toolbox" },
-          { name: "Microsoft Sentinel / KQL", match: /sentinel(?!one)|\bkql\b/i, evidence: "Azure Sentinel honeypot with custom KQL detections built from real brute-force captures.", href: "https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot", link: "Open the honeypot repo" },
-          { name: "Tines / SOAR", match: /tines|\bsoar\b|security orchestration/i, evidence: "Built the live 27-step Inbox Email Triage pipeline in Tines; now migrating Splunk SOAR playbooks to Tines stories.", href: "#selected-work", link: "See selected work" },
-          { name: "DomainTools / domain intelligence", match: /domaintools|domain intelligence|domain reputation/i, evidence: "Enrichment tooling in the Splunk SOAR playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
-          { name: "Farsight DNSDB / passive DNS", match: /farsight|dnsdb|passive dns/i, evidence: "Passive DNS enrichment in the Splunk SOAR playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
-          { name: "PhishLabs / phishing takedown", match: /phishlabs|phishing takedown/i, evidence: "Phishing intel and takedown tooling in the playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
-          { name: "DFIR-IRIS / incident case management", match: /dfir[-\s]?iris|case management/i, evidence: "Case tooling in the Splunk SOAR playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
-          { name: "Wazuh", match: /wazuh/i, evidence: "File integrity monitoring configuration, public on GitHub.", href: "https://github.com/fahimnafis2025/Wazuh-FIM-Config", link: "Open the Wazuh repo" },
-          { name: "Defender XDR", match: /defender|\bxdr\b/i, evidence: "Listed in the SOC and SOAR evidence alongside Splunk, Sentinel, and Wazuh.", href: "#evidence", link: "See evidence" },
-          { name: "Incident response", match: /incident (response|handling|escalation|management)/i, evidence: "Alert triage, incident response, log analysis, and detection engineering in the evidence section.", href: "#evidence", link: "See evidence" },
-          { name: "Alert triage", match: /triage|alert investigation|investigat\w+ (security )?alerts|monitor\w* (security )?alerts/i, evidence: "Daily alert triage at Aspire, plus automated Level-1 triage for first-pass enrichment.", href: "#experience", link: "See experience" },
-          { name: "Phishing analysis", match: /phishing/i, evidence: "Live 27-step phishing pipeline: sender IP from the Received chain, attachment hashes, enrichment, deterministic scoring.", href: "#selected-work", link: "See selected work" },
-          { name: "Email security", match: /email security|\bspf\b|\bdkim\b|\bdmarc\b|email gateway/i, evidence: "SPF, DKIM, and DMARC checked in Python inside the live Inbox Email Triage pipeline.", href: "#selected-work", link: "See selected work" },
-          { name: "MITRE ATT&CK", match: /mitre|att&ck|attck/i, evidence: "MITRE ATT&CK mapping listed under detection and response evidence.", href: "#evidence", link: "See evidence" },
-          { name: "Python", match: /python/i, evidence: "Parsers, scoring engines, and FastAPI services; the triage scoring engine is Python.", href: "#toolbox", link: "See the toolbox" },
-          { name: "PowerShell", match: /powershell/i, evidence: "Windows administration and triage scripts in the scripting toolbox.", href: "#toolbox", link: "See the toolbox" },
-          { name: "Bash / shell scripting", match: /\bbash\b|(^|[^a-z])shell scripting/i, evidence: "Linux automation and CTF workflow glue.", href: "#toolbox", link: "See the toolbox" },
-          { name: "Linux", match: /linux|ubuntu|rhel|centos|debian/i, evidence: "Linux automation, CTF workflow, and blue-team labs.", href: "#toolbox", link: "See the toolbox" },
-          { name: "Wireshark / packet analysis", match: /wireshark|packet capture|\bpcap\b|tshark/i, evidence: "Packet capture analysis and stream following; tshark for traffic verification after changes.", href: "#toolbox", link: "See the toolbox" },
-          { name: "Forensics / file analysis", match: /forensic|ftk|autopsy|ghidra|disk imaging|malware analysis|reverse engineering/i, evidence: "FTK Imager, Autopsy, Wireshark, Ghidra, and the What_File static triage workbench.", href: "https://github.com/fahimnafis2025/what_file", link: "Open the What_File repo" },
-          { name: "Nmap", match: /nmap/i, evidence: "Service and port discovery, plus NetRecon inventory tooling built on Nmap and Naabu.", href: "https://github.com/fahimnafis2025/NetRecon", link: "Open the NetRecon repo" },
-          { name: "Burp Suite", match: /burp/i, evidence: "Intercepting proxy, request tampering, and repeater work in the web exploitation toolbox.", href: "#toolbox", link: "See the toolbox" },
-          { name: "Microsoft Azure", match: /azure/i, evidence: "Sentinel, Logic Apps, ARM templates, and Data Collection Rules in a live Azure honeypot.", href: "https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot", link: "Open the honeypot repo" },
-          { name: "AWS", match: /\baws\b|amazon web services/i, evidence: "S3 security and EC2, with a public AWS S3 insecurity scanner.", href: "https://github.com/fahimnafis2025/AWS-S3-Insecurity-Scanner", link: "Open the AWS scanner repo" },
-          { name: "Microsoft Entra ID", match: /entra|azure active directory|\bazure ad\b/i, evidence: "Entra ID and Microsoft 365 identity, security, and compliance in the cloud toolbox.", href: "#toolbox", link: "See the toolbox" },
-          { name: "IAM / RBAC", match: /\biam\b|rbac|identity and access|access controls?|least privilege/i, evidence: "Supervised a 40-member team administering IAM/RBAC access controls and least-privilege practices.", href: "#experience", link: "See experience" },
-          { name: "Cisco / networking", match: /cisco|tcp\/ip|routing and switching|network engineering|network hardening|\bacls?\b/i, evidence: "Provisioned and hardened Cisco infrastructure for three banking clients: ACLs, port security, secure routing.", href: "#experience", link: "See experience" },
-          { name: "Machine learning / PyTorch", match: /pytorch|tensorflow|machine learning|deep learning|neural network|scikit/i, evidence: "Siamese neural networks in PyTorch and TensorFlow for zero-day detection, published at IEEE WF-PST 2025.", href: "#publications", link: "See publications" },
-          { name: "Research / publications", match: /peer[-\s]reviewed|publications?|published research|research papers?/i, evidence: "Lead researcher and first author on two peer-reviewed papers, Procedia Computer Science 2026 and IEEE WF-PST 2025.", href: "#publications", link: "See publications" },
-          { name: "SC-900", match: /sc[-\s]?900/i, evidence: "Microsoft Security, Compliance, and Identity Fundamentals, held. SC-100 in progress.", href: "#experience", link: "See certifications" },
-          { name: "Tines certifications", match: /tines (core|advanced|certif\w*)/i, evidence: "Tines Core and Tines Advanced, both earned.", href: "#experience", link: "See certifications" },
-          { name: "CTF / NCL", match: /\bctf\b|capture the flag|national cyber league|\bncl\b|hack the box|tryhackme/i, evidence: "National Cyber League Spring 2025, all four events; Hack The Box and blue-team labs.", href: "#evidence", link: "See evidence" },
-          { name: "Team leadership / management", match: /team (lead|leadership|management)|lead(ing)? (a |the |an )?team|manag\w+ (a |the |an )?team|people management|supervis\w+ (a |the )?team/i, evidence: "Managed the AI team at Aspire delivering client CRM projects, AI video generation, and a phishing campaign platform; earlier supervised a 40-member team.", href: "#experience", link: "See experience" },
-          { name: "Phishing simulation campaigns", match: /phishing simulation|phishing campaign|simulated phishing|security awareness (training|campaign|program)/i, evidence: "Managed the team that built a phishing campaign platform for client security awareness at Aspire.", href: "#professional-posts", link: "Read the AI team post" },
-          { name: "CRM", match: /\bcrm\b|customer relationship management/i, evidence: "Managed the AI team delivering client CRM projects at Aspire.", href: "#experience", link: "See experience" },
-          { name: "AI product delivery", match: /generative ai|\bgenai\b|ai (product|feature|delivery|solution|video|generation)|llm (application|product|integration)/i, evidence: "Managed the AI team at Aspire shipping client AI video generation and CRM projects.", href: "#professional-posts", link: "Read the AI team post" }
-        ];
-
-        var MISSING = [
-          { name: "Kubernetes", match: /kubernet|\bk8s\b/i },
-          { name: "Terraform", match: /terraform/i },
-          { name: "Docker / container security", match: /docker|container security/i },
-          { name: "Ansible", match: /ansible/i },
-          { name: "CI/CD pipelines", match: /ci\/cd|jenkins|gitlab ci|github actions/i },
-          { name: "Google Cloud / GCP", match: /google cloud|\bgcp\b/i },
-          { name: "IBM QRadar", match: /qradar/i },
-          { name: "Google Chronicle / SecOps", match: /chronicle|google secops/i },
-          { name: "LogRhythm", match: /logrhythm/i },
-          { name: "ArcSight", match: /arcsight/i },
-          { name: "Elastic Security / ELK", match: /elastic security|\belk\b|elasticsearch/i },
-          { name: "Sumo Logic", match: /sumo logic/i },
-          { name: "CrowdStrike", match: /crowdstrike/i },
-          { name: "SentinelOne", match: /sentinelone/i },
-          { name: "Carbon Black", match: /carbon black/i },
-          { name: "Tanium", match: /tanium/i },
-          { name: "Cortex XSOAR", match: /xsoar|demisto/i },
-          { name: "Swimlane", match: /swimlane/i },
-          { name: "Qualys", match: /qualys/i },
-          { name: "Tenable / Nessus", match: /tenable|nessus/i },
-          { name: "Rapid7", match: /rapid7/i },
-          { name: "Palo Alto Networks", match: /palo alto|pan-os/i },
-          { name: "Fortinet / FortiGate", match: /fortinet|fortigate/i },
-          { name: "Check Point", match: /check ?point (firewall|security)/i },
-          { name: "Okta", match: /okta/i },
-          { name: "CyberArk / PAM", match: /cyberark|privileged access management/i },
-          { name: "ServiceNow", match: /servicenow/i },
-          { name: "Active Directory (on-premises)", match: /active directory/i, strip: /azure active directory/gi, note: "Entra ID is in evidence. On-premises AD is not listed." },
-          { name: "CompTIA Security+", match: /security\+/i, note: "Not held. SC-900 and Tines Core and Advanced are." },
-          { name: "CompTIA CySA+", match: /cysa\+/i },
-          { name: "CISSP", match: /cissp/i },
-          { name: "CEH", match: /\bceh\b|certified ethical hacker/i },
-          { name: "GIAC certifications (GCIH, GCIA, GSEC)", match: /gcih|gcia|gsec|gced|gcfe|giac/i },
-          { name: "OSCP", match: /oscp/i },
-          { name: "Compliance frameworks (ISO 27001, SOC 2, NIST, HIPAA)", match: /iso ?27001|soc ?2|hipaa|pci[-\s]?dss|fedramp|\bnist\b|gdpr/i, note: "No framework audit evidence listed on this page." },
-          { name: "Threat hunting", match: /threat hunting/i },
-          { name: "Vulnerability management", match: /vulnerability management|vulnerability scanning/i },
-          { name: "Data loss prevention (DLP)", match: /\bdlp\b|data loss prevention/i }
-        ];
-
-        var SAMPLE = [
-          "Security Operations Center (SOC) Analyst",
-          "",
-          "We are hiring a SOC analyst to monitor, triage, and escalate security alerts across client environments. You will investigate phishing reports, support incident response, and help tune detections so analysts see signal, not noise.",
-          "",
-          "Requirements:",
-          "- Hands-on experience with Splunk SPL and Microsoft Sentinel KQL in a SIEM environment",
-          "- SOAR automation experience, Tines preferred",
-          "- Phishing analysis and email security investigations, including SPF, DKIM, and DMARC checks",
-          "- Incident response support and MITRE ATT&CK mapping",
-          "- Python and PowerShell scripting for enrichment and automation",
-          "- Packet analysis with Wireshark and network troubleshooting",
-          "- Microsoft Azure and Entra ID familiarity, IAM and RBAC concepts",
-          "- CompTIA Security+ certification",
-          "- Experience with CrowdStrike EDR and Terraform is a plus",
-          "- Strong documentation and communication skills"
-        ].join("\n");
-
-        function el(tag, className, text) {
-          var node = document.createElement(tag);
-          if (className) node.className = className;
-          if (text) node.textContent = text;
-          return node;
-        }
-
-        function placeholder(message) {
-          results.innerHTML = "";
-          results.appendChild(el("p", "fit-placeholder", message));
-        }
-
-        function check() {
-          var raw = input.value || "";
-          if (!raw.trim()) {
-            placeholder("> Nothing to check yet. Paste a job description above, or try the sample posting, and I will match it against the evidence on this page.");
-            input.focus();
-            return;
-          }
-          var text = raw.replace(/[\u2013\u2014]/g, "-").replace(/\u00a0/g, " ");
-          var matched = MATCHED.filter(function (entry) { return entry.match.test(text); });
-          var missing = MISSING.filter(function (entry) {
-            var haystack = entry.strip ? text.replace(entry.strip, " ") : text;
-            return entry.match.test(haystack);
-          });
-          var total = matched.length + missing.length;
-          if (!total) {
-            placeholder("> No recognized security requirements found in that text yet. Try pasting the full posting, including the requirements list, and run the check again.");
-            return;
-          }
-          var percent = Math.round((matched.length / total) * 100);
-          var color = percent >= 70 ? "#7ee787" : (percent >= 40 ? "#f5b544" : "#f85149");
-
-          results.innerHTML = "";
-          var scoreRow = el("div", "fit-score-row");
-          var score = el("span", "fit-score", percent + "%");
-          score.style.color = color;
-          scoreRow.appendChild(score);
-          scoreRow.appendChild(el("p", "fit-summary", "Matched " + matched.length + " of " + total + " recognized requirements in this posting."));
-          results.appendChild(scoreRow);
-
-          var bar = el("div", "fit-bar");
-          bar.setAttribute("role", "img");
-          bar.setAttribute("aria-label", "Match score " + percent + " percent");
-          var fill = el("span");
-          fill.style.width = percent + "%";
-          fill.style.background = color;
-          bar.appendChild(fill);
-          results.appendChild(bar);
-          results.appendChild(el("p", "fit-note", "Keyword check against the evidence on this page. It reads the posting literally, not between the lines."));
-
-          var lists = el("div", "fit-lists");
-
-          var matchedBox = el("div", "fit-list-box");
-          matchedBox.appendChild(el("h3", "matched", "Matched, with evidence"));
-          if (matched.length) {
-            var matchedList = el("ul", "fit-items");
-            matched.forEach(function (entry) {
-              var item = el("li", "fit-item");
-              item.appendChild(el("span", "fit-item-name", entry.name));
-              item.appendChild(el("span", "fit-item-evidence", entry.evidence));
-              var link = el("a", "fit-item-link", entry.link + (entry.href.charAt(0) === "#" ? " →" : " ↗"));
-              link.href = entry.href;
-              if (entry.href.charAt(0) === "#") {
-                link.setAttribute("data-fit-target", entry.href.slice(1));
-              } else {
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-              }
-              item.appendChild(link);
-              matchedList.appendChild(item);
-            });
-            matchedBox.appendChild(matchedList);
-          } else {
-            matchedBox.appendChild(el("p", "fit-none", "No matched requirements recognized in this posting."));
-          }
-          lists.appendChild(matchedBox);
-
-          var missingBox = el("div", "fit-list-box");
-          missingBox.appendChild(el("h3", "missing", "Not in evidence yet"));
-          missingBox.appendChild(el("p", "fit-list-sub", "Recognized in the posting, with no matching evidence on this page yet."));
-          if (missing.length) {
-            var missingList = el("ul", "fit-items");
-            missing.forEach(function (entry) {
-              var item = el("li", "fit-item missing-item");
-              item.appendChild(el("span", "fit-item-name", entry.name));
-              if (entry.note) item.appendChild(el("span", "fit-item-evidence", entry.note));
-              missingList.appendChild(item);
-            });
-            missingBox.appendChild(missingList);
-          } else {
-            missingBox.appendChild(el("p", "fit-none", "Nothing recognized is missing. Every requirement this checker knows how to spot has evidence above."));
-          }
-          lists.appendChild(missingBox);
-          results.appendChild(lists);
-        }
-
-        runButton.addEventListener("click", check);
-        sampleButton.addEventListener("click", function () {
-          input.value = SAMPLE;
-          input.focus();
-          placeholder("> Sample posting loaded. Hit Check fit to run it against the evidence.");
-        });
-        input.addEventListener("keydown", function (event) {
-          if ((event.ctrlKey || event.metaKey) && event.key === "Enter") check();
-        });
-        results.addEventListener("click", function (event) {
-          var link = event.target.closest ? event.target.closest("[data-fit-target]") : null;
-          if (!link) return;
-          var target = document.getElementById(link.getAttribute("data-fit-target"));
-          if (!target) return;
-          event.preventDefault();
-          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
         });
       })();
 
