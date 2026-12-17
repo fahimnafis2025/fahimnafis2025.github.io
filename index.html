@@ -1136,7 +1136,7 @@
           <div class="now-side">
             <p class="now-status" style="margin:0"><span class="now-dot" aria-hidden="true"></span>Working the SOC queue</p>
             <div class="now-chips" aria-label="Current stack">
-              <span>Splunk</span><span>Cribl</span><span>Tines</span><span>Python</span><span>DomainTools</span><span>Farsight DNSDB</span><span>PhishLabs</span><span>DFIR-IRIS</span>
+              <span>Splunk</span><span>Tines</span><span>Python</span><span>DomainTools</span><span>Farsight DNSDB</span><span>PhishLabs</span><span>DFIR-IRIS</span>
             </div>
           </div>
         </div>
@@ -1481,8 +1481,9 @@
               <p class="role-org">Aspire Tech Services and Solutions Corp, New York</p>
               <ul>
                 <li>Currently working on a Bank of America SOAR migration: detections and response playbooks moved with the evidence trail intact.</li>
-                <li>Monitor, triage, and escalate security alerts in Splunk and Cribl across client environments, with documented incidents and remediation.</li>
+                <li>Monitor, triage, and escalate security alerts in the Splunk alert queue across client environments, with documented incidents and remediation.</li>
                 <li>Built Inbox Email Triage, the live 27-step Tines phishing pipeline, and automated Level-1 triage for first-pass enrichment.</li>
+                <li>Managed the AI team delivering client CRM projects, AI video generation, and a phishing campaign platform for security awareness.</li>
               </ul>
             </article>
 
@@ -1605,7 +1606,7 @@
             <article class="evidence-card reveal">
               <p class="evidence-label">[ SOC + SOAR ]</p>
               <h3>SOC and SOAR</h3>
-              <p>Splunk SPL, Microsoft Sentinel KQL, Wazuh, Cribl, Defender XDR. Playbooks in Tines, n8n, and Azure Logic Apps.</p>
+              <p>Splunk SPL, Microsoft Sentinel KQL, Wazuh, Defender XDR. Playbooks in Tines, n8n, and Azure Logic Apps.</p>
               <div class="evidence-chips">
                 <span>live: Inbox Email Triage</span>
                 <a href="https://github.com/fahimnafis2025/soc-automation-splunk-dfriris" target="_blank" rel="noopener noreferrer">SOAR pipeline repo ↗</a>
@@ -2416,6 +2417,14 @@
         },
         {
           side: "professional",
+          date: "2026-12-16",
+          category: "Daily work",
+          title: "Leading the AI team at Aspire",
+          body: "Alongside the SOC queue, I managed the AI team at Aspire. The team shipped client work across three lanes: CRM projects, AI video generation, and a phishing campaign platform for client security awareness. Running that team taught me the other side of security work: building the simulations that test people, and shipping AI features clients actually use. Defense gets sharper when you have built the offense side yourself, under authorization, for training.",
+          pinned: false
+        },
+        {
+          side: "professional",
           date: "2026-12-15",
           category: "Daily work",
           title: "Evidence over adjectives",
@@ -2883,14 +2892,13 @@
           { name: "SIEM", match: /\bsiem\b/i, evidence: "Splunk, Microsoft Sentinel, and Wazuh in daily use and in labs.", href: "#evidence", link: "See evidence" },
           { name: "Splunk / SPL", match: /splunk|\bspl\b/i, evidence: "Detection searches and correlation in Splunk SPL; daily alert triage at Aspire.", href: "#toolbox", link: "See the toolbox" },
           { name: "Microsoft Sentinel / KQL", match: /sentinel(?!one)|\bkql\b/i, evidence: "Azure Sentinel honeypot with custom KQL detections built from real brute-force captures.", href: "https://github.com/fahimnafis2025/Sentinel-SIEM-SOAR-Honeypot", link: "Open the honeypot repo" },
-          { name: "Cribl", match: /cribl/i, evidence: "Monitors, triages, and escalates security alerts in Splunk and Cribl at Aspire.", href: "#experience", link: "See experience" },
           { name: "Tines / SOAR", match: /tines|\bsoar\b|security orchestration/i, evidence: "Built the live 27-step Inbox Email Triage pipeline in Tines; now migrating Splunk SOAR playbooks to Tines stories.", href: "#selected-work", link: "See selected work" },
           { name: "DomainTools / domain intelligence", match: /domaintools|domain intelligence|domain reputation/i, evidence: "Enrichment tooling in the Splunk SOAR playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
           { name: "Farsight DNSDB / passive DNS", match: /farsight|dnsdb|passive dns/i, evidence: "Passive DNS enrichment in the Splunk SOAR playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
           { name: "PhishLabs / phishing takedown", match: /phishlabs|phishing takedown/i, evidence: "Phishing intel and takedown tooling in the playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
           { name: "DFIR-IRIS / incident case management", match: /dfir[-\s]?iris|case management/i, evidence: "Case tooling in the Splunk SOAR playbooks being migrated to Tines at Aspire.", href: "#professional-posts", link: "Read the lift-and-shift post" },
           { name: "Wazuh", match: /wazuh/i, evidence: "File integrity monitoring configuration, public on GitHub.", href: "https://github.com/fahimnafis2025/Wazuh-FIM-Config", link: "Open the Wazuh repo" },
-          { name: "Defender XDR", match: /defender|\bxdr\b/i, evidence: "Listed in the SOC and SOAR evidence alongside Splunk, Sentinel, Wazuh, and Cribl.", href: "#evidence", link: "See evidence" },
+          { name: "Defender XDR", match: /defender|\bxdr\b/i, evidence: "Listed in the SOC and SOAR evidence alongside Splunk, Sentinel, and Wazuh.", href: "#evidence", link: "See evidence" },
           { name: "Incident response", match: /incident (response|handling|escalation|management)/i, evidence: "Alert triage, incident response, log analysis, and detection engineering in the evidence section.", href: "#evidence", link: "See evidence" },
           { name: "Alert triage", match: /triage|alert investigation|investigat\w+ (security )?alerts|monitor\w* (security )?alerts/i, evidence: "Daily alert triage at Aspire, plus automated Level-1 triage for first-pass enrichment.", href: "#experience", link: "See experience" },
           { name: "Phishing analysis", match: /phishing/i, evidence: "Live 27-step phishing pipeline: sender IP from the Received chain, attachment hashes, enrichment, deterministic scoring.", href: "#selected-work", link: "See selected work" },
@@ -2913,7 +2921,11 @@
           { name: "Research / publications", match: /peer[-\s]reviewed|publications?|published research|research papers?/i, evidence: "Lead researcher and first author on two peer-reviewed papers, Procedia Computer Science 2026 and IEEE WF-PST 2025.", href: "#publications", link: "See publications" },
           { name: "SC-900", match: /sc[-\s]?900/i, evidence: "Microsoft Security, Compliance, and Identity Fundamentals, held. SC-100 in progress.", href: "#experience", link: "See certifications" },
           { name: "Tines certifications", match: /tines (core|advanced|certif\w*)/i, evidence: "Tines Core and Tines Advanced, both earned.", href: "#experience", link: "See certifications" },
-          { name: "CTF / NCL", match: /\bctf\b|capture the flag|national cyber league|\bncl\b|hack the box|tryhackme/i, evidence: "National Cyber League Spring 2025, all four events; Hack The Box and blue-team labs.", href: "#evidence", link: "See evidence" }
+          { name: "CTF / NCL", match: /\bctf\b|capture the flag|national cyber league|\bncl\b|hack the box|tryhackme/i, evidence: "National Cyber League Spring 2025, all four events; Hack The Box and blue-team labs.", href: "#evidence", link: "See evidence" },
+          { name: "Team leadership / management", match: /team (lead|leadership|management)|lead(ing)? (a |the |an )?team|manag\w+ (a |the |an )?team|people management|supervis\w+ (a |the )?team/i, evidence: "Managed the AI team at Aspire delivering client CRM projects, AI video generation, and a phishing campaign platform; earlier supervised a 40-member team.", href: "#experience", link: "See experience" },
+          { name: "Phishing simulation campaigns", match: /phishing simulation|phishing campaign|simulated phishing|security awareness (training|campaign|program)/i, evidence: "Managed the team that built a phishing campaign platform for client security awareness at Aspire.", href: "#professional-posts", link: "Read the AI team post" },
+          { name: "CRM", match: /\bcrm\b|customer relationship management/i, evidence: "Managed the AI team delivering client CRM projects at Aspire.", href: "#experience", link: "See experience" },
+          { name: "AI product delivery", match: /generative ai|\bgenai\b|ai (product|feature|delivery|solution|video|generation)|llm (application|product|integration)/i, evidence: "Managed the AI team at Aspire shipping client AI video generation and CRM projects.", href: "#professional-posts", link: "Read the AI team post" }
         ];
 
         var MISSING = [
