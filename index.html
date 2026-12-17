@@ -988,6 +988,117 @@
       .impact-number{font-size:42px}
       .impact-caption{font-size:14px}
     }
+    /* Nervous system: living tool network */
+    #nervous-system{scroll-margin-top:calc(var(--nav-height) + 12px)}
+    .nervous-panel{
+      overflow:hidden;background:rgba(255,255,255,.94);
+      border:1px solid var(--line-light);border-radius:28px;
+      box-shadow:0 24px 60px rgba(0,60,120,.07);
+    }
+    .nervous-bar{
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;
+      padding:15px 22px;border-bottom:1px solid var(--line-light);background:rgba(251,251,253,.9);
+      font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.03em;color:#424245;
+    }
+    .nervous-bar .live{color:#137333}
+    .nervous-bar .live::before{
+      content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;
+      background:#1a9e4b;box-shadow:0 0 0 4px rgba(26,158,75,.16);vertical-align:1px;
+    }
+    .nervous-bar .counts{color:var(--muted-light)}
+    .nervous-stage{
+      position:relative;aspect-ratio:3/2;
+      background-color:#fff;
+      background-image:linear-gradient(rgba(0,113,227,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,113,227,.05) 1px,transparent 1px);
+      background-size:36px 36px;
+    }
+    .nervous-stage svg{display:block;width:100%;height:100%}
+    .ns-ring-guide{fill:none;stroke:#c7ddf7;stroke-width:1.2;stroke-dasharray:3 7;opacity:.75}
+    .ns-cross{stroke:rgba(0,113,227,.13);stroke-width:1;stroke-dasharray:2 6}
+    .ns-synapse{fill:#7fb3e8;opacity:.4}
+    .ns-line{stroke:#b9cfe8;stroke-width:1.4;opacity:.6;transition:opacity .25s ease}
+    .ns-line-hub{stroke-width:2;opacity:.75}
+    .ns-line.is-active{stroke:var(--c,#0071e3);stroke-width:3;opacity:1}
+    .ns-hub-dot{fill:var(--c,#0071e3);stroke:#fff;stroke-width:2}
+    .ns-hub-label{
+      font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.14em;
+      fill:var(--c,#0071e3);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;
+    }
+    .ns-node{cursor:pointer;transition:opacity .25s ease}
+    .ns-node .ns-hit{fill:transparent}
+    .ns-node .ns-focus-ring{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:3 4;opacity:0;transition:opacity .2s ease}
+    .ns-node.is-active .ns-focus-ring,.ns-node:focus-visible .ns-focus-ring{opacity:1}
+    .ns-node:focus{outline:none}
+    .ns-dot{
+      fill:#fff;stroke:var(--c,#0071e3);stroke-width:2.6;
+      transform-box:fill-box;transform-origin:center;
+      animation:ns-breathe 3.8s ease-in-out infinite;
+    }
+    .ns-core-dot{fill:var(--c,#0071e3);pointer-events:none}
+    .ns-node.is-active .ns-dot{animation:none;transform:scale(1.4);fill:var(--c,#0071e3)}
+    .ns-node.is-active .ns-core-dot{fill:#fff}
+    @keyframes ns-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+    .ns-label{
+      font-family:var(--mono);font-size:13.5px;font-weight:650;fill:#1d1d1f;
+      paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none;
+    }
+    .ns-node.is-active .ns-label{fill:var(--blue-dark);font-weight:800}
+    .ns-pulse{pointer-events:none}
+    .is-dim{opacity:.14!important}
+    .ns-core-glow{fill:rgba(0,113,227,.14)}
+    .ns-core-ring{
+      fill:none;stroke:rgba(0,113,227,.55);stroke-width:1.6;
+      transform-box:fill-box;transform-origin:center;
+      animation:ns-ping 3.2s ease-out infinite;
+    }
+    .ns-core-ring.ring-2{animation-delay:1.6s}
+    @keyframes ns-ping{0%{transform:scale(1);opacity:.65}75%{transform:scale(1.95);opacity:0}100%{transform:scale(1.95);opacity:0}}
+    .ns-core-body{fill:#0d1117;stroke:var(--blue);stroke-width:2.4}
+    .ns-core-arc{fill:none;stroke:rgba(121,192,255,.4);stroke-width:1.6;stroke-linecap:round}
+    .ns-core-name{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.1em;fill:#fff}
+    .ns-core-sub{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.34em;fill:#7ee787}
+    .nervous-tooltip{
+      position:absolute;z-index:5;width:min(252px,72vw);padding:14px 16px;border-radius:14px;
+      background:#0d1117;color:#e6edf3;border:1px solid #21262d;
+      box-shadow:0 18px 44px rgba(13,17,23,.28);pointer-events:none;
+      transform:translate(-50%,calc(-100% - 20px));
+    }
+    .nervous-tooltip.below{transform:translate(-50%,20px)}
+    .nervous-tooltip[hidden]{display:none}
+    .nervous-tooltip .tip-cluster{
+      margin:0 0 5px;font-family:var(--mono);font-size:10.5px;font-weight:800;
+      letter-spacing:.12em;text-transform:uppercase;color:#79c0ff;
+    }
+    .nervous-tooltip .tip-name{margin:0 0 5px;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#fff}
+    .nervous-tooltip .tip-evidence{margin:0;font-size:14px;line-height:1.45;color:#c9d4e0}
+    .nervous-tooltip .tip-hint{margin:9px 0 0;font-family:var(--mono);font-size:11px;font-weight:700;color:#7ee787}
+    .nervous-legend{
+      display:flex;flex-wrap:wrap;gap:8px;padding:18px 22px 6px;border-top:1px solid var(--line-light);
+    }
+    .nervous-legend button{
+      display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;
+      border:1px solid var(--line-light);border-radius:999px;background:#fff;color:#424245;
+      font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.02em;
+      transition:border-color .2s ease,background-color .2s ease;
+    }
+    .nervous-legend button:hover,.nervous-legend button[aria-pressed="true"]{border-color:#8e8e96;background:var(--paper)}
+    .nervous-legend .legend-dot{width:9px;height:9px;border-radius:50%;background:var(--c,#0071e3);flex:0 0 auto}
+    .nervous-hint{
+      margin:0;padding:10px 22px 20px;color:var(--muted-light);
+      font-family:var(--mono);font-size:12.5px;font-weight:600;line-height:1.6;
+    }
+    .nervous-hint .prompt{color:var(--blue);font-weight:800}
+    @media (max-width:680px){
+      .nervous-stage{aspect-ratio:600/1240}
+      .ns-label{font-size:18.5px;stroke-width:5px}
+      .ns-hub-label{font-size:16.5px;stroke-width:5px}
+      .ns-core-name{font-size:20px}
+      .ns-core-sub{font-size:14px}
+      .nervous-bar{padding:13px 16px;font-size:11.5px}
+      .nervous-legend{padding:16px 16px 4px}
+      .nervous-hint{padding:10px 16px 18px}
+      .nervous-tooltip{width:min(216px,74vw);padding:12px 14px}
+    }
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       *,*::before,*::after{transition:none!important;animation:none!important}
@@ -1388,6 +1499,34 @@
                 <p class="file-sub">The chain behind <a href="https://github.com/fahimnafis2025/what_file" target="_blank" rel="noopener noreferrer">What_File ↗</a>, my offline file triage workbench.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="nervous-system">
+        <div class="wrap">
+          <div class="section-heading reveal">
+            <p class="eyebrow blue">// nervous_system</p>
+            <h2>One brain, every<br />tool wired in.</h2>
+            <p>Every tool I have used in anger, wired back to one operator. Signals run out to the stack and evidence runs back in. Hover or tap a node to see where it earned its place.</p>
+          </div>
+
+          <div class="nervous-panel reveal">
+            <div class="nervous-bar">
+              <span><span class="live">signals live</span> nervous_system --all-clusters</span>
+              <span class="counts">36 tools · 7 clusters · 1 operator</span>
+            </div>
+            <div class="nervous-stage" id="nervous-stage">
+              <svg id="nervous-svg" role="group" aria-label="Animated network map of Fahim's security tools in seven clusters around a central FAHIM SOC core. Each tool node can be focused to read its evidence and activated to jump to the toolbox or evidence section."></svg>
+              <div class="nervous-tooltip" id="nervous-tooltip" hidden aria-live="polite">
+                <p class="tip-cluster" id="nervous-tip-cluster"></p>
+                <p class="tip-name" id="nervous-tip-name"></p>
+                <p class="tip-evidence" id="nervous-tip-evidence"></p>
+                <p class="tip-hint" id="nervous-tip-hint"></p>
+              </div>
+            </div>
+            <div class="nervous-legend" id="nervous-legend" role="group" aria-label="Highlight a tool cluster"></div>
+            <p class="nervous-hint"><span class="prompt">&gt;</span> hover or tap a node for its evidence · click it to jump to the toolbox or evidence section · legend isolates a cluster</p>
           </div>
         </div>
       </div>
@@ -2801,6 +2940,469 @@
           el.textContent = "0" + (el.getAttribute("data-suffix") || "");
           observer.observe(el);
         });
+      })();
+
+      /* Nervous system: living tool network */
+      (function initNervousSystem() {
+        var stage = document.getElementById("nervous-stage");
+        var svg = document.getElementById("nervous-svg");
+        var tooltip = document.getElementById("nervous-tooltip");
+        var legend = document.getElementById("nervous-legend");
+        if (!stage || !svg || !tooltip || !legend) return;
+        var NS = "http://www.w3.org/2000/svg";
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var mobileQuery = window.matchMedia ? window.matchMedia("(max-width: 680px)") : null;
+
+        /* tools: [full name, desktop label, mobile label, evidence, jump target] */
+        var CLUSTERS = [
+          { id: "siem", label: "SIEM + SOAR", name: "SIEM and SOAR", color: "#0071e3", angleD: -90, angleM: -42, tools: [
+            ["Splunk (SPL)", "Splunk (SPL)", "Splunk", "Daily SOC queue, correlation rules and detection searches in SPL.", "evidence"],
+            ["Microsoft Sentinel (KQL)", "Sentinel (KQL)", "Sentinel", "Live Azure honeypot with custom KQL detections.", "evidence"],
+            ["Tines", "Tines", "Tines", "27-step Inbox Email Triage story, live in production.", "evidence"],
+            ["Wazuh", "Wazuh", "Wazuh", "File integrity monitoring in the SOC stack.", "evidence"],
+            ["Microsoft Defender XDR", "Defender XDR", "Defender", "Endpoint detection in the Microsoft security stack.", "evidence"]
+          ]},
+          { id: "ioc", label: "IOC ENRICHMENT", labelM: "IOC", name: "IOC enrichment", color: "#0090c1", angleD: -36, angleM: 6, tools: [
+            ["VirusTotal", "VirusTotal", "VirusTotal", "Enrichment in the phishing triage pipeline.", "evidence"],
+            ["AbuseIPDB", "AbuseIPDB", "AbuseIPDB", "IP reputation checks inside the email triage scoring.", "evidence"],
+            ["AlienVault OTX", "AlienVault OTX", "OTX", "Threat intel lookups feeding the triage verdict.", "evidence"],
+            ["urlscan.io", "urlscan.io", "urlscan", "URL checks on links pulled out of incoming mail.", "evidence"],
+            ["DomainTools", "DomainTools", "DomainTools", "Domain intel for protection and takedown playbooks.", "evidence"],
+            ["Farsight DNSDB", "Farsight", "Farsight", "Passive DNS in the domain protection workflow.", "evidence"],
+            ["PhishLabs", "PhishLabs", "PhishLabs", "Takedown workflow in the domain protection stack.", "evidence"]
+          ]},
+          { id: "forensics", label: "FORENSICS", name: "Forensics", color: "#6558b8", angleD: 18, angleM: 56, tools: [
+            ["Wireshark", "Wireshark", "Wireshark", "Packet analysis, NCL forensics at 545 points.", "toolbox"],
+            ["FTK Imager", "FTK Imager", "FTK", "Disk imaging and artifact extraction.", "toolbox"],
+            ["Autopsy", "Autopsy", "Autopsy", "Timeline and file system forensics.", "toolbox"],
+            ["Ghidra", "Ghidra", "Ghidra", "Reverse engineering binaries in the lab.", "toolbox"],
+            ["YARA", "YARA", "YARA", "Signature scanning inside What_File triage.", "toolbox"],
+            ["ClamAV", "ClamAV", "ClamAV", "Malware signature checks in the file triage chain.", "toolbox"]
+          ]},
+          { id: "recon", label: "RECON + WEB", labelM: "RECON", name: "Recon and web", color: "#c2610a", angleD: 72, angleM: -158, tools: [
+            ["Nmap", "Nmap", "Nmap", "Service and port discovery, scripted scans.", "toolbox"],
+            ["Naabu", "Naabu", "Naabu", "Fast port enumeration feeding NetRecon inventories.", "toolbox"],
+            ["Burp Suite", "Burp Suite", "Burp", "Intercepting proxy work, NCL web exploitation at 100%.", "toolbox"],
+            ["SQLMap", "SQLMap", "SQLMap", "Automated SQL injection detection and extraction.", "toolbox"],
+            ["ffuf", "ffuf", "ffuf", "Web fuzzing for hidden paths and parameters.", "toolbox"],
+            ["Gobuster", "Gobuster", "Gobuster", "Directory and DNS brute forcing.", "toolbox"],
+            ["John the Ripper", "John the Ripper", "John", "Password cracking, 100% accuracy in the NCL Team Game.", "evidence"],
+            ["Hashcat", "Hashcat", "Hashcat", "Hash cracking behind the same 100% NCL result.", "evidence"]
+          ]},
+          { id: "cloud", label: "CLOUD", name: "Cloud", color: "#0e8a5f", angleD: 126, angleM: 104, tools: [
+            ["Microsoft Azure", "Microsoft Azure", "Azure", "Sentinel honeypot, Logic Apps, ARM templates.", "toolbox"],
+            ["Microsoft Entra ID", "Entra ID", "Entra", "Identity and access security, SC-900 certified.", "toolbox"],
+            ["Microsoft 365", "Microsoft 365", "M365", "Identity, security, and compliance work.", "toolbox"],
+            ["AWS", "AWS", "AWS", "S3 insecurity scanner, public on GitHub.", "toolbox"]
+          ]},
+          { id: "scripting", label: "SCRIPTING", name: "Scripting", color: "#3a3a3c", angleD: 176, angleM: 150, tools: [
+            ["Python", "Python", "Python", "Parsers, scoring engines, FastAPI services.", "toolbox"],
+            ["PowerShell", "PowerShell", "PowerShell", "Windows administration and triage scripts.", "toolbox"],
+            ["Bash", "Bash", "Bash", "Linux automation and CTF workflow glue.", "toolbox"],
+            ["Git", "Git", "Git", "Version control across every public project.", "toolbox"]
+          ]},
+          { id: "case", label: "CASE + COMMS", name: "Case and comms", color: "#b04a7a", angleD: -146, angleM: -90, tools: [
+            ["DFIR-IRIS", "DFIR-IRIS", "DFIR-IRIS", "Case management in the SOAR migration stack.", "evidence"],
+            ["Slack", "Slack", "Slack", "Malicious verdicts routed to the alert channel.", "evidence"]
+          ]}
+        ];
+
+        var nodes = [];        /* {id, cluster, tool, x, y, hubX, hubY, group, line, hubLine, pulse, phase, period, inward} */
+        var hubEls = {};       /* cluster id -> {dot, label, line} */
+        var activeId = null;
+        var pinnedCluster = null;
+        var lastPointerType = "mouse";
+        var touchSelectedId = null;
+        var running = false;
+        var rafId = null;
+        var view = null;       /* current geometry */
+
+        function el(tag, attrs) {
+          var node = document.createElementNS(NS, tag);
+          for (var key in attrs) node.setAttribute(key, attrs[key]);
+          return node;
+        }
+        function polar(cx, cy, rx, ry, angleDeg, r) {
+          var rad = angleDeg * Math.PI / 180;
+          return { x: cx + Math.cos(rad) * rx * r, y: cy + Math.sin(rad) * ry * r, rad: rad };
+        }
+        function stepFor(count, mobile) {
+          if (mobile) return count >= 8 ? 7 : count >= 7 ? 7.5 : count >= 6 ? 8.5 : count >= 5 ? 10 : count >= 4 ? 11 : 12;
+          return count >= 7 ? 6.5 : count >= 5 ? 7.5 : 9;
+        }
+
+        function build() {
+          var mobile = !!(mobileQuery && mobileQuery.matches);
+          view = mobile
+            ? { w: 600, h: 1240, cx: 300, cy: 620, rx: 185, ry: 505, mobile: true, dotR: 9, hitR: 36, coreR: 52 }
+            : { w: 1200, h: 800, cx: 600, cy: 400, rx: 452, ry: 302, mobile: false, dotR: 6.5, hitR: 25, coreR: 42 };
+          svg.setAttribute("viewBox", "0 0 " + view.w + " " + view.h);
+          while (svg.firstChild) svg.removeChild(svg.firstChild);
+          nodes = [];
+          hubEls = {};
+
+          /* faint brain guides and synapse dust */
+          [1.1, 0.64].forEach(function (r) {
+            svg.appendChild(el("ellipse", {
+              "class": "ns-ring-guide", cx: view.cx, cy: view.cy,
+              rx: view.rx * r, ry: view.ry * r
+            }));
+          });
+          svg.appendChild(el("line", { "class": "ns-cross", x1: view.cx - view.rx * 1.14, y1: view.cy, x2: view.cx + view.rx * 1.14, y2: view.cy }));
+          svg.appendChild(el("line", { "class": "ns-cross", x1: view.cx, y1: view.cy - view.ry * 1.14, x2: view.cx, y2: view.cy + view.ry * 1.14 }));
+          var seed = 42;
+          function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+          for (var s = 0; s < 46; s++) {
+            var sa = rand() * Math.PI * 2, sr = 0.18 + rand() * 0.95;
+            var sp = polar(view.cx, view.cy, view.rx, view.ry, sa * 180 / Math.PI, sr);
+            svg.appendChild(el("circle", {
+              "class": "ns-synapse", cx: sp.x.toFixed(1), cy: sp.y.toFixed(1),
+              r: (1.2 + rand() * 1.6).toFixed(1), opacity: (0.18 + rand() * 0.35).toFixed(2)
+            }));
+          }
+
+          var linesLayer = el("g", {});
+          var pulsesLayer = el("g", {});
+          var nodesLayer = el("g", {});
+          svg.appendChild(linesLayer);
+          svg.appendChild(pulsesLayer);
+          svg.appendChild(nodesLayer);
+
+          CLUSTERS.forEach(function (cluster, ci) {
+            var centerAngle = view.mobile ? cluster.angleM : cluster.angleD;
+            var hub = polar(view.cx, view.cy, view.rx, view.ry, centerAngle, 0.4);
+            var hubLine = el("line", {
+              "class": "ns-line ns-line-hub", x1: view.cx, y1: view.cy, x2: hub.x, y2: hub.y
+            });
+            hubLine.style.setProperty("--c", cluster.color);
+            linesLayer.appendChild(hubLine);
+
+            var hubDot = el("circle", { "class": "ns-hub-dot", cx: hub.x, cy: hub.y, r: view.mobile ? 8 : 6 });
+            hubDot.style.setProperty("--c", cluster.color);
+            var labelPos = polar(view.cx, view.cy, view.rx, view.ry, centerAngle, view.mobile ? 0.44 : 0.6);
+            var hubLabel = el("text", {
+              "class": "ns-hub-label", x: labelPos.x, y: labelPos.y + (view.mobile ? 6 : 4),
+              "text-anchor": "middle"
+            });
+            hubLabel.style.setProperty("--c", cluster.color);
+            hubLabel.textContent = view.mobile && cluster.labelM ? cluster.labelM : cluster.label;
+            hubEls[cluster.id] = { dot: hubDot, label: hubLabel, line: hubLine };
+            nodesLayer.appendChild(hubDot);
+            nodesLayer.appendChild(hubLabel);
+
+            var count = cluster.tools.length;
+            var step = stepFor(count, view.mobile);
+            cluster.tools.forEach(function (tool, ti) {
+              var angle = centerAngle + (ti - (count - 1) / 2) * step;
+              var r = ti % 2 === 0 ? 0.8 : 0.99;
+              var pos = polar(view.cx, view.cy, view.rx, view.ry, angle, r);
+              var id = cluster.id + "-" + ti;
+
+              var line = el("line", {
+                "class": "ns-line", x1: hub.x, y1: hub.y, x2: pos.x, y2: pos.y
+              });
+              line.style.setProperty("--c", cluster.color);
+              linesLayer.appendChild(line);
+
+              var pulse = el("circle", {
+                "class": "ns-pulse", r: view.mobile ? 5 : 3.6,
+                fill: ti % 2 === 0 ? cluster.color : "#1a9e4b", opacity: "0"
+              });
+              pulsesLayer.appendChild(pulse);
+
+              var group = el("g", {
+                "class": "ns-node", tabindex: "0", role: "button",
+                "aria-label": tool[0] + ", " + cluster.name + ". " + tool[3] + " Activate to jump to the " + tool[4] + " section."
+              });
+              group.style.setProperty("--c", cluster.color);
+              group.appendChild(el("circle", { "class": "ns-hit", cx: pos.x, cy: pos.y, r: view.hitR }));
+              group.appendChild(el("circle", {
+                "class": "ns-focus-ring", cx: pos.x, cy: pos.y, r: view.mobile ? 17 : 13
+              }));
+              var dot = el("circle", { "class": "ns-dot", cx: pos.x, cy: pos.y, r: view.dotR });
+              dot.style.animationDelay = ((ci * 7 + ti) % 12) * 0.32 + "s";
+              group.appendChild(dot);
+              group.appendChild(el("circle", {
+                "class": "ns-core-dot", cx: pos.x, cy: pos.y, r: view.mobile ? 3.6 : 2.6
+              }));
+
+              var sin = Math.sin(pos.rad), cos = Math.cos(pos.rad);
+              var lx = pos.x, ly = pos.y, anchor = "middle";
+              var dy = view.mobile ? 30 : 21;
+              if (view.mobile && ti % 2 === 1 && cos > 0.55) {
+                anchor = "start"; lx = pos.x + 14; ly = pos.y + 7;
+              } else if (view.mobile && ti % 2 === 1 && cos < -0.55) {
+                anchor = "end"; lx = pos.x - 14; ly = pos.y + 7;
+              } else if (view.mobile && Math.abs(cos) > 0.72 && Math.abs(sin) <= 0.38) {
+                ly = pos.y + (ti % 2 === 0 ? -dy + 6 : dy);
+              } else if (Math.abs(sin) > 0.38) {
+                ly = pos.y + (sin > 0 ? dy : -dy + (view.mobile ? 6 : 4));
+              } else if (cos > 0) {
+                anchor = "start"; lx = pos.x + (view.mobile ? 16 : 14); ly = pos.y + (view.mobile ? 7 : 5);
+              } else {
+                anchor = "end"; lx = pos.x - (view.mobile ? 16 : 14); ly = pos.y + (view.mobile ? 7 : 5);
+              }
+              var label = el("text", {
+                "class": "ns-label", x: lx, y: ly, "text-anchor": anchor
+              });
+              label.textContent = view.mobile ? tool[2] : tool[1];
+              group.appendChild(label);
+              nodesLayer.appendChild(group);
+
+              var node = {
+                id: id, cluster: cluster, tool: tool, x: pos.x, y: pos.y,
+                hubX: hub.x, hubY: hub.y, group: group, line: line, hubLine: hubLine,
+                pulse: pulse, phase: ((ci * 13 + ti * 7) % 17) / 17,
+                period: 3400 + ((ci * 5 + ti * 3) % 7) * 420,
+                inward: ti % 2 === 1
+              };
+              nodes.push(node);
+              bindNode(node);
+            });
+          });
+
+          /* core nucleus */
+          var core = el("g", { "aria-hidden": "true" });
+          core.appendChild(el("circle", { "class": "ns-core-glow", cx: view.cx, cy: view.cy, r: view.coreR * 1.55 }));
+          core.appendChild(el("circle", { "class": "ns-core-ring", cx: view.cx, cy: view.cy, r: view.coreR }));
+          core.appendChild(el("circle", { "class": "ns-core-ring ring-2", cx: view.cx, cy: view.cy, r: view.coreR }));
+          core.appendChild(el("circle", { "class": "ns-core-body", cx: view.cx, cy: view.cy, r: view.coreR }));
+          var arcR = view.coreR * 0.72;
+          core.appendChild(el("path", {
+            "class": "ns-core-arc",
+            d: "M " + (view.cx - arcR) + " " + (view.cy - arcR * 0.25) +
+               " Q " + view.cx + " " + (view.cy - arcR * 1.15) + " " + (view.cx + arcR) + " " + (view.cy - arcR * 0.25)
+          }));
+          core.appendChild(el("path", {
+            "class": "ns-core-arc",
+            d: "M " + (view.cx - arcR) + " " + (view.cy + arcR * 0.55) +
+               " Q " + view.cx + " " + (view.cy - arcR * 0.1) + " " + (view.cx + arcR) + " " + (view.cy + arcR * 0.55)
+          }));
+          var coreName = el("text", {
+            "class": "ns-core-name", x: view.cx, y: view.cy - 1, "text-anchor": "middle"
+          });
+          coreName.textContent = "FAHIM";
+          var coreSub = el("text", {
+            "class": "ns-core-sub", x: view.cx + 2, y: view.cy + (view.mobile ? 21 : 17), "text-anchor": "middle"
+          });
+          coreSub.textContent = "SOC";
+          core.appendChild(coreName);
+          core.appendChild(coreSub);
+          svg.appendChild(core);
+
+          if (activeId) {
+            var again = findNode(activeId);
+            if (again) activate(again, true);
+          } else if (pinnedCluster) {
+            applyClusterDim(pinnedCluster);
+          }
+        }
+
+        function findNode(id) {
+          for (var i = 0; i < nodes.length; i++) if (nodes[i].id === id) return nodes[i];
+          return null;
+        }
+
+        function clearDim() {
+          nodes.forEach(function (n) {
+            n.group.classList.remove("is-dim", "is-active");
+            n.line.classList.remove("is-dim", "is-active");
+            n.hubLine.classList.remove("is-dim", "is-active");
+          });
+          CLUSTERS.forEach(function (c) {
+            hubEls[c.id].dot.classList.remove("is-dim");
+            hubEls[c.id].label.classList.remove("is-dim");
+          });
+        }
+
+        function applyClusterDim(clusterId) {
+          clearDim();
+          nodes.forEach(function (n) {
+            var inCluster = n.cluster.id === clusterId;
+            n.group.classList.toggle("is-dim", !inCluster);
+            n.line.classList.toggle("is-dim", !inCluster);
+            n.line.classList.toggle("is-active", inCluster);
+            n.hubLine.classList.toggle("is-dim", !inCluster);
+            n.hubLine.classList.toggle("is-active", inCluster);
+          });
+          CLUSTERS.forEach(function (c) {
+            var dim = c.id !== clusterId;
+            hubEls[c.id].dot.classList.toggle("is-dim", dim);
+            hubEls[c.id].label.classList.toggle("is-dim", dim);
+          });
+        }
+
+        function activate(node, keepTooltip) {
+          activeId = node.id;
+          clearDim();
+          nodes.forEach(function (n) {
+            var isActive = n.id === node.id;
+            var sameCluster = n.cluster.id === node.cluster.id;
+            n.group.classList.toggle("is-dim", !sameCluster);
+            n.group.classList.toggle("is-active", isActive);
+            n.line.classList.toggle("is-dim", !isActive);
+            n.line.classList.toggle("is-active", isActive);
+            n.hubLine.classList.toggle("is-dim", !sameCluster);
+            n.hubLine.classList.toggle("is-active", isActive);
+          });
+          CLUSTERS.forEach(function (c) {
+            var dim = c.id !== node.cluster.id;
+            hubEls[c.id].dot.classList.toggle("is-dim", dim);
+            hubEls[c.id].label.classList.toggle("is-dim", dim);
+          });
+          document.getElementById("nervous-tip-cluster").textContent = node.cluster.name;
+          document.getElementById("nervous-tip-name").textContent = node.tool[0];
+          document.getElementById("nervous-tip-evidence").textContent = node.tool[3];
+          document.getElementById("nervous-tip-hint").textContent =
+            (lastPointerType === "touch" ? "tap again to jump to " : "click to jump to ") + node.tool[4] + " ↓";
+          var leftPct = Math.max(19, Math.min(81, node.x / view.w * 100));
+          tooltip.style.left = leftPct + "%";
+          tooltip.style.top = (node.y / view.h * 100) + "%";
+          tooltip.classList.toggle("below", node.y / view.h < 0.24);
+          tooltip.hidden = false;
+          if (keepTooltip) tooltip.hidden = false;
+        }
+
+        function deactivate() {
+          activeId = null;
+          tooltip.hidden = true;
+          if (pinnedCluster) applyClusterDim(pinnedCluster);
+          else clearDim();
+        }
+
+        function jumpTo(node) {
+          var target = document.getElementById(node.tool[4]);
+          if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        }
+
+        function bindNode(node) {
+          node.group.addEventListener("pointerdown", function (event) {
+            lastPointerType = event.pointerType || "mouse";
+            if (lastPointerType === "touch") {
+              node.jumpOnTap = touchSelectedId === node.id;
+              touchSelectedId = node.id;
+            }
+          });
+          node.group.addEventListener("pointerenter", function (event) {
+            if (event.pointerType === "touch") return;
+            lastPointerType = event.pointerType || "mouse";
+            activate(node);
+          });
+          node.group.addEventListener("focus", function () { activate(node); });
+          node.group.addEventListener("blur", function () {
+            if (activeId === node.id && lastPointerType !== "touch") deactivate();
+          });
+          node.group.addEventListener("click", function () {
+            if (lastPointerType === "touch" && !node.jumpOnTap) {
+              activate(node);
+              return;
+            }
+            jumpTo(node);
+          });
+          node.group.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              jumpTo(node);
+            }
+          });
+        }
+
+        stage.addEventListener("pointerleave", function (event) {
+          if (event.pointerType === "touch") return;
+          deactivate();
+        });
+
+        /* legend */
+        CLUSTERS.forEach(function (cluster) {
+          var button = document.createElement("button");
+          button.type = "button";
+          button.setAttribute("aria-pressed", "false");
+          button.style.setProperty("--c", cluster.color);
+          var dot = document.createElement("span");
+          dot.className = "legend-dot";
+          button.appendChild(dot);
+          button.appendChild(document.createTextNode(cluster.name));
+          button.addEventListener("pointerenter", function (event) {
+            if (event.pointerType !== "touch" && !activeId) applyClusterDim(cluster.id);
+          });
+          button.addEventListener("pointerleave", function () {
+            if (!pinnedCluster && !activeId) clearDim();
+            else if (pinnedCluster && !activeId) applyClusterDim(pinnedCluster);
+          });
+          button.addEventListener("focus", function () {
+            if (!activeId) applyClusterDim(cluster.id);
+          });
+          button.addEventListener("blur", function () {
+            if (!pinnedCluster && !activeId) clearDim();
+          });
+          button.addEventListener("click", function () {
+            var buttons = legend.querySelectorAll("button");
+            if (pinnedCluster === cluster.id) {
+              pinnedCluster = null;
+              button.setAttribute("aria-pressed", "false");
+              if (!activeId) clearDim();
+            } else {
+              pinnedCluster = cluster.id;
+              buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+              button.setAttribute("aria-pressed", "true");
+              if (!activeId) applyClusterDim(cluster.id);
+            }
+          });
+          legend.appendChild(button);
+        });
+
+        /* signal pulses: core to hub to tool, and back */
+        function drawPulses(now) {
+          nodes.forEach(function (n) {
+            var t = ((now / n.period) + n.phase) % 1;
+            if (n.inward) t = 1 - t;
+            var d1 = Math.hypot(n.hubX - view.cx, n.hubY - view.cy);
+            var d2 = Math.hypot(n.x - n.hubX, n.y - n.hubY);
+            var total = d1 + d2;
+            var dist = t * total;
+            var px, py;
+            if (dist <= d1) {
+              var k1 = d1 === 0 ? 0 : dist / d1;
+              px = view.cx + (n.hubX - view.cx) * k1;
+              py = view.cy + (n.hubY - view.cy) * k1;
+            } else {
+              var k2 = d2 === 0 ? 0 : (dist - d1) / d2;
+              px = n.hubX + (n.x - n.hubX) * k2;
+              py = n.hubY + (n.y - n.hubY) * k2;
+            }
+            n.pulse.setAttribute("cx", px.toFixed(1));
+            n.pulse.setAttribute("cy", py.toFixed(1));
+            var fade = Math.min(1, Math.min(t, 1 - t) * 6);
+            var dimmed = n.group.classList.contains("is-dim");
+            n.pulse.setAttribute("opacity", (fade * (dimmed ? 0.15 : 0.95)).toFixed(2));
+            n.pulse.setAttribute("r", n.id === activeId ? (view.mobile ? 7 : 5) : (view.mobile ? 5 : 3.6));
+          });
+        }
+        function loop(now) {
+          if (!running) { rafId = null; return; }
+          drawPulses(now);
+          rafId = window.requestAnimationFrame(loop);
+        }
+        function setRunning(on) {
+          if (reduced) return;
+          running = on;
+          if (on && rafId === null) rafId = window.requestAnimationFrame(loop);
+        }
+
+        build();
+        if (mobileQuery) {
+          var onBreakpoint = function () { build(); };
+          if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", onBreakpoint);
+          else if (mobileQuery.addListener) mobileQuery.addListener(onBreakpoint);
+        }
+        if (!reduced && "IntersectionObserver" in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { setRunning(entry.isIntersecting); });
+          }, { threshold: 0.04 });
+          observer.observe(stage);
+        } else if (!reduced) {
+          setRunning(true);
+        }
       })();
 
       /* Interactive artificial horizon */
